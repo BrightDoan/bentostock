@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#000000" id="meta-theme-color" />
+  <meta name="theme-color" content="#FFFFFF" id="meta-theme-color" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="BentoStock" />
   <meta name="format-detection" content="telephone=no" />
   <meta name="description" content="Quản lý danh mục chứng khoán Việt Nam local trên iPhone, cập nhật giá hằng ngày, biểu đồ line và tính lãi suất XIRR sau phí & thuế." />
@@ -142,13 +142,19 @@
     .app-shell {
       max-width: 430px;
       margin: 0 auto;
-      padding: calc(12px + env(safe-area-inset-top)) 14px calc(104px + env(safe-area-inset-bottom));
+      padding: calc(14px + env(safe-area-inset-top)) 14px calc(126px + env(safe-area-inset-bottom));
+    }
+
+    @media (display-mode: standalone) {
+      .app-shell {
+        padding-top: max(18px, calc(env(safe-area-inset-top) + 10px));
+      }
     }
 
     @media (min-width: 820px) {
       .app-shell {
         max-width: 940px;
-        padding: 24px 24px 110px;
+        padding: 24px 24px 120px;
       }
     }
 
@@ -693,13 +699,16 @@
     }
     .seg-tab-btn.active { background: var(--pill-active-bg); color: var(--pill-active-fg); }
 
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+    .form-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 11px; align-items: end; }
     .form-group { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
     .form-group.full { grid-column: span 2; }
     .form-label { font-size: 12px; font-weight: 600; color: var(--text-muted); display: flex; justify-content: space-between; gap: 4px; }
     .form-input, .form-select {
       width: 100%;
-      padding: 11px 12px;
+      max-width: 100%;
+      min-width: 0;
+      height: 44px;
+      padding: 10px 12px;
       border-radius: var(--radius-md);
       border: 1px solid var(--border);
       background: var(--surface-2);
@@ -707,7 +716,26 @@
       font-size: 16px;
       font-family: inherit;
       outline: none;
-      min-height: 44px;
+      display: block;
+    }
+    input[type="date"].form-input {
+      -webkit-appearance: none;
+      appearance: none;
+      line-height: 22px;
+      text-align: left;
+    }
+    input[type="date"]::-webkit-date-and-time-value {
+      text-align: left;
+      margin: 0;
+    }
+    .form-select {
+      -webkit-appearance: none;
+      appearance: none;
+      padding-right: 32px;
+      background-image: linear-gradient(45deg, transparent 50%, var(--text-muted) 50%), linear-gradient(135deg, var(--text-muted) 50%, transparent 50%);
+      background-position: calc(100% - 16px) 50%, calc(100% - 11px) 50%;
+      background-size: 5px 5px, 5px 5px;
+      background-repeat: no-repeat;
     }
     .form-input:focus, .form-select:focus { border-color: var(--pill-active-bg); }
     .input-row { display: flex; gap: 8px; }
@@ -944,7 +972,7 @@
       <div class="section-toolbar">
         <h2 class="section-title" id="lbl-portfolio-title"></h2>
         <div style="display:flex; gap:6px; align-items:center;">
-          <select id="portfolio-platform-filter" class="form-select" style="width:auto; padding:6px 10px; font-size:12.5px; min-height:34px;"></select>
+          <select id="portfolio-platform-filter" class="form-select" style="width:auto; padding:6px 28px 6px 10px; font-size:12.5px; height:34px;"></select>
           <button id="btn-toggle-multiselect" class="pill-chip" style="padding:6px 11px;"></button>
         </div>
       </div>
@@ -996,7 +1024,7 @@
               <input id="inp-price" class="form-input num" type="number" min="0.1" step="any" placeholder="47.5 / 47500" required />
             </div>
 
-            <div class="form-group">
+            <div class="form-group full">
               <label class="form-label" for="inp-date" id="lbl-buy-date"></label>
               <input id="inp-date" class="form-input" type="date" required />
             </div>
@@ -1011,11 +1039,6 @@
               <input id="inp-buy-fee" class="form-input num" type="number" min="0" max="5" step="0.01" value="0.15" required />
             </div>
 
-            <div class="form-group">
-              <label class="form-label" for="inp-sell-fee-preview" id="lbl-sell-fee"></label>
-              <input id="inp-sell-fee-preview" class="form-input num" type="text" disabled />
-            </div>
-
             <div class="form-group full">
               <label class="form-label" for="inp-thesis" id="lbl-thesis"></label>
               <input id="inp-thesis" class="form-input" maxlength="140" />
@@ -1028,11 +1051,11 @@
 
         <form id="form-add-div" style="display:none;">
           <div class="form-grid">
-            <div class="form-group">
+            <div class="form-group full">
               <label class="form-label" for="div-symbol" id="lbl-div-sym"></label>
               <input id="div-symbol" class="form-input" placeholder="FPT" style="text-transform:uppercase; font-weight:700;" required />
             </div>
-            <div class="form-group">
+            <div class="form-group full">
               <label class="form-label" for="div-date" id="lbl-div-date"></label>
               <input id="div-date" class="form-input" type="date" required />
             </div>
@@ -1252,7 +1275,7 @@
           buyFeeLabel: 'Phí mua (%)',
           sellFeeLabel: 'Phí bán dự kiến',
           thesisLabel: 'Lý do mua / Mục tiêu (ghi chú 1 dòng)',
-          thesisPlaceholder: 'VD: Mua tích sản KQKD tốt, mục tiêu 1 năm...',
+          thesisPlaceholder: 'VD: Tích sản dài hạn, KQKD quý tốt...',
           buyPreviewEmpty: 'Nhập số lượng & giá mua để xem tổng vốn thực bỏ (đã gồm phí mua).',
           matchedVal: 'Giá trị khớp lệnh',
           buyFeeRow: (p) => `Phí mua (${p}%)`,
@@ -2257,7 +2280,6 @@
         document.getElementById('lbl-buy-date').textContent = t('buyDateLabel');
         document.getElementById('lbl-platform').textContent = t('platformLabel');
         document.getElementById('lbl-buy-fee').textContent = t('buyFeeLabel');
-        document.getElementById('lbl-sell-fee').textContent = t('sellFeeLabel');
         document.getElementById('lbl-thesis').textContent = t('thesisLabel');
         document.getElementById('inp-thesis').placeholder = t('thesisPlaceholder');
         document.getElementById('btn-submit-lot').textContent = t('submitLotBtn');
@@ -2682,7 +2704,6 @@
         const plat = document.getElementById('inp-platform').value;
         const fees = state.settings.platforms[plat] || { buyFee: 0.15, sellFee: 0.15 };
         document.getElementById('inp-buy-fee').value = fees.buyFee;
-        document.getElementById('inp-sell-fee-preview').value = `${fees.sellFee}%${state.settings.includeSellTax ? ` + ${state.settings.sellTaxPct}% ${t('taxShort')}` : ''}`;
         updateBuyPreview();
       }
 
@@ -2690,6 +2711,9 @@
         const qty = Number(document.getElementById('inp-qty').value || 0);
         const priceVND = parseSmartVNPrice(document.getElementById('inp-price').value);
         const feePct = Number(document.getElementById('inp-buy-fee').value || 0);
+        const plat = document.getElementById('inp-platform').value;
+        const fees = state.settings.platforms[plat] || { buyFee: 0.15, sellFee: 0.15 };
+        const sellNote = `${fees.sellFee}%${state.settings.includeSellTax ? ` + ${state.settings.sellTaxPct}% ${t('taxShort')}` : ''}`;
         const previewEl = document.getElementById('buy-calc-preview');
         document.getElementById('price-vnd-preview').textContent = priceVND > 0 ? `= ${fmtPrice(priceVND)} đ` : '';
         if (qty > 0 && priceVND > 0) {
@@ -2697,16 +2721,21 @@
           previewEl.innerHTML = `
             <div class="kv-row"><span>${t('matchedVal')}</span><span class="num">${fmtVND(gross)}</span></div>
             <div class="kv-row" style="margin-top:4px;"><span>${t('buyFeeRow', feePct)}</span><span class="num">+${fmtVND(fee)}</span></div>
+            <div class="kv-row" style="margin-top:4px;"><span>${t('sellFeeLabel')}</span><span class="num">${sellNote}</span></div>
             <div class="kv-row" style="margin-top:6px; padding-top:6px; border-top:1px solid var(--border); font-size:13.5px;"><strong>${t('totalCapitalRow')}</strong><strong class="num">${fmtVND(gross + fee)}</strong></div>`;
         } else {
-          previewEl.textContent = t('buyPreviewEmpty');
+          previewEl.innerHTML = `
+            <div>${t('buyPreviewEmpty')}</div>
+            <div class="kv-row" style="margin-top:6px; padding-top:6px; border-top:1px solid var(--border); font-size:12px;">
+              <span>${t('sellFeeLabel')} (${plat})</span><span class="num">${sellNote}</span>
+            </div>`;
         }
       }
 
       function applyTheme() {
         const theme = state.settings.theme === 'light' ? 'light' : 'dark';
         document.documentElement.setAttribute('data-theme', theme);
-        document.getElementById('meta-theme-color').setAttribute('content', theme === 'dark' ? '#000000' : '#F6F7FB');
+        document.getElementById('meta-theme-color').setAttribute('content', theme === 'dark' ? '#0A0B0E' : '#FFFFFF');
       }
 
       function switchTab(tab) {
