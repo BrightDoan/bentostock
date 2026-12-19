@@ -1133,21 +1133,22 @@
     /* ===== TOAST ===== */
     .toast {
       position: fixed;
-      bottom: calc(76px + env(safe-area-inset-bottom));
+      bottom: calc(80px + env(safe-area-inset-bottom));
       left: 50%;
       transform: translateX(-50%) translateY(14px);
       background: #111827;
       color: #FFFFFF;
       border: 1px solid rgba(255, 255, 255, 0.16);
-      padding: 9px 16px;
-      border-radius: var(--radius-pill);
+      padding: 10px 16px;
+      border-radius: 16px;
       font-size: 12.5px;
       font-weight: 600;
+      line-height: 1.42;
       opacity: 0;
       pointer-events: none;
       z-index: 120;
       transition: all 0.22s ease;
-      max-width: 90vw;
+      max-width: min(352px, 90vw);
       text-align: center;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
     }
@@ -1582,6 +1583,7 @@
           aboveBE: (pct) => `Lãi +${pct}% trên hoà vốn`,
           feeReminder: 'Mặc định 0,15% chỉ là mức phổ biến tham khảo — hãy kiểm tra & điều chỉnh theo biểu phí thực tế của CTCK bạn dùng.',
           helpXirr: 'XIRR là lãi suất thực tế quy theo năm (%/năm), tính đúng ngày nạp/rút tiền từng lô để so sánh công bằng với lãi gửi tiết kiệm.',
+          helpShortTerm: 'Lãi ròng tạm tính là % lãi/lỗ thực tế (đã trừ phí mua, phí bán & thuế). Với cổ phiếu nắm giữ dưới 30 ngày, app chưa quy năm XIRR để tránh con số phóng đại.',
           helpOpp: 'Chi phí cơ hội cho biết nếu số tiền mua cổ phiếu được gửi ngân hàng đúng các ngày mua (tính theo đúng số ngày thực giữ), hôm nay bạn có bao nhiêu tiền.',
           helpBE: 'Hoà vốn thực là mức giá bạn cần bán ra để sau khi trừ phí mua, phí bán và thuế 0,1% thì không bị lỗ.',
           helpDistBE: 'Khoảng cách giữa giá hiện tại và giá hoà vốn thực (cho biết cổ phiếu đang lãi trên hoà vốn hay cần tăng thêm bao nhiêu % để hoà vốn).',
@@ -1800,6 +1802,7 @@
           aboveBE: (pct) => `+${pct}% above break-even`,
           feeReminder: 'Default 0.15% is a common estimate — please verify & update to match your broker’s actual fee schedule.',
           helpXirr: 'XIRR is your true annualized return (%/yr) weighted by the exact date and size of each buy/sell, making it directly comparable to bank savings rates.',
+          helpShortTerm: 'Estimated Net Return is your actual P&L % after buy/sell fees & tax. Holdings under 30 days are not annualized as XIRR to avoid misleading numbers.',
           helpOpp: 'Opportunity Cost shows how much you would have today if you put the exact same money into bank savings on your exact buy dates for the actual holding days.',
           helpBE: 'True Break-Even is the selling price needed so you break even after buy fee, sell fee, and 0.1% sell tax.',
           helpDistBE: 'How far the current price is from your True Break-Even (either above break-even or how much % gain is needed to break even).',
@@ -3292,7 +3295,7 @@
             <!-- HERO XIRR -->
             <div class="bento-card bento-hero span-hero">
               <div class="card-header-row">
-                <span class="card-tag">${isShortTerm ? t('shortTag') : t('xirrTag')}${helpTipHtml('helpXirr')}</span>
+                <span class="card-tag">${isShortTerm ? t('shortTag') : t('xirrTag')}${helpTipHtml(isShortTerm ? 'helpShortTerm' : 'helpXirr')}</span>
                 <span style="font-size:11.5px; font-weight:700; opacity:0.86;">${scopeLabel}</span>
               </div>
               <div class="hero-metric num"><span id="hero-xirr-num">${heroValText}</span><span class="hero-unit">${heroUnitText}</span></div>
@@ -3377,17 +3380,17 @@
         const xirrEl = document.getElementById('hero-xirr-num');
         const netEl = document.getElementById('hero-netsell-num');
         const targetRate = isShortTerm ? a.absReturnPct : (a.xirr !== null ? a.xirr : a.absReturnPct);
-        if (xirrEl && isFinite(targetRate)) animateNumber(xirrEl, targetRate, (v) => fmtPct(v), 420);
-        if (netEl && !state.settings.privacyMode && a.totalNetSell > 0) animateNumber(netEl, a.totalNetSell, (v) => fmtVND(v), 460);
+        if (xirrEl && isFinite(targetRate)) animateNumber(xirrEl, targetRate, (v) => fmtPct(v), 260);
+        if (netEl && !state.settings.privacyMode && a.totalNetSell > 0) animateNumber(netEl, a.totalNetSell, (v) => fmtVND(v), 280);
       }
 
-      function animateNumber(el, target, formatter, duration = 420) {
+      function animateNumber(el, target, formatter, duration = 260) {
         const startTime = performance.now();
-        const startVal = target * 0.72;
+        const startVal = target * 0.86;
         function tick(now) {
           const p = Math.min(1, (now - startTime) / duration);
           const eased = 1 - Math.pow(1 - p, 3);
-          el.textContent = formatter(startVal + (target - startVal) * eased);
+          el.textContent = p >= 1 ? formatter(target) : formatter(startVal + (target - startVal) * eased);
           if (p < 1) requestAnimationFrame(tick);
         }
         requestAnimationFrame(tick);
@@ -3468,7 +3471,7 @@
                 </div>
               </div>
               <div class="stock-bottom">
-                <div><div class="stock-bottom-label">${rateLabel}${helpTipHtml('helpXirr')}</div><div class="stock-bottom-val num ${rateVal >= 0 ? 'text-pos' : 'text-neg'}">${rateStr}</div></div>
+                <div><div class="stock-bottom-label">${rateLabel}${helpTipHtml(hShort ? 'helpShortTerm' : 'helpXirr')}</div><div class="stock-bottom-val num ${rateVal >= 0 ? 'text-pos' : 'text-neg'}">${rateStr}</div></div>
                 <div><div class="stock-bottom-label">${t('trueBE')}${helpTipHtml('helpBE')}</div><div class="stock-bottom-val num">${fmtPrice(h.breakEvenPrice)} đ</div></div>
                 <div style="text-align:right;"><div class="stock-bottom-label">${t('distBE')}${helpTipHtml('helpDistBE')}</div><div class="stock-bottom-val num ${h.distToBE >= 0 ? 'text-pos' : 'text-neg'}" style="font-size:11.5px;">${beDistText}</div></div>
               </div>
@@ -3567,7 +3570,7 @@
           <div class="bento-card bento-hero" style="margin-bottom:12px; padding:15px;">
             <div style="display:flex; justify-content:space-between; align-items:baseline;">
               <div><div style="font-size:11.5px; font-weight:700; opacity:0.82;">${t('modalNetSell', sym)}</div><div class="big-num num" style="margin:2px 0;">${fmtVND(h.netSell)}</div></div>
-              <div style="text-align:right;"><div style="font-size:11.5px; font-weight:700; opacity:0.82;">${hShort ? t('shortTag') : t('trueXirr')}${helpTipHtml('helpXirr')}</div><div class="big-num num" style="margin:2px 0;">${hShort ? fmtPct(h.pnlPct) : (h.xirr !== null ? fmtPct(h.xirr) : fmtPct(h.pnlPct))}</div></div>
+              <div style="text-align:right;"><div style="font-size:11.5px; font-weight:700; opacity:0.82;">${hShort ? t('shortTag') : t('trueXirr')}${helpTipHtml(hShort ? 'helpShortTerm' : 'helpXirr')}</div><div class="big-num num" style="margin:2px 0;">${hShort ? fmtPct(h.pnlPct) : (h.xirr !== null ? fmtPct(h.xirr) : fmtPct(h.pnlPct))}</div></div>
             </div>
             <div class="mini-stats-row" style="margin-top:8px;">
               <div><div class="mini-stat-label">${t('modalPnL')}</div><div class="mini-stat-val num">${fmtSignedVND(h.pnl, true)}</div></div>
