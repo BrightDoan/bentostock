@@ -680,7 +680,7 @@
     /* ===== FORMS (16px font on iOS to prevent Safari auto-zoom!) ===== */
     .seg-tabs {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, 1fr);
       background: var(--surface-2);
       border-radius: var(--radius-pill);
       padding: 4px;
@@ -691,13 +691,26 @@
       border: none;
       background: transparent;
       color: var(--text-muted);
-      padding: 9px 10px;
+      padding: 9px 6px;
       border-radius: var(--radius-pill);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
     }
     .seg-tab-btn.active { background: var(--pill-active-bg); color: var(--pill-active-fg); }
+
+    .tx-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 6px;
+      letter-spacing: 0.02em;
+      vertical-align: middle;
+      margin-right: 4px;
+    }
+    .tx-tag-buy { background: rgba(16, 94, 98, 0.16); color: var(--pos); }
+    .tx-tag-sell { background: rgba(225, 29, 72, 0.15); color: var(--neg); }
 
     .form-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 11px; align-items: end; }
     .form-group { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
@@ -985,6 +998,7 @@
       <div class="bento-card bento-surface">
         <div class="seg-tabs">
           <button class="seg-tab-btn active" id="tab-add-buy"></button>
+          <button class="seg-tab-btn" id="tab-add-sell"></button>
           <button class="seg-tab-btn" id="tab-add-div"></button>
         </div>
 
@@ -1047,6 +1061,67 @@
 
           <div class="calc-preview" id="buy-calc-preview"></div>
           <button type="submit" class="btn-primary" id="btn-submit-lot"></button>
+        </form>
+
+        <!-- SELL STOCK FORM (PARTIAL / FULL SELL WITH FIFO) -->
+        <form id="form-add-sell" style="display:none;">
+          <div class="form-grid">
+            <div class="form-group full">
+              <label class="form-label" for="sell-symbol">
+                <span id="lbl-sell-sym"></span>
+                <span id="sell-avail-hint" class="num" style="color:var(--pos); font-weight:700;"></span>
+              </label>
+              <div class="input-row">
+                <select id="sell-symbol" class="form-select" required></select>
+                <button type="button" class="btn-secondary" id="btn-fetch-sell-price"></button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="sell-qty" id="lbl-sell-qty"></label>
+              <input id="sell-qty" class="form-input num" type="number" min="1" step="1" placeholder="300" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="sell-price">
+                <span id="lbl-sell-price"></span>
+                <span id="sell-price-vnd-preview" class="num"></span>
+              </label>
+              <input id="sell-price" class="form-input num" type="number" min="0.1" step="any" placeholder="49.5 / 49500" required />
+            </div>
+
+            <div class="form-group full">
+              <div class="ticker-suggestions" style="margin-top:0;">
+                <button type="button" class="ticker-mini sell-pct-btn" data-pct="25">25%</button>
+                <button type="button" class="ticker-mini sell-pct-btn" data-pct="50">50%</button>
+                <button type="button" class="ticker-mini sell-pct-btn" data-pct="75">75%</button>
+                <button type="button" class="ticker-mini sell-pct-btn" data-pct="100">100%</button>
+              </div>
+            </div>
+
+            <div class="form-group full">
+              <label class="form-label" for="sell-date" id="lbl-sell-date"></label>
+              <input id="sell-date" class="form-input" type="date" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="sell-platform" id="lbl-sell-platform"></label>
+              <select id="sell-platform" class="form-select"></select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="sell-fee" id="lbl-sell-fee-inp"></label>
+              <input id="sell-fee" class="form-input num" type="number" min="0" max="5" step="0.01" value="0.15" required />
+            </div>
+
+            <div class="form-group full">
+              <label class="form-label" for="sell-note" id="lbl-sell-note"></label>
+              <input id="sell-note" class="form-input" maxlength="140" />
+            </div>
+          </div>
+
+          <div class="calc-preview" id="sell-calc-preview"></div>
+          <button type="submit" class="btn-primary" id="btn-submit-sell"></button>
         </form>
 
         <form id="form-add-div" style="display:none;">
@@ -1263,8 +1338,9 @@
           trueXirr: 'XIRR thực tế',
           trueBE: 'Hoà vốn thực',
           distBE: 'Cách hoà vốn',
-          addBuyTab: 'Mua cổ phiếu',
-          addDivTab: 'Ghi cổ tức',
+          addBuyTab: 'Mua CP',
+          addSellTab: 'Bán CP',
+          addDivTab: 'Cổ tức',
           symLabel: 'Mã cổ phiếu (HOSE / HNX / UPCOM)',
           symPlaceholder: 'VD: FPT, VCB, HPG...',
           fetchBtn: 'Lấy giá',
@@ -1274,6 +1350,36 @@
           platformLabel: 'Nền tảng mua',
           buyFeeLabel: 'Phí mua (%)',
           sellFeeLabel: 'Phí bán dự kiến',
+          sellSymLabel: 'Chọn mã đang nắm giữ',
+          sellAvailLabel: (n) => `Có ${n} CP`,
+          sellQtyLabel: 'Số lượng bán (CP)',
+          sellPriceLabel: 'Giá bán',
+          sellDateLabel: 'Ngày bán',
+          sellPlatformLabel: 'Nền tảng bán',
+          sellFeeInpLabel: 'Phí bán (%)',
+          sellNoteLabel: 'Ghi chú lệnh bán (tuỳ chọn)',
+          sellNotePlaceholder: 'VD: Chốt lời 30%, cơ cấu sang mã khác...',
+          sellPreviewEmpty: 'Nhập số lượng & giá bán để xem tiền thực nhận và lãi/lỗ chốt (FIFO).',
+          sellGrossVal: 'Giá trị bán gộp',
+          sellFeeTaxRow: (f, tx) => `Phí bán (${f}%)${tx > 0 ? ` + Thuế (${tx}%)` : ''}`,
+          sellNetProceedsRow: 'Tiền thực nhận về túi',
+          sellRealizedPnLRow: 'Lãi/Lỗ đã chốt (FIFO)',
+          submitSellBtn: 'Lưu lệnh bán (trừ vào danh mục)',
+          realizedPnLLabel: 'Lãi/Lỗ đã chốt (bán 1 phần)',
+          sellMoreBtn: (s) => `- Bán bớt ${s}`,
+          sellHistoryTitle: (n) => `Lịch sử đã bán (${n})`,
+          sellAt: 'Bán @',
+          tagBuy: 'MUA',
+          tagSell: 'BÁN',
+          txLogTitle: 'Lịch sử giao dịch Mua / Bán',
+          txLogSub: (b, s) => s > 0 ? `${b} mua · ${s} bán` : `${b} lệnh mua`,
+          chartSellMarker: 'Điểm bán',
+          toastSold: (q, s) => `Đã ghi lệnh bán ${q} CP ${s}`,
+          toastDeletedSell: 'Đã xoá lệnh bán (khôi phục lại số CP)',
+          toastExceedQty: (avail) => `Chỉ còn ${avail} CP để bán!`,
+          noHoldingsToSell: 'Chưa có cổ phiếu nào để bán',
+          remainingNote: (rem, orig) => `còn ${rem}/${orig} CP`,
+          soldOutTag: 'Đã bán hết',
           thesisLabel: 'Lý do mua / Mục tiêu (ghi chú 1 dòng)',
           thesisPlaceholder: 'VD: Tích sản dài hạn, KQKD quý tốt...',
           buyPreviewEmpty: 'Nhập số lượng & giá mua để xem tổng vốn thực bỏ (đã gồm phí mua).',
@@ -1510,7 +1616,38 @@
           savedManualPrice: (s, p) => `Saved ${s} price = ${p} đ`,
           deletedLot: 'Purchase lot deleted',
           deletedDiv: 'Dividend deleted',
-          fillRequired: 'Please complete all required fields'
+          fillRequired: 'Please complete all required fields',
+          addSellTab: 'Sell Stock',
+          sellSymLabel: 'Select Held Stock',
+          sellAvailLabel: (n) => `${n} sh avail`,
+          sellQtyLabel: 'Sell Quantity (sh)',
+          sellPriceLabel: 'Sell Price',
+          sellDateLabel: 'Sell Date',
+          sellPlatformLabel: 'Broker / Platform',
+          sellFeeInpLabel: 'Sell Fee (%)',
+          sellNoteLabel: 'Sell Note (optional)',
+          sellNotePlaceholder: 'e.g. Take 30% profit, rebalance...',
+          sellPreviewEmpty: 'Enter quantity & sell price to preview net cash & realized P&L (FIFO).',
+          sellGrossVal: 'Gross Sell Value',
+          sellFeeTaxRow: (f, tx) => `Sell Fee (${f}%)${tx > 0 ? ` + Tax (${tx}%)` : ''}`,
+          sellNetProceedsRow: 'Net Cash Received',
+          sellRealizedPnLRow: 'Realized P&L (FIFO)',
+          submitSellBtn: 'Save Sell Order',
+          realizedPnLLabel: 'Realized P&L (partial sells)',
+          sellMoreBtn: (s) => `- Sell ${s}`,
+          sellHistoryTitle: (n) => `Sell History (${n})`,
+          sellAt: 'Sell @',
+          tagBuy: 'BUY',
+          tagSell: 'SELL',
+          txLogTitle: 'Buy & Sell Transaction Log',
+          txLogSub: (b, s) => s > 0 ? `${b} buys · ${s} sells` : `${b} buy orders`,
+          chartSellMarker: 'Sell Point',
+          toastSold: (q, s) => `Recorded sale of ${q} shares of ${s}`,
+          toastDeletedSell: 'Sell order deleted (shares restored)',
+          toastExceedQty: (avail) => `Only ${avail} shares available to sell!`,
+          noHoldingsToSell: 'No holdings available to sell',
+          remainingNote: (rem, orig) => `${rem}/${orig} sh left`,
+          soldOutTag: 'Sold out'
         }
       };
 
@@ -1540,6 +1677,7 @@
             { id: 'lot-4', symbol: 'VCB', qty: 300, buyPrice: 58500, buyDate: daysOffsetISO(160), platform: 'SSI', buyFeePct: 0.15, thesis: 'Defensive banking leader' },
             { id: 'lot-5', symbol: 'MWG', qty: 500, buyPrice: 56000, buyDate: daysOffsetISO(78), platform: 'VPS', buyFeePct: 0.15, thesis: 'Bach Hoa Xanh profitability inflection' }
           ],
+          sells: [],
           dividends: [
             { id: 'div-1', symbol: 'FPT', date: daysOffsetISO(92), type: 'cash', amount: 950000, shares: 0, note: 'Cash dividend #1 (net after 5% tax)' }
           ],
@@ -1573,6 +1711,7 @@
           parsed.settings = { ...def.settings, ...(parsed.settings || {}) };
           parsed.settings.platforms = { ...DEFAULT_PLATFORMS, ...(parsed.settings.platforms || {}) };
           parsed.lots = Array.isArray(parsed.lots) ? parsed.lots : [];
+          parsed.sells = Array.isArray(parsed.sells) ? parsed.sells : [];
           parsed.dividends = Array.isArray(parsed.dividends) ? parsed.dividends : [];
           parsed.prices = parsed.prices || {};
           return parsed;
@@ -1706,108 +1845,289 @@
           return true;
         });
         const symsInLots = [...new Set(filteredLots.map((l) => l.symbol))];
+        const filteredSells = (state.sells || []).filter((s) => {
+          if (filterSymbols && !filterSymbols.includes(s.symbol)) return false;
+          if (platformFilter !== 'ALL' && s.platform !== platformFilter) return false;
+          return true;
+        });
         const filteredDivs = state.dividends.filter((d) => {
           if (filterSymbols && !filterSymbols.includes(d.symbol)) return false;
           if (platformFilter !== 'ALL' && !symsInLots.includes(d.symbol)) return false;
           return true;
         });
 
-        let totalCost = 0, totalGrossSell = 0, totalSellFees = 0, totalSellTax = 0, totalNetSell = 0, totalCashDivs = 0, bankCompareValue = 0, weightedDaysNum = 0;
+        let totalCost = 0; // total capital invested historically
+        let remainingTotalCost = 0; // capital still in unsold shares
+        let totalGrossSell = 0, totalSellFees = 0, totalSellTax = 0, totalNetSell = 0;
+        let totalRealizedProceeds = 0, totalRealizedCost = 0, totalRealizedPnL = 0;
+        let totalCashDivs = 0;
+        let bankBuyFutureVal = 0, bankInflowFutureVal = 0;
+        let weightedDaysNum = 0;
+
         const cashflows = [];
         const bySymbolMap = {};
         const enrichedLots = [];
+        const enrichedSells = [];
 
-        for (const lot of filteredLots) {
+        // 1) Prepare chronological lots per symbol for FIFO matching
+        const sortedLots = [...filteredLots].sort((a, b) => a.buyDate.localeCompare(b.buyDate));
+        for (const lot of sortedLots) {
           const sym = lot.symbol;
           const curPrice = getCurrentPrice(sym, useSimulated);
           const grossBuy = lot.qty * lot.buyPrice;
           const buyFee = grossBuy * (Number(lot.buyFeePct || 0) / 100);
           const lotCost = grossBuy + buyFee;
-
-          const sellFeePct = getPlatformSellFee(lot.platform);
-          const grossSell = lot.qty * curPrice;
-          const sellFee = grossSell * (sellFeePct / 100);
-          const sellTax = grossSell * (sellTaxPct / 100);
-          const netSell = grossSell - sellFee - sellTax;
-
           const heldDays = daysBetween(lot.buyDate, today);
-          const bankVal = lotCost * Math.pow(1 + benchRate, heldDays / 365);
 
           totalCost += lotCost;
-          totalGrossSell += grossSell;
-          totalSellFees += sellFee;
-          totalSellTax += sellTax;
-          totalNetSell += netSell;
-          bankCompareValue += bankVal;
+          bankBuyFutureVal += lotCost * Math.pow(1 + benchRate, heldDays / 365);
           weightedDaysNum += lotCost * heldDays;
           cashflows.push({ date: lot.buyDate, amount: -lotCost });
 
-          const enrichedLot = { ...lot, curPrice, lotCost, netSell, pnl: netSell - lotCost, pnlPct: lotCost > 0 ? ((netSell - lotCost) / lotCost) * 100 : 0, heldDays };
+          const enrichedLot = {
+            ...lot,
+            curPrice,
+            lotCost,
+            remainingQty: lot.qty,
+            remainingCost: lotCost,
+            netSell: 0,
+            pnl: 0,
+            pnlPct: 0,
+            heldDays
+          };
           enrichedLots.push(enrichedLot);
 
           if (!bySymbolMap[sym]) {
-            bySymbolMap[sym] = { symbol: sym, qty: 0, bonusQty: 0, totalCost: 0, grossSell: 0, sellFees: 0, sellTax: 0, netSell: 0, cashDivs: 0, bankVal: 0, lots: [], dividends: [], cashflows: [] };
+            bySymbolMap[sym] = {
+              symbol: sym,
+              qty: 0,
+              bonusQty: 0,
+              totalCost: 0,
+              remainingCost: 0,
+              grossSell: 0,
+              sellFees: 0,
+              sellTax: 0,
+              netSell: 0,
+              realizedProceeds: 0,
+              realizedCost: 0,
+              realizedPnL: 0,
+              cashDivs: 0,
+              bankBuyFutureVal: 0,
+              bankInflowFutureVal: 0,
+              lots: [],
+              sells: [],
+              dividends: [],
+              cashflows: []
+            };
           }
           const s = bySymbolMap[sym];
-          s.qty += lot.qty;
           s.totalCost += lotCost;
-          s.grossSell += grossSell;
-          s.sellFees += sellFee;
-          s.sellTax += sellTax;
-          s.netSell += netSell;
-          s.bankVal += bankVal;
+          s.bankBuyFutureVal += lotCost * Math.pow(1 + benchRate, heldDays / 365);
           s.lots.push(enrichedLot);
           s.cashflows.push({ date: lot.buyDate, amount: -lotCost });
         }
 
+        // 2) Apply stock dividends first (bonus shares at 0 cost) & cash dividends
         for (const div of filteredDivs) {
           const s = bySymbolMap[div.symbol];
           if (div.type === 'cash' && div.amount > 0) {
             totalCashDivs += div.amount;
             cashflows.push({ date: div.date, amount: div.amount });
-            if (s) { s.cashDivs += div.amount; s.dividends.push(div); s.cashflows.push({ date: div.date, amount: div.amount }); }
+            const divFV = div.amount * Math.pow(1 + benchRate, daysBetween(div.date, today) / 365);
+            bankInflowFutureVal += divFV;
+            if (s) {
+              s.cashDivs += div.amount;
+              s.dividends.push(div);
+              s.cashflows.push({ date: div.date, amount: div.amount });
+              s.bankInflowFutureVal += divFV;
+            }
           } else if (div.type === 'stock' && div.shares > 0 && s) {
-            const curPrice = getCurrentPrice(div.symbol, useSimulated);
+            s.bonusQty += div.shares;
+            s.dividends.push(div);
+          }
+        }
+
+        // 3) Apply FIFO sells chronologically
+        const sortedSells = [...filteredSells].sort((a, b) => a.sellDate.localeCompare(b.sellDate));
+        for (const sell of sortedSells) {
+          const sym = sell.symbol;
+          const s = bySymbolMap[sym];
+          const sellFeePct = Number(sell.sellFeePct ?? getPlatformSellFee(sell.platform));
+          const sellTaxUsed = Number(sell.sellTaxPct ?? sellTaxPct);
+          const grossProceeds = sell.qty * sell.sellPrice;
+          const fee = grossProceeds * (sellFeePct / 100);
+          const tax = grossProceeds * (sellTaxUsed / 100);
+          const netProceeds = grossProceeds - fee - tax;
+
+          let qtyToConsume = sell.qty;
+          let matchedCost = 0;
+          if (s) {
+            for (const lot of s.lots) {
+              if (qtyToConsume <= 0) break;
+              if (lot.remainingQty <= 0) continue;
+              const take = Math.min(lot.remainingQty, qtyToConsume);
+              const costPortion = (take / lot.qty) * lot.lotCost;
+              matchedCost += costPortion;
+              lot.remainingQty -= take;
+              lot.remainingCost = Math.max(0, lot.remainingCost - costPortion);
+              qtyToConsume -= take;
+            }
+            // If bonus shares remain, consume from bonusQty at 0 cost
+            if (qtyToConsume > 0 && s.bonusQty > 0) {
+              const takeBonus = Math.min(s.bonusQty, qtyToConsume);
+              s.bonusQty -= takeBonus;
+              qtyToConsume -= takeBonus;
+            }
+          }
+
+          const realizedPnL = netProceeds - matchedCost;
+          const realizedPnLPct = matchedCost > 0 ? (realizedPnL / matchedCost) * 100 : 0;
+          const sellFV = netProceeds * Math.pow(1 + benchRate, daysBetween(sell.sellDate, today) / 365);
+
+          totalRealizedProceeds += netProceeds;
+          totalRealizedCost += matchedCost;
+          totalRealizedPnL += realizedPnL;
+          bankInflowFutureVal += sellFV;
+          cashflows.push({ date: sell.sellDate, amount: netProceeds });
+
+          const enrichedSell = { ...sell, grossProceeds, fee, tax, netProceeds, matchedCost, realizedPnL, realizedPnLPct };
+          enrichedSells.push(enrichedSell);
+
+          if (s) {
+            s.realizedProceeds += netProceeds;
+            s.realizedCost += matchedCost;
+            s.realizedPnL += realizedPnL;
+            s.bankInflowFutureVal += sellFV;
+            s.sells.push(enrichedSell);
+            s.cashflows.push({ date: sell.sellDate, amount: netProceeds });
+          }
+        }
+
+        // 4) Value all remaining unsold shares at today's liquidation price
+        for (const s of Object.values(bySymbolMap)) {
+          const curPrice = getCurrentPrice(s.symbol, useSimulated);
+          for (const lot of s.lots) {
+            const sellFeePct = getPlatformSellFee(lot.platform);
+            const grossSell = lot.remainingQty * curPrice;
+            const sellFee = grossSell * (sellFeePct / 100);
+            const sellTax = grossSell * (sellTaxPct / 100);
+            const netSell = grossSell - sellFee - sellTax;
+
+            lot.netSell = netSell;
+            // Lot P&L reflects remaining shares vs remaining cost (or 0 if fully sold)
+            lot.pnl = lot.remainingQty > 0 ? (netSell - lot.remainingCost) : 0;
+            lot.pnlPct = lot.remainingCost > 0 ? (lot.pnl / lot.remainingCost) * 100 : 0;
+
+            s.qty += lot.remainingQty;
+            s.remainingCost += lot.remainingCost;
+            s.grossSell += grossSell;
+            s.sellFees += sellFee;
+            s.sellTax += sellTax;
+            s.netSell += netSell;
+
+            remainingTotalCost += lot.remainingCost;
+            totalGrossSell += grossSell;
+            totalSellFees += sellFee;
+            totalSellTax += sellTax;
+            totalNetSell += netSell;
+          }
+          // Remaining bonus shares
+          if (s.bonusQty > 0) {
             const sellFeePct = getPlatformSellFee(s.lots[0]?.platform || 'TCBS');
-            const gSell = div.shares * curPrice;
+            const gSell = s.bonusQty * curPrice;
             const sFee = gSell * (sellFeePct / 100);
             const sTax = gSell * (sellTaxPct / 100);
             const nSell = gSell - sFee - sTax;
-            s.qty += div.shares; s.bonusQty += div.shares;
+            s.qty += s.bonusQty;
             s.grossSell += gSell; s.sellFees += sFee; s.sellTax += sTax; s.netSell += nSell;
-            s.dividends.push(div);
             totalGrossSell += gSell; totalSellFees += sFee; totalSellTax += sTax; totalNetSell += nSell;
           }
         }
 
         if (totalNetSell > 0) cashflows.push({ date: today, amount: totalNetSell });
-        const totalNetValue = totalNetSell + totalCashDivs;
+
+        // Total lifetime value = unsold shares liquidation + realized sell cash + cash dividends
+        const totalNetValue = totalNetSell + totalRealizedProceeds + totalCashDivs;
         const netPnL = totalNetValue - totalCost;
         const absReturnPct = totalCost > 0 ? (netPnL / totalCost) * 100 : 0;
         const avgHeldDays = totalCost > 0 ? weightedDaysNum / totalCost : 0;
         const xirr = computeXIRR(cashflows);
-        const beatBankVND = totalNetValue - bankCompareValue;
+
+        // Bank opportunity cost (100% mathematically consistent with XIRR!)
+        const bankCompareValue = Math.max(0, bankBuyFutureVal - bankInflowFutureVal);
+        const beatBankVND = (totalNetSell + bankInflowFutureVal) - bankBuyFutureVal;
         const alphaPct = xirr !== null ? xirr - Number(state.settings.benchmarkRatePct || 6.0) : null;
 
-        const holdings = Object.values(bySymbolMap).map((s) => {
+        const allSymbolStats = Object.values(bySymbolMap).map((s) => {
           const curPrice = getCurrentPrice(s.symbol, useSimulated);
           const effRate = s.grossSell > 0 ? (s.sellFees + s.sellTax) / s.grossSell : ((0.15 + sellTaxPct) / 100);
-          const breakEvenPrice = s.qty > 0 ? Math.max(0, (s.totalCost - s.cashDivs) / (s.qty * (1 - effRate))) : 0;
-          const symNetValue = s.netSell + s.cashDivs;
+          const breakEvenPrice = s.qty > 0 ? Math.max(0, s.remainingCost / (s.qty * (1 - effRate))) : 0;
+          const symNetValue = s.netSell + s.realizedProceeds + s.cashDivs;
           const symPnL = symNetValue - s.totalCost;
           const symPnLPct = s.totalCost > 0 ? (symPnL / s.totalCost) * 100 : 0;
-          const symXirr = computeXIRR([...s.cashflows, { date: today, amount: s.netSell }]);
+          const symFlows = s.netSell > 0 ? [...s.cashflows, { date: today, amount: s.netSell }] : [...s.cashflows];
+          const symXirr = computeXIRR(symFlows);
           const weightPct = totalNetSell > 0 ? (s.netSell / totalNetSell) * 100 : 0;
           const distToBE = breakEvenPrice > 0 ? ((curPrice - breakEvenPrice) / breakEvenPrice) * 100 : 0;
           const priceInfo = state.prices[s.symbol] || {};
-          return { ...s, curPrice, changePct: priceInfo.changePct || 0, priceSource: priceInfo.source || t('manualSource'), breakEvenPrice, distToBE, netValue: symNetValue, pnl: symPnL, pnlPct: symPnLPct, xirr: symXirr, weightPct, beatBankVND: symNetValue - s.bankVal };
+          return {
+            ...s,
+            curPrice,
+            changePct: priceInfo.changePct || 0,
+            priceSource: priceInfo.source || t('manualSource'),
+            breakEvenPrice,
+            distToBE,
+            netValue: symNetValue,
+            pnl: symPnL,
+            pnlPct: symPnLPct,
+            xirr: symXirr,
+            weightPct,
+            beatBankVND: (s.netSell + s.bankInflowFutureVal) - s.bankBuyFutureVal
+          };
         }).sort((a, b) => b.netSell - a.netSell);
 
-        const riskLimit = Number(state.settings.concentrationLimitPct || 35);
-        const overweightHoldings = holdings.length > 1 ? holdings.filter((h) => h.weightPct > riskLimit) : [];
-        enrichedLots.sort((a, b) => b.buyDate.localeCompare(a.buyDate));
+        // Active holdings have remaining shares > 0 (keep sold-out accessible when specifically filtered)
+        const holdings = allSymbolStats.filter((h) => h.qty > 0 || (filterSymbols && filterSymbols.includes(h.symbol)));
 
-        return { lotCount: filteredLots.length, enrichedLots, holdings, totalCost, totalSellFees, totalSellTax, totalNetSell, totalCashDivs, totalNetValue, netPnL, absReturnPct, avgHeldDays, xirr, bankCompareValue, beatBankVND, alphaPct, overweightHoldings };
+        const riskLimit = Number(state.settings.concentrationLimitPct || 35);
+        const activeOnly = holdings.filter((h) => h.qty > 0);
+        const overweightHoldings = activeOnly.length > 1 ? activeOnly.filter((h) => h.weightPct > riskLimit) : [];
+        enrichedLots.sort((a, b) => b.buyDate.localeCompare(a.buyDate));
+        enrichedSells.sort((a, b) => b.sellDate.localeCompare(a.sellDate));
+
+        // Merged Buy & Sell transaction log for Dashboard
+        const txLog = [
+          ...enrichedLots.map((l) => ({ kind: 'BUY', date: l.buyDate, symbol: l.symbol, qty: l.qty, remainingQty: l.remainingQty, price: l.buyPrice, platform: l.platform, feePct: l.buyFeePct, heldDays: l.heldDays, pnl: l.pnl, pnlPct: l.pnlPct, id: l.id })),
+          ...enrichedSells.map((s) => ({ kind: 'SELL', date: s.sellDate, symbol: s.symbol, qty: s.qty, price: s.sellPrice, platform: s.platform, feePct: s.sellFeePct, pnl: s.realizedPnL, pnlPct: s.realizedPnLPct, netProceeds: s.netProceeds, id: s.id }))
+        ].sort((a, b) => b.date.localeCompare(a.date));
+
+        return {
+          lotCount: filteredLots.length,
+          sellCount: filteredSells.length,
+          enrichedLots,
+          enrichedSells,
+          txLog,
+          holdings,
+          allSymbolStats,
+          totalCost,
+          remainingTotalCost,
+          totalSellFees,
+          totalSellTax,
+          totalNetSell,
+          totalRealizedProceeds,
+          totalRealizedCost,
+          totalRealizedPnL,
+          totalCashDivs,
+          totalNetValue,
+          netPnL,
+          absReturnPct,
+          avgHeldDays,
+          xirr,
+          bankCompareValue: bankBuyFutureVal,
+          beatBankVND,
+          alphaPct,
+          overweightHoldings
+        };
       }
 
       // ===== LIVE VIETNAMESE STOCK FETCHER (VPS + 1Y VNDirect OHLC) =====
@@ -1915,16 +2235,13 @@
             pts[pts.length - 1].value = h.curPrice;
           }
 
-          // Map each buy lot onto nearest chart point
+          // Map each buy lot and sell onto nearest chart point
           const buyMarkers = h.lots
             .filter((l) => l.buyDate >= pts[0].date)
-            .map((l) => ({
-              date: l.buyDate,
-              price: l.buyPrice,
-              qty: l.qty,
-              symbol: l.symbol,
-              platform: l.platform
-            }));
+            .map((l) => ({ date: l.buyDate, price: l.buyPrice, qty: l.qty, symbol: l.symbol, platform: l.platform }));
+          const sellMarkers = (h.sells || [])
+            .filter((s) => s.sellDate >= pts[0].date)
+            .map((s) => ({ date: s.sellDate, price: s.sellPrice, qty: s.qty, symbol: s.symbol, platform: s.platform }));
 
           return {
             mode: 'PRICE',
@@ -1933,18 +2250,18 @@
             referenceLine: h.breakEvenPrice,
             referenceLabel: t('chartBELabel'),
             buyMarkers,
+            sellMarkers,
             isPositive: h.curPrice >= h.breakEvenPrice
           };
         }
 
-        // Portfolio / Multi-select Basket Mode: Net Value vs Accumulated Cost Basis
+        // Portfolio / Multi-select Basket Mode: Net Value vs Remaining Cost Basis (FIFO partial-sell aware)
         const dateSet = new Set();
-        analysis.holdings.forEach((h) => {
+        analysis.allSymbolStats.forEach((h) => {
           (state.prices[h.symbol]?.history || []).forEach((pt) => {
             if (pt.date >= cutoffISO) dateSet.add(pt.date);
           });
         });
-        // Only add buy dates if no market history exists yet (offline fallback)
         if (dateSet.size === 0) {
           analysis.enrichedLots.forEach((l) => {
             if (l.buyDate >= cutoffISO) dateSet.add(l.buyDate);
@@ -1953,17 +2270,14 @@
         dateSet.add(today);
 
         let dates = [...dateSet].sort();
-        // Thin out if too many points (> 75) while keeping first & last dates
         if (dates.length > 75) {
           const step = Math.ceil(dates.length / 70);
           dates = dates.filter((d, i) => i === 0 || i === dates.length - 1 || i % step === 0);
         }
 
         const sellTaxPct = state.settings.includeSellTax ? Number(state.settings.sellTaxPct || 0.1) : 0;
-
-        // Build helper to lookup close price on or before date d (with smooth earliest-bar fallback)
         const priceLookup = {};
-        analysis.holdings.forEach((h) => {
+        analysis.allSymbolStats.forEach((h) => {
           priceLookup[h.symbol] = state.prices[h.symbol]?.history || [];
         });
 
@@ -1976,31 +2290,56 @@
           return hist[0].close;
         }
 
+        const chronoLots = [...analysis.enrichedLots].sort((a, b) => a.buyDate.localeCompare(b.buyDate));
+        const chronoSells = [...analysis.enrichedSells].sort((a, b) => a.sellDate.localeCompare(b.sellDate));
+
         const pts = [];
         for (const d of dates) {
-          let netVal = 0;
-          let cumCost = 0;
-          for (const lot of analysis.enrichedLots) {
+          // Compute FIFO remaining shares per lot as of date d
+          const activeLotsBySym = {};
+          for (const lot of chronoLots) {
             if (lot.buyDate <= d) {
-              cumCost += lot.lotCost;
-              const p = d === today ? lot.curPrice : getCloseOnDate(lot.symbol, d, lot.buyPrice);
-              const sRate = (getPlatformSellFee(lot.platform) + sellTaxPct) / 100;
-              netVal += lot.qty * p * (1 - sRate);
+              if (!activeLotsBySym[lot.symbol]) activeLotsBySym[lot.symbol] = [];
+              activeLotsBySym[lot.symbol].push({ ...lot, remQty: lot.qty, remCost: lot.lotCost });
             }
           }
-          if (cumCost > 0) {
+          for (const sell of chronoSells) {
+            if (sell.sellDate <= d && activeLotsBySym[sell.symbol]) {
+              let need = sell.qty;
+              for (const lot of activeLotsBySym[sell.symbol]) {
+                if (need <= 0) break;
+                const take = Math.min(lot.remQty, need);
+                lot.remCost = Math.max(0, lot.remCost - (take / lot.qty) * lot.lotCost);
+                lot.remQty -= take;
+                need -= take;
+              }
+            }
+          }
+
+          let netVal = 0;
+          let cumCost = 0;
+          for (const lotsArr of Object.values(activeLotsBySym)) {
+            for (const lot of lotsArr) {
+              if (lot.remQty > 0) {
+                cumCost += lot.remCost;
+                const p = d === today ? lot.curPrice : getCloseOnDate(lot.symbol, d, lot.buyPrice);
+                const sRate = (getPlatformSellFee(lot.platform) + sellTaxPct) / 100;
+                netVal += lot.remQty * p * (1 - sRate);
+              }
+            }
+          }
+          if (cumCost > 0 || d === today) {
             pts.push({ date: d, value: netVal, cost: cumCost });
           }
         }
 
         if (pts.length === 0) {
-          pts.push({ date: today, value: analysis.totalNetSell, cost: analysis.totalCost });
+          pts.push({ date: today, value: analysis.totalNetSell, cost: analysis.remainingTotalCost });
         } else {
           pts[pts.length - 1].value = analysis.totalNetSell;
-          pts[pts.length - 1].cost = analysis.totalCost;
+          pts[pts.length - 1].cost = analysis.remainingTotalCost;
         }
 
-        // Group buy markers by date
         const buyByDate = {};
         analysis.enrichedLots.forEach((l) => {
           if (l.buyDate >= pts[0].date) {
@@ -2008,16 +2347,21 @@
             buyByDate[l.buyDate].push(l);
           }
         });
-
         const buyMarkers = Object.entries(buyByDate).map(([date, lots]) => {
           const pt = pts.find((p) => p.date >= date) || pts[pts.length - 1];
-          return {
-            date,
-            price: pt.value,
-            lots,
-            symbol: lots.map((x) => x.symbol).join('+'),
-            qty: lots.reduce((s, x) => s + x.qty, 0)
-          };
+          return { date, price: pt.value, lots, symbol: lots.map((x) => x.symbol).join('+'), qty: lots.reduce((s, x) => s + x.qty, 0) };
+        });
+
+        const sellByDate = {};
+        analysis.enrichedSells.forEach((s) => {
+          if (s.sellDate >= pts[0].date) {
+            if (!sellByDate[s.sellDate]) sellByDate[s.sellDate] = [];
+            sellByDate[s.sellDate].push(s);
+          }
+        });
+        const sellMarkers = Object.entries(sellByDate).map(([date, sells]) => {
+          const pt = pts.find((p) => p.date >= date) || pts[pts.length - 1];
+          return { date, price: pt.value, sells, symbol: sells.map((x) => x.symbol).join('+'), qty: sells.reduce((sum, x) => sum + x.qty, 0) };
         });
 
         return {
@@ -2027,6 +2371,7 @@
           referenceLine: null,
           referenceLabel: t('chartCostLabel'),
           buyMarkers,
+          sellMarkers,
           isPositive: analysis.netPnL >= 0
         };
       }
@@ -2100,15 +2445,19 @@
           <text x="${W - padR + 7}" y="${(pillY + 3.5).toFixed(1)}" fill="#FFFFFF" font-size="10" font-weight="800" class="num">${fmtAxisVal(lastPt.value, chartData.mode === 'PRICE')}</text>
         `;
 
-        // Buy point markers on the line chart
+        // Buy & Sell point markers on the line chart
         const markersHtml = chartData.buyMarkers.map((m) => {
           let idx = pts.findIndex((p) => p.date >= m.date);
           if (idx < 0) idx = pts.length - 1;
           const cx = xOf(idx).toFixed(1);
           const cy = yOf(m.price).toFixed(1);
-          return `
-            <circle cx="${cx}" cy="${cy}" r="5" fill="var(--line-accent)" stroke="var(--bg)" stroke-width="2" />
-          `;
+          return `<circle cx="${cx}" cy="${cy}" r="5" fill="var(--line-accent)" stroke="var(--bg)" stroke-width="2" />`;
+        }).join('') + (chartData.sellMarkers || []).map((m) => {
+          let idx = pts.findIndex((p) => p.date >= m.date);
+          if (idx < 0) idx = pts.length - 1;
+          const cx = xOf(idx).toFixed(1);
+          const cy = yOf(m.price).toFixed(1);
+          return `<circle cx="${cx}" cy="${cy}" r="5" fill="var(--neg)" stroke="var(--bg)" stroke-width="2" />`;
         }).join('');
 
         // X-axis date labels (start, mid, end)
@@ -2169,6 +2518,7 @@
                 <span class="chart-dot-legend"><span style="width:12px; height:2.5px; background:${strokeColor}; display:inline-block; border-radius:2px;"></span>${chartData.mode === 'PRICE' ? t('chartPriceLabel') : t('chartLineLabel')}</span>
                 <span class="chart-dot-legend"><span style="width:12px; height:0; border-top:1.5px dashed var(--cost-line); display:inline-block;"></span>${chartData.referenceLabel}</span>
                 <span class="chart-dot-legend"><span style="width:8px; height:8px; border-radius:50%; background:var(--line-accent); display:inline-block;"></span>${t('chartBuyMarker')} (${chartData.buyMarkers.length})</span>
+                ${(chartData.sellMarkers || []).length > 0 ? `<span class="chart-dot-legend"><span style="width:8px; height:8px; border-radius:50%; background:var(--neg); display:inline-block;"></span>${t('chartSellMarker')} (${chartData.sellMarkers.length})</span>` : ''}
               </div>
               <span style="font-size:11px; opacity:0.78;">${t('chartHint')}</span>
             </div>
@@ -2271,6 +2621,7 @@
 
         document.getElementById('lbl-portfolio-title').textContent = t('portfolioTitle');
         document.getElementById('tab-add-buy').textContent = t('addBuyTab');
+        document.getElementById('tab-add-sell').textContent = t('addSellTab');
         document.getElementById('tab-add-div').textContent = t('addDivTab');
         document.getElementById('lbl-sym').textContent = t('symLabel');
         document.getElementById('inp-symbol').placeholder = t('symPlaceholder');
@@ -2283,6 +2634,17 @@
         document.getElementById('lbl-thesis').textContent = t('thesisLabel');
         document.getElementById('inp-thesis').placeholder = t('thesisPlaceholder');
         document.getElementById('btn-submit-lot').textContent = t('submitLotBtn');
+
+        document.getElementById('lbl-sell-sym').textContent = t('sellSymLabel');
+        document.getElementById('btn-fetch-sell-price').textContent = t('fetchBtn');
+        document.getElementById('lbl-sell-qty').textContent = t('sellQtyLabel');
+        document.getElementById('lbl-sell-price').textContent = t('sellPriceLabel');
+        document.getElementById('lbl-sell-date').textContent = t('sellDateLabel');
+        document.getElementById('lbl-sell-platform').textContent = t('sellPlatformLabel');
+        document.getElementById('lbl-sell-fee-inp').textContent = t('sellFeeInpLabel');
+        document.getElementById('lbl-sell-note').textContent = t('sellNoteLabel');
+        document.getElementById('sell-note').placeholder = t('sellNotePlaceholder');
+        document.getElementById('btn-submit-sell').textContent = t('submitSellBtn');
 
         document.getElementById('lbl-div-sym').textContent = t('divSymLabel');
         document.getElementById('lbl-div-date').textContent = t('divDateLabel');
@@ -2397,21 +2759,43 @@
         const chartData = buildLineChartData(a, filterSyms);
         const lineChartHtml = renderStockLineChartHTML(chartData);
 
-        const buyLogHtml = a.enrichedLots.map((l) => `
-          <div class="buy-log-row" data-open-sym="${l.symbol}">
-            <div class="buy-log-left">
-              <div class="buy-log-sym" style="${getSymbolColor(l.symbol)}">${l.symbol}</div>
-              <div class="buy-log-info">
-                <div class="buy-log-title num">${l.buyDate} · ${l.qty.toLocaleString('vi-VN')} ${t('sharesUnit')}</div>
-                <div class="buy-log-meta">${l.platform} (${l.buyFeePct}%) · ${Math.round(l.heldDays)} ${t('daysUnit')}</div>
+        const buyLogHtml = a.txLog.map((tx) => {
+          if (tx.kind === 'SELL') {
+            return `
+              <div class="buy-log-row" data-open-sym="${tx.symbol}">
+                <div class="buy-log-left">
+                  <div class="buy-log-sym" style="${getSymbolColor(tx.symbol)}">${tx.symbol}</div>
+                  <div class="buy-log-info">
+                    <div class="buy-log-title num"><span class="tx-tag tx-tag-sell">${t('tagSell')}</span>${tx.date.slice(2)} · ${tx.qty.toLocaleString('vi-VN')} ${t('sharesUnit')}</div>
+                    <div class="buy-log-meta">${tx.platform} (${tx.feePct}%) · ${fmtVND(tx.netProceeds, true)}</div>
+                  </div>
+                </div>
+                <div class="buy-log-right">
+                  <div class="buy-log-price num">${t('sellAt')} ${fmtPrice(tx.price)} đ</div>
+                  <div class="buy-log-pnl num ${tx.pnl >= 0 ? 'text-pos' : 'text-neg'}">${fmtSignedVND(tx.pnl, true)} (${fmtPct(tx.pnlPct)})</div>
+                </div>
+              </div>
+            `;
+          }
+          const remBadge = tx.remainingQty < tx.qty
+            ? ` · ${tx.remainingQty === 0 ? t('soldOutTag') : t('remainingNote', tx.remainingQty.toLocaleString('vi-VN'), tx.qty.toLocaleString('vi-VN'))}`
+            : '';
+          return `
+            <div class="buy-log-row" data-open-sym="${tx.symbol}">
+              <div class="buy-log-left">
+                <div class="buy-log-sym" style="${getSymbolColor(tx.symbol)}">${tx.symbol}</div>
+                <div class="buy-log-info">
+                  <div class="buy-log-title num"><span class="tx-tag tx-tag-buy">${t('tagBuy')}</span>${tx.date.slice(2)} · ${tx.qty.toLocaleString('vi-VN')} ${t('sharesUnit')}</div>
+                  <div class="buy-log-meta">${tx.platform} (${tx.feePct}%) · ${Math.round(tx.heldDays)} ${t('daysUnit')}${remBadge}</div>
+                </div>
+              </div>
+              <div class="buy-log-right">
+                <div class="buy-log-price num">${t('buyAt')} ${fmtPrice(tx.price)} đ</div>
+                <div class="buy-log-pnl num ${tx.pnl >= 0 ? 'text-pos' : 'text-neg'}">${tx.remainingQty === 0 ? t('soldOutTag') : `${fmtSignedVND(tx.pnl, true)} (${fmtPct(tx.pnlPct)})`}</div>
               </div>
             </div>
-            <div class="buy-log-right">
-              <div class="buy-log-price num">${t('buyAt')} ${fmtPrice(l.buyPrice)} đ</div>
-              <div class="buy-log-pnl num ${l.pnl >= 0 ? 'text-pos' : 'text-neg'}">${fmtSignedVND(l.pnl, true)} (${fmtPct(l.pnlPct)})</div>
-            </div>
-          </div>
-        `).join('');
+          `;
+        }).join('');
 
         const riskHtml = a.overweightHoldings.length > 0 ? `
           <div class="bento-card bento-alert span-full">
@@ -2454,6 +2838,7 @@
               <div class="kv-list">
                 <div class="kv-row"><span>${t('totalCostLabel')}</span><span class="num">${fmtVND(a.totalCost, true)}</span></div>
                 <div class="kv-row"><span>${t('estSellCost')}</span><span class="num">-${fmtVND(a.totalSellFees + a.totalSellTax, true)}</span></div>
+                ${a.sellCount > 0 ? `<div class="kv-row"><span>${t('realizedPnLLabel')}</span><span class="num">${fmtSignedVND(a.totalRealizedPnL, true)}</span></div>` : ''}
                 ${a.totalCashDivs > 0 ? `<div class="kv-row"><span>${t('cashDivsLabel')}</span><span class="num">+${fmtVND(a.totalCashDivs, true)}</span></div>` : ''}
               </div>
             </div>
@@ -2479,7 +2864,7 @@
             <div class="bento-card bento-surface span-half">
               <div class="card-header-row" style="margin-bottom:4px;">
                 <span style="font-weight:700; font-size:14.5px;">${t('allocTitle')}</span>
-                <span class="num" style="font-size:12px; color:var(--text-muted);">${t('tickersCount', a.holdings.length)}</span>
+                <span class="num" style="font-size:12px; color:var(--text-muted);">${t('tickersCount', a.holdings.filter((h) => h.qty > 0).length)}</span>
               </div>
               <div class="seg-bar">${segBarHtml}</div>
               <div class="legend-wrap">${legendHtml}</div>
@@ -2488,11 +2873,11 @@
             <!-- RISK RADAR -->
             ${riskHtml}
 
-            <!-- PURCHASE TIMELINE & BUY PRICES LOG ON DASHBOARD -->
+            <!-- BUY & SELL TRANSACTION LOG ON DASHBOARD -->
             <div class="bento-card bento-surface span-full">
               <div class="card-header-row" style="margin-bottom:4px;">
-                <span style="font-weight:700; font-size:14.5px;">${t('buyLogTitle')}</span>
-                <span class="num" style="font-size:12px; color:var(--text-muted);">${t('buyLogSub', a.enrichedLots.length)}</span>
+                <span style="font-weight:700; font-size:14.5px;">${t('txLogTitle')}</span>
+                <span class="num" style="font-size:12px; color:var(--text-muted);">${t('txLogSub', a.enrichedLots.length, a.enrichedSells.length)}</span>
               </div>
               <div class="buy-log-list">${buyLogHtml}</div>
             </div>
@@ -2601,18 +2986,40 @@
         if (!h) { closeStockModal(); return; }
         const isSim = simulatedPrices[sym] > 0;
 
-        const lotsHtml = h.lots.sort((x, y) => y.buyDate.localeCompare(x.buyDate)).map((l) => `
+        const lotsHtml = h.lots.sort((x, y) => y.buyDate.localeCompare(x.buyDate)).map((l) => {
+          const remInfo = l.remainingQty < l.qty
+            ? ` · ${l.remainingQty === 0 ? t('soldOutTag') : t('remainingNote', l.remainingQty.toLocaleString('vi-VN'), l.qty.toLocaleString('vi-VN'))}`
+            : '';
+          return `
           <div class="lot-item">
             <div class="lot-top">
               <span class="num">${l.qty.toLocaleString('vi-VN')} ${t('sharesUnit')} @ ${fmtPrice(l.buyPrice)} đ</span>
-              <span class="num ${l.pnl >= 0 ? 'text-pos' : 'text-neg'}">${fmtSignedVND(l.pnl, true)} (${fmtPct(l.pnlPct)})</span>
+              <span class="num ${l.pnl >= 0 ? 'text-pos' : 'text-neg'}">${l.remainingQty === 0 ? t('soldOutTag') : `${fmtSignedVND(l.pnl, true)} (${fmtPct(l.pnlPct)})`}</span>
             </div>
             <div class="lot-sub">
-              <span>${l.buyDate} · ${l.platform} (${l.buyFeePct}%) · ${Math.round(l.heldDays)} ${t('daysUnit')}</span>
+              <span>${l.buyDate} · ${l.platform} (${l.buyFeePct}%) · ${Math.round(l.heldDays)} ${t('daysUnit')}${remInfo}</span>
               <button data-del-lot="${l.id}" style="background:none; border:none; color:var(--neg); font-weight:700; cursor:pointer; padding:0;">${t('deleteText')}</button>
             </div>
             ${l.thesis ? `<div class="lot-thesis">“${escapeHTML(l.thesis)}”</div>` : ''}
-          </div>`).join('');
+          </div>`;
+        }).join('');
+
+        const sellsHtml = (h.sells && h.sells.length) ? `
+          <div style="margin-top:14px;">
+            <div style="font-size:13px; font-weight:700; margin-bottom:8px;">${t('sellHistoryTitle', h.sells.length)}</div>
+            ${h.sells.sort((x, y) => y.sellDate.localeCompare(x.sellDate)).map((s) => `
+              <div class="lot-item" style="padding:10px 12px;">
+                <div class="lot-top" style="font-size:12.5px;">
+                  <span class="num"><span class="tx-tag tx-tag-sell">${t('tagSell')}</span>${s.qty.toLocaleString('vi-VN')} ${t('sharesUnit')} @ ${fmtPrice(s.sellPrice)} đ</span>
+                  <span class="num ${s.realizedPnL >= 0 ? 'text-pos' : 'text-neg'}">${fmtSignedVND(s.realizedPnL, true)} (${fmtPct(s.realizedPnLPct)})</span>
+                </div>
+                <div class="lot-sub">
+                  <span>${s.sellDate} · ${s.platform} · ${fmtVND(s.netProceeds, true)}</span>
+                  <button data-del-sell="${s.id}" style="background:none; border:none; color:var(--neg); font-weight:700; cursor:pointer; padding:0;">${t('deleteText')}</button>
+                </div>
+                ${s.note ? `<div class="lot-thesis">“${escapeHTML(s.note)}”</div>` : ''}
+              </div>`).join('')}
+          </div>` : '';
 
         const divsHtml = h.dividends.length ? `
           <div style="margin-top:14px;">
@@ -2644,28 +3051,39 @@
             </div>
             <div class="mini-stats-row" style="margin-top:8px;">
               <div><div class="mini-stat-label">${t('modalPnL')}</div><div class="mini-stat-val num">${fmtSignedVND(h.pnl, true)}</div></div>
-              <div><div class="mini-stat-label">${t('trueBE')}</div><div class="mini-stat-val num">${fmtPrice(h.breakEvenPrice)} đ</div></div>
-              <div><div class="mini-stat-label">${t('modalVsBank')}</div><div class="mini-stat-val num">${fmtSignedVND(h.beatBankVND, true)}</div></div>
+              <div><div class="mini-stat-label">${t('trueBE')}</div><div class="mini-stat-val num">${h.qty > 0 ? `${fmtPrice(h.breakEvenPrice)} đ` : '—'}</div></div>
+              <div><div class="mini-stat-label">${h.sells && h.sells.length ? t('sellRealizedPnLRow') : t('modalVsBank')}</div><div class="mini-stat-val num">${h.sells && h.sells.length ? fmtSignedVND(h.realizedPnL, true) : fmtSignedVND(h.beatBankVND, true)}</div></div>
             </div>
           </div>
           <div class="settings-card" style="padding:12px 13px; margin-bottom:13px;">
             <div style="font-size:12px; font-weight:700; margin-bottom:7px;">${t('whatIfTitle')}</div>
             <div class="input-row">
-              <input id="inp-whatif-price" class="form-input num" type="number" step="any" value="${h.curPrice}" style="padding:8px 10px; min-height:40px;" />
+              <input id="inp-whatif-price" class="form-input num" type="number" step="any" value="${h.curPrice}" style="padding:8px 10px; height:40px;" />
               <button id="btn-apply-whatif" class="btn-secondary" style="min-height:40px;">${t('tryPriceBtn')}</button>
               <button id="btn-save-manual-price" class="btn-secondary" style="min-height:40px;">${t('savePriceBtn')}</button>
             </div>
             ${isSim ? `<div style="margin-top:6px; font-size:12px; color:var(--pos); display:flex; justify-content:space-between;"><span>${t('simActiveNote', fmtPrice(h.curPrice))}</span><a href="#" id="btn-reset-whatif" style="color:inherit; font-weight:700;">${t('backLivePrice')}</a></div>` : ''}
           </div>
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:6px; flex-wrap:wrap;">
             <div style="font-size:13.5px; font-weight:700;">${t('lotHistoryTitle', h.lots.length)}</div>
-            <button id="btn-quick-add-sym" class="pill-chip" style="padding:4px 10px; font-size:11.5px; min-height:30px;">${t('buyMoreBtn', sym)}</button>
+            <div style="display:flex; gap:6px;">
+              ${h.qty > 0 ? `<button id="btn-quick-sell-sym" class="pill-chip" style="padding:4px 10px; font-size:11.5px; min-height:30px; color:var(--neg); border-color:var(--neg);">${t('sellMoreBtn', sym)}</button>` : ''}
+              <button id="btn-quick-add-sym" class="pill-chip" style="padding:4px 10px; font-size:11.5px; min-height:30px;">${t('buyMoreBtn', sym)}</button>
+            </div>
           </div>
-          ${lotsHtml}${divsHtml}
+          ${lotsHtml}${sellsHtml}${divsHtml}
         `;
 
         document.getElementById('btn-close-modal').onclick = closeStockModal;
-        document.getElementById('btn-quick-add-sym').onclick = () => { closeStockModal(); document.getElementById('inp-symbol').value = sym; switchTab('add'); };
+        document.getElementById('btn-quick-add-sym').onclick = () => { closeStockModal(); switchTab('add'); switchAddSubTab('buy'); document.getElementById('inp-symbol').value = sym; };
+        const quickSellBtn = document.getElementById('btn-quick-sell-sym');
+        if (quickSellBtn) {
+          quickSellBtn.onclick = () => {
+            closeStockModal();
+            switchTab('add');
+            switchAddSubTab('sell', sym);
+          };
+        }
         document.getElementById('btn-apply-whatif').onclick = () => { const v = parseSmartVNPrice(document.getElementById('inp-whatif-price').value); if (v > 0) { simulatedPrices[sym] = v; renderStockModalBody(); } };
         document.getElementById('btn-save-manual-price').onclick = () => {
           const v = parseSmartVNPrice(document.getElementById('inp-whatif-price').value);
@@ -2679,6 +3097,7 @@
         const resetWhatIf = document.getElementById('btn-reset-whatif');
         if (resetWhatIf) resetWhatIf.onclick = (e) => { e.preventDefault(); delete simulatedPrices[sym]; renderStockModalBody(); };
         document.querySelectorAll('[data-del-lot]').forEach((btn) => btn.onclick = () => { state.lots = state.lots.filter((l) => l.id !== btn.getAttribute('data-del-lot')); saveState(); showToast(t('deletedLot')); renderAll(); renderStockModalBody(); });
+        document.querySelectorAll('[data-del-sell]').forEach((btn) => btn.onclick = () => { state.sells = (state.sells || []).filter((s) => s.id !== btn.getAttribute('data-del-sell')); saveState(); showToast(t('toastDeletedSell')); renderAll(); renderStockModalBody(); });
         document.querySelectorAll('[data-del-div]').forEach((btn) => btn.onclick = () => { state.dividends = state.dividends.filter((d) => d.id !== btn.getAttribute('data-del-div')); saveState(); showToast(t('deletedDiv')); renderAll(); renderStockModalBody(); });
       }
 
@@ -2697,7 +3116,108 @@
         const curPlat = inpPlat.value || 'TCBS';
         inpPlat.innerHTML = Object.keys(state.settings.platforms).map((p) => `<option value="${p}">${p}</option>`).join('');
         inpPlat.value = state.settings.platforms[curPlat] ? curPlat : 'TCBS';
+
+        const sellPlat = document.getElementById('sell-platform');
+        const curSellPlat = sellPlat.value || 'TCBS';
+        sellPlat.innerHTML = Object.keys(state.settings.platforms).map((p) => `<option value="${p}">${p}</option>`).join('');
+        sellPlat.value = state.settings.platforms[curSellPlat] ? curSellPlat : 'TCBS';
+
         syncAddFormFees();
+        populateSellForm();
+      }
+
+      function populateSellForm(preferredSym = null) {
+        const a = analyzeSubset(null, 'ALL', false);
+        const activeHoldings = a.holdings.filter((h) => h.qty > 0);
+        const sel = document.getElementById('sell-symbol');
+        const prev = preferredSym || sel.value;
+        if (!activeHoldings.length) {
+          sel.innerHTML = `<option value="">${t('noHoldingsToSell')}</option>`;
+          document.getElementById('sell-avail-hint').textContent = '';
+          updateSellPreview();
+          return;
+        }
+        sel.innerHTML = activeHoldings.map((h) => `<option value="${h.symbol}">${h.symbol} (${h.qty.toLocaleString('vi-VN')} ${t('sharesUnit')})</option>`).join('');
+        if (activeHoldings.some((h) => h.symbol === prev)) sel.value = prev;
+        syncSellSymbolDefaults();
+      }
+
+      function syncSellSymbolDefaults() {
+        const sym = document.getElementById('sell-symbol').value;
+        if (!sym) { updateSellPreview(); return; }
+        const h = analyzeSubset([sym], 'ALL', false).holdings[0];
+        if (!h) { updateSellPreview(); return; }
+        document.getElementById('sell-avail-hint').textContent = t('sellAvailLabel', h.qty.toLocaleString('vi-VN'));
+        const defaultPlat = h.lots.find((l) => l.remainingQty > 0)?.platform || 'TCBS';
+        const sellPlat = document.getElementById('sell-platform');
+        if (state.settings.platforms[defaultPlat]) sellPlat.value = defaultPlat;
+        document.getElementById('sell-fee').value = getPlatformSellFee(sellPlat.value);
+        if (!document.getElementById('sell-price').value && h.curPrice > 0) {
+          document.getElementById('sell-price').value = h.curPrice;
+        }
+        updateSellPreview();
+      }
+
+      function estimateFIFOCost(symbol, qtyToSell) {
+        const h = analyzeSubset([symbol], 'ALL', false).holdings[0];
+        if (!h || qtyToSell <= 0) return { avail: 0, cost: 0 };
+        let need = Math.min(qtyToSell, h.qty);
+        let cost = 0;
+        const lotsAsc = [...h.lots].sort((a, b) => a.buyDate.localeCompare(b.buyDate));
+        for (const lot of lotsAsc) {
+          if (need <= 0) break;
+          if (lot.remainingQty <= 0) continue;
+          const take = Math.min(lot.remainingQty, need);
+          cost += (take / lot.qty) * lot.lotCost;
+          need -= take;
+        }
+        return { avail: h.qty, cost };
+      }
+
+      function updateSellPreview() {
+        const sym = document.getElementById('sell-symbol').value;
+        const qty = Math.round(Number(document.getElementById('sell-qty').value || 0));
+        const priceVND = parseSmartVNPrice(document.getElementById('sell-price').value);
+        const feePct = Number(document.getElementById('sell-fee').value || 0);
+        const taxPct = state.settings.includeSellTax ? Number(state.settings.sellTaxPct || 0.1) : 0;
+        const previewEl = document.getElementById('sell-calc-preview');
+        document.getElementById('sell-price-vnd-preview').textContent = priceVND > 0 ? `= ${fmtPrice(priceVND)} đ` : '';
+
+        if (!sym || qty <= 0 || priceVND <= 0) {
+          previewEl.textContent = t('sellPreviewEmpty');
+          return;
+        }
+        const { avail, cost } = estimateFIFOCost(sym, qty);
+        if (qty > avail) {
+          previewEl.innerHTML = `<div class="text-neg" style="font-weight:700;">${t('toastExceedQty', avail.toLocaleString('vi-VN'))}</div>`;
+          return;
+        }
+        const gross = qty * priceVND;
+        const feeTax = gross * ((feePct + taxPct) / 100);
+        const net = gross - feeTax;
+        const pnl = net - cost;
+        const pnlPct = cost > 0 ? (pnl / cost) * 100 : 0;
+        previewEl.innerHTML = `
+          <div class="kv-row"><span>${t('sellGrossVal')}</span><span class="num">${fmtVND(gross)}</span></div>
+          <div class="kv-row" style="margin-top:4px;"><span>${t('sellFeeTaxRow', feePct, taxPct)}</span><span class="num">-${fmtVND(feeTax)}</span></div>
+          <div class="kv-row" style="margin-top:4px;"><strong>${t('sellNetProceedsRow')}</strong><strong class="num">${fmtVND(net)}</strong></div>
+          <div class="kv-row" style="margin-top:6px; padding-top:6px; border-top:1px solid var(--border); font-size:13.5px;">
+            <strong>${t('sellRealizedPnLRow')}</strong>
+            <strong class="num ${pnl >= 0 ? 'text-pos' : 'text-neg'}">${fmtSignedVND(pnl)} (${fmtPct(pnlPct)})</strong>
+          </div>`;
+      }
+
+      function switchAddSubTab(mode, preferredSellSym = null) {
+        document.getElementById('tab-add-buy').classList.toggle('active', mode === 'buy');
+        document.getElementById('tab-add-sell').classList.toggle('active', mode === 'sell');
+        document.getElementById('tab-add-div').classList.toggle('active', mode === 'div');
+        document.getElementById('form-add-lot').style.display = mode === 'buy' ? 'block' : 'none';
+        document.getElementById('form-add-sell').style.display = mode === 'sell' ? 'block' : 'none';
+        document.getElementById('form-add-div').style.display = mode === 'div' ? 'block' : 'none';
+        if (mode === 'sell') {
+          document.getElementById('sell-price').value = '';
+          populateSellForm(preferredSellSym);
+        }
       }
 
       function syncAddFormFees() {
@@ -2745,6 +3265,7 @@
         document.querySelectorAll('.nav-btn').forEach((btn) => btn.classList.toggle('active', btn.getAttribute('data-tab') === tab));
         if (tab === 'dashboard') renderDashboard();
         if (tab === 'portfolio') renderPortfolio();
+        if (tab === 'add') populateSellForm();
         if (tab === 'settings') renderSettings();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
@@ -2780,12 +3301,13 @@
         document.getElementById('btn-refresh').onclick = () => fetchLivePrices(null, false);
         document.getElementById('btn-privacy').onclick = () => { state.settings.privacyMode = !state.settings.privacyMode; saveState(); renderAll(); showToast(state.settings.privacyMode ? t('toastPrivOn') : t('toastPrivOff')); };
         document.getElementById('btn-theme').onclick = () => { state.settings.theme = state.settings.theme === 'dark' ? 'light' : 'dark'; saveState(); applyTheme(); showToast(state.settings.theme === 'dark' ? t('toastDark') : t('toastLight')); };
-        document.getElementById('btn-clear-demo').onclick = () => { state.isDemo = false; state.lots = []; state.dividends = []; state.prices = {}; scopeMode = 'ALL'; selectedSymbols.clear(); saveState(); renderAll(); switchTab('add'); showToast(t('toastClearedDemo')); };
+        document.getElementById('btn-clear-demo').onclick = () => { state.isDemo = false; state.lots = []; state.sells = []; state.dividends = []; state.prices = {}; scopeMode = 'ALL'; selectedSymbols.clear(); saveState(); renderAll(); switchTab('add'); showToast(t('toastClearedDemo')); };
         document.getElementById('portfolio-platform-filter').onchange = (e) => { portfolioPlatformFilter = e.target.value; renderPortfolio(); };
         document.getElementById('btn-toggle-multiselect').onclick = () => { portfolioMultiMode = !portfolioMultiMode; if (!portfolioMultiMode) selectedSymbols.clear(); renderPortfolio(); };
-        document.getElementById('tab-add-buy').onclick = () => { document.getElementById('tab-add-buy').classList.add('active'); document.getElementById('tab-add-div').classList.remove('active'); document.getElementById('form-add-lot').style.display = 'block'; document.getElementById('form-add-div').style.display = 'none'; };
-        document.getElementById('tab-add-div').onclick = () => { document.getElementById('tab-add-div').classList.add('active'); document.getElementById('tab-add-buy').classList.remove('active'); document.getElementById('form-add-lot').style.display = 'none'; document.getElementById('form-add-div').style.display = 'block'; };
-        document.querySelectorAll('.ticker-mini').forEach((btn) => btn.onclick = () => { document.getElementById('inp-symbol').value = btn.getAttribute('data-sym'); document.getElementById('btn-fetch-one').click(); });
+        document.getElementById('tab-add-buy').onclick = () => switchAddSubTab('buy');
+        document.getElementById('tab-add-sell').onclick = () => switchAddSubTab('sell');
+        document.getElementById('tab-add-div').onclick = () => switchAddSubTab('div');
+        document.querySelectorAll('.ticker-mini[data-sym]').forEach((btn) => btn.onclick = () => { document.getElementById('inp-symbol').value = btn.getAttribute('data-sym'); document.getElementById('btn-fetch-one').click(); });
         document.getElementById('btn-fetch-one').onclick = async () => {
           const sym = document.getElementById('inp-symbol').value.trim().toUpperCase();
           if (!sym) return showToast(t('enterSymFirst'));
@@ -2796,7 +3318,68 @@
         document.getElementById('inp-platform').onchange = syncAddFormFees;
         ['inp-qty', 'inp-price', 'inp-buy-fee'].forEach((id) => document.getElementById(id).oninput = updateBuyPreview);
         document.getElementById('inp-date').value = todayISO();
+        document.getElementById('sell-date').value = todayISO();
         document.getElementById('div-date').value = todayISO();
+
+        // Sell form bindings
+        document.getElementById('sell-symbol').onchange = () => { document.getElementById('sell-price').value = ''; syncSellSymbolDefaults(); };
+        document.getElementById('sell-platform').onchange = () => {
+          document.getElementById('sell-fee').value = getPlatformSellFee(document.getElementById('sell-platform').value);
+          updateSellPreview();
+        };
+        ['sell-qty', 'sell-price', 'sell-fee'].forEach((id) => document.getElementById(id).oninput = updateSellPreview);
+        document.querySelectorAll('.sell-pct-btn').forEach((btn) => {
+          btn.onclick = () => {
+            const sym = document.getElementById('sell-symbol').value;
+            if (!sym) return;
+            const h = analyzeSubset([sym], 'ALL', false).holdings[0];
+            if (!h || h.qty <= 0) return;
+            const pct = Number(btn.getAttribute('data-pct'));
+            const q = pct === 100 ? h.qty : Math.max(1, Math.floor((h.qty * pct) / 100));
+            document.getElementById('sell-qty').value = q;
+            updateSellPreview();
+          };
+        });
+        document.getElementById('btn-fetch-sell-price').onclick = async () => {
+          const sym = document.getElementById('sell-symbol').value;
+          if (!sym) return;
+          const res = await fetchLivePrices([sym], true);
+          if (res[sym]) { document.getElementById('sell-price').value = res[sym].price; updateSellPreview(); }
+          else showToast(t('notFoundPrice', sym));
+        };
+        document.getElementById('form-add-sell').onsubmit = (e) => {
+          e.preventDefault();
+          const sym = document.getElementById('sell-symbol').value;
+          const qty = Math.round(Number(document.getElementById('sell-qty').value));
+          const sellPrice = parseSmartVNPrice(document.getElementById('sell-price').value);
+          const sellDate = document.getElementById('sell-date').value;
+          const platform = document.getElementById('sell-platform').value;
+          const sellFeePct = Number(document.getElementById('sell-fee').value || 0);
+          const sellTaxPct = state.settings.includeSellTax ? Number(state.settings.sellTaxPct || 0.1) : 0;
+          const note = document.getElementById('sell-note').value.trim();
+
+          if (!sym || qty <= 0 || sellPrice <= 0 || !sellDate) return showToast(t('fillRequired'));
+          const { avail } = estimateFIFOCost(sym, qty);
+          if (qty > avail) return showToast(t('toastExceedQty', avail.toLocaleString('vi-VN')));
+
+          if (!Array.isArray(state.sells)) state.sells = [];
+          state.sells.push({
+            id: 'sell-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+            symbol: sym,
+            qty,
+            sellPrice,
+            sellDate,
+            platform,
+            sellFeePct,
+            sellTaxPct,
+            note
+          });
+          saveState();
+          e.target.reset();
+          document.getElementById('sell-date').value = todayISO();
+          showToast(t('toastSold', qty.toLocaleString('vi-VN'), sym));
+          switchTab('dashboard');
+        };
 
         document.getElementById('form-add-lot').onsubmit = async (e) => {
           e.preventDefault();
@@ -2857,7 +3440,7 @@
           const file = e.target.files[0]; if (!file) return;
           const reader = new FileReader();
           reader.onload = () => {
-            try { const parsed = JSON.parse(reader.result); if (!Array.isArray(parsed.lots)) throw new Error('Invalid'); state = parsed; saveState(); renderAll(); showToast(t('toastImported', state.lots.length)); }
+            try { const parsed = JSON.parse(reader.result); if (!Array.isArray(parsed.lots)) throw new Error('Invalid'); parsed.sells = Array.isArray(parsed.sells) ? parsed.sells : []; state = parsed; saveState(); renderAll(); showToast(t('toastImported', state.lots.length)); }
             catch (err) { showToast(t('toastInvalidFile')); }
           };
           reader.readAsText(file); e.target.value = '';
@@ -2870,7 +3453,7 @@
         };
         document.getElementById('btn-wipe-all').onclick = () => {
           if (!confirm(t('confirmWipe'))) return;
-          state.isDemo = false; state.lots = []; state.dividends = []; state.prices = {}; scopeMode = 'ALL'; selectedSymbols.clear(); saveState(); renderAll(); showToast(t('toastWiped'));
+          state.isDemo = false; state.lots = []; state.sells = []; state.dividends = []; state.prices = {}; scopeMode = 'ALL'; selectedSymbols.clear(); saveState(); renderAll(); showToast(t('toastWiped'));
         };
         document.getElementById('stock-modal').onclick = (e) => { if (e.target.id === 'stock-modal') closeStockModal(); };
       }
