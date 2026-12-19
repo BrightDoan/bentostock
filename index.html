@@ -138,11 +138,24 @@
       transition: background var(--transition), color var(--transition);
     }
 
+    /* Fixed safe-area shield so scrolling content never overlaps iPhone clock/battery/signal */
+    .status-bar-shield {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: env(safe-area-inset-top);
+      background: var(--bg);
+      z-index: 95;
+      pointer-events: none;
+      transition: background var(--transition);
+    }
+
     /* Tuned for iPhone 12 (390x844) + graceful desktop scaling */
     .app-shell {
       max-width: 430px;
       margin: 0 auto;
-      padding: calc(14px + env(safe-area-inset-top)) 14px calc(126px + env(safe-area-inset-bottom));
+      padding: calc(14px + env(safe-area-inset-top)) 14px calc(156px + env(safe-area-inset-bottom));
     }
 
     @media (display-mode: standalone) {
@@ -154,7 +167,7 @@
     @media (min-width: 820px) {
       .app-shell {
         max-width: 940px;
-        padding: 24px 24px 120px;
+        padding: 24px 24px 140px;
       }
     }
 
@@ -204,6 +217,7 @@
     }
     .live-dot.loading { background: #F59E0B; animation: pulse 0.9s infinite; }
     .live-dot.error { background: var(--neg); }
+    .live-dot.closed { background: var(--text-muted); opacity: 0.7; }
     @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 
     .stale-banner {
@@ -237,7 +251,7 @@
     .topbar-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-shrink: 0;
     }
 
@@ -258,10 +272,72 @@
       padding: 0;
       transition: transform 0.15s ease, background var(--transition);
     }
+    .icon-btn.labeled {
+      width: auto;
+      min-width: 38px;
+      height: 40px;
+      border-radius: 13px;
+      flex-direction: column;
+      gap: 1px;
+      padding: 3px 6px;
+    }
+    .icon-btn.labeled svg { width: 14px; height: 14px; }
+    .icon-btn-lbl {
+      font-size: 8.5px;
+      font-weight: 700;
+      line-height: 1;
+      opacity: 0.78;
+      letter-spacing: -0.01em;
+    }
     .icon-btn:active { transform: scale(0.92); }
     .icon-btn.spinning svg { animation: spin 0.8s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
     .icon-btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* Beginner glossary (?) help button */
+    .help-tip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      border: 1px solid currentColor;
+      background: transparent;
+      color: inherit;
+      font-size: 9.5px;
+      font-weight: 800;
+      line-height: 1;
+      padding: 0;
+      margin-left: 3px;
+      cursor: pointer;
+      opacity: 0.78;
+      vertical-align: middle;
+      font-family: inherit;
+      flex-shrink: 0;
+    }
+    .help-tip:active { transform: scale(0.88); opacity: 1; }
+
+    /* Unified DD/MM/YYYY overlay on native date inputs so iOS system language never clashes */
+    .date-vn-wrap {
+      position: relative;
+      width: 100%;
+    }
+    .date-vn-wrap input[type="date"] {
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
+    .date-vn-wrap .date-vn-display {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
 
     /* ===== DEMO BANNER ===== */
     .demo-banner {
@@ -396,10 +472,12 @@
 
     .hero-compare-bar {
       display: flex;
+      align-items: center;
+      justify-content: space-between;
       height: 34px;
       border-radius: 10px;
       overflow: hidden;
-      background: rgba(0, 0, 0, 0.14);
+      background: rgba(0, 0, 0, 0.16);
       margin-bottom: 10px;
     }
     .hero-compare-fill {
@@ -407,12 +485,19 @@
       color: #FFFFFF;
       display: flex;
       align-items: center;
+      height: 100%;
       padding: 0 11px;
       font-size: 11.5px;
       font-weight: 700;
       min-width: fit-content;
       white-space: nowrap;
       transition: width 0.4s ease;
+    }
+    .hero-compare-fill.neg {
+      background: rgba(239, 68, 68, 0.72);
+      color: #FFFFFF;
+      width: auto !important;
+      border-radius: 10px;
     }
     .hero-compare-bench {
       flex: 1;
@@ -975,9 +1060,9 @@
       position: relative;
       display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 6px;
-      border-radius: var(--radius-pill);
+      gap: 4px;
+      padding: 5px;
+      border-radius: 30px;
       background: var(--nav-bg);
       border: 1px solid var(--nav-border);
       backdrop-filter: blur(14px);
@@ -989,11 +1074,11 @@
     }
     .nav-indicator {
       position: absolute;
-      top: 6px;
-      left: 6px;
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
+      top: 5px;
+      left: 5px;
+      width: 68px;
+      height: 48px;
+      border-radius: 24px;
       background: var(--nav-active-bg);
       z-index: 0;
       pointer-events: none;
@@ -1003,20 +1088,36 @@
     .nav-btn {
       position: relative;
       z-index: 1;
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
+      width: 68px;
+      height: 48px;
+      border-radius: 24px;
       border: none;
       background: transparent;
       color: var(--nav-fg);
       display: inline-flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 2px;
+      padding: 0;
       cursor: pointer;
+      font-family: inherit;
       transition: color 0.18s ease, transform 0.18s ease;
     }
-    .nav-btn.active { background: transparent; color: var(--nav-active-fg); transform: scale(1.06); }
-    .nav-btn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+    .nav-btn.active { background: transparent; color: var(--nav-active-fg); transform: scale(1.03); }
+    .nav-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+    .nav-lbl { font-size: 9.5px; font-weight: 700; line-height: 1; letter-spacing: -0.01em; pointer-events: none; white-space: nowrap; }
+
+    .chart-empty-box {
+      padding: 28px 16px;
+      text-align: center;
+      border-radius: var(--radius-md);
+      background: var(--surface-2);
+      border: 1px dashed var(--border);
+      color: var(--text-muted);
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
 
     @keyframes tabSlideFromRight {
       from { opacity: 0.25; transform: translateX(28px); }
@@ -1079,6 +1180,7 @@
   </style>
 </head>
 <body>
+  <div class="status-bar-shield" aria-hidden="true"></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <div class="app-shell">
@@ -1095,15 +1197,21 @@
         </div>
       </div>
       <div class="topbar-actions">
-        <button class="icon-btn" id="btn-lang" title="Switch VI / EN" aria-label="Language">EN</button>
-        <button class="icon-btn" id="btn-refresh" title="Refresh prices" aria-label="Refresh">
+        <button class="icon-btn labeled" id="btn-lang" title="Đổi ngôn ngữ / Language" aria-label="Language">
+          <span id="lbl-btn-lang-code" style="font-size:11.5px; font-weight:800; line-height:1.1;">EN</span>
+          <span class="icon-btn-lbl" id="lbl-btn-lang">Ngôn ngữ</span>
+        </button>
+        <button class="icon-btn labeled" id="btn-refresh" title="Cập nhật giá / Refresh" aria-label="Refresh">
           <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+          <span class="icon-btn-lbl" id="lbl-btn-refresh">Giá</span>
         </button>
-        <button class="icon-btn" id="btn-privacy" title="Privacy Mode" aria-label="Privacy">
+        <button class="icon-btn labeled" id="btn-privacy" title="Ẩn/hiện số tiền / Privacy" aria-label="Privacy">
           <svg id="icon-eye" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+          <span class="icon-btn-lbl" id="lbl-btn-privacy">Ẩn tiền</span>
         </button>
-        <button class="icon-btn" id="btn-theme" title="Dark / Light" aria-label="Theme">
+        <button class="icon-btn labeled" id="btn-theme" title="Sáng / Tối / Theme" aria-label="Theme">
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <span class="icon-btn-lbl" id="lbl-btn-theme">Giao diện</span>
         </button>
       </div>
     </header>
@@ -1180,7 +1288,10 @@
 
             <div class="form-group full">
               <label class="form-label" for="inp-date" id="lbl-buy-date"></label>
-              <input id="inp-date" class="form-input" type="date" required />
+              <div class="date-vn-wrap">
+                <input id="inp-date" class="form-input" type="date" required />
+                <span class="date-vn-display" id="inp-date-display"></span>
+              </div>
             </div>
 
             <div class="form-group">
@@ -1191,6 +1302,10 @@
             <div class="form-group">
               <label class="form-label" for="inp-buy-fee" id="lbl-buy-fee"></label>
               <input id="inp-buy-fee" class="form-input num" type="number" min="0" max="5" step="0.01" value="0.15" required />
+            </div>
+
+            <div class="form-group full" style="margin-top:-4px;">
+              <div id="lbl-fee-reminder-buy" style="font-size:11px; color:var(--text-muted); line-height:1.35;"></div>
             </div>
 
             <div class="form-group full">
@@ -1241,7 +1356,10 @@
 
             <div class="form-group full">
               <label class="form-label" for="sell-date" id="lbl-sell-date"></label>
-              <input id="sell-date" class="form-input" type="date" required />
+              <div class="date-vn-wrap">
+                <input id="sell-date" class="form-input" type="date" required />
+                <span class="date-vn-display" id="sell-date-display"></span>
+              </div>
             </div>
 
             <div class="form-group">
@@ -1272,7 +1390,10 @@
             </div>
             <div class="form-group full">
               <label class="form-label" for="div-date" id="lbl-div-date"></label>
-              <input id="div-date" class="form-input" type="date" required />
+              <div class="date-vn-wrap">
+                <input id="div-date" class="form-input" type="date" required />
+                <span class="date-vn-display" id="div-date-display"></span>
+              </div>
             </div>
             <div class="form-group full">
               <label class="form-label" for="div-type" id="lbl-div-type"></label>
@@ -1334,6 +1455,7 @@
 
       <div class="settings-card">
         <h3 id="lbl-set-fees"></h3>
+        <p id="lbl-fee-reminder-set" style="font-size:11.5px; color:var(--text-muted); margin:-4px 0 10px; line-height:1.4;"></p>
         <div class="platform-fee-row" style="font-size:11.5px; color:var(--text-muted); font-weight:700;">
           <span id="lbl-col-plat"></span>
           <span style="text-align:right;" id="lbl-col-bfee"></span>
@@ -1374,15 +1496,19 @@
       <div class="nav-indicator" id="nav-indicator"></div>
       <button class="nav-btn active" data-tab="dashboard" aria-label="Dashboard">
         <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>
+        <span class="nav-lbl" id="nav-lbl-dashboard">Tổng quan</span>
       </button>
       <button class="nav-btn" data-tab="portfolio" aria-label="Portfolio">
         <svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+        <span class="nav-lbl" id="nav-lbl-portfolio">Danh mục</span>
       </button>
       <button class="nav-btn" data-tab="add" aria-label="Add">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
+        <span class="nav-lbl" id="nav-lbl-add">Giao dịch</span>
       </button>
       <button class="nav-btn" data-tab="settings" aria-label="Settings">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+        <span class="nav-lbl" id="nav-lbl-settings">Cài đặt</span>
       </button>
     </div>
   </nav>
@@ -1440,6 +1566,27 @@
           retryBtn: 'Thử lại',
           lastBackupNote: (d) => `Sao lưu JSON gần nhất: ${d} · Tự động sao lưu kép IndexedDB`,
           noBackupYet: 'Chưa xuất file JSON · Đã bật sao lưu kép IndexedDB (nên xuất JSON định kỳ)',
+          navDashboard: 'Tổng quan',
+          navPortfolio: 'Danh mục',
+          navAdd: 'Giao dịch',
+          navSettings: 'Cài đặt',
+          btnLangLbl: 'Ngôn ngữ',
+          btnRefreshLbl: 'Giá',
+          btnPrivacyLbl: 'Ẩn tiền',
+          btnThemeLbl: 'Giao diện',
+          closedStatus: (src, time) => `Giá đóng cửa (${src}) • ${time}`,
+          liveStatus: (src, time) => `${src} Live • ${time}`,
+          chartEmptyNote: 'Biểu đồ sẽ hiển thị khi có từ 2 ngày dữ liệu giao dịch trở lên.',
+          chartVsCostSub: 'so với vốn bỏ ra',
+          needGainToBE: (pct) => `Cần tăng +${pct}% để hoà vốn`,
+          aboveBE: (pct) => `Lãi +${pct}% trên hoà vốn`,
+          feeReminder: 'Mặc định 0,15% chỉ là mức phổ biến tham khảo — hãy kiểm tra & điều chỉnh theo biểu phí thực tế của CTCK bạn dùng.',
+          helpXirr: 'XIRR là lãi suất thực tế quy theo năm (%/năm), tính đúng ngày nạp/rút tiền từng lô để so sánh công bằng với lãi gửi tiết kiệm.',
+          helpOpp: 'Chi phí cơ hội cho biết nếu số tiền mua cổ phiếu được gửi ngân hàng đúng các ngày mua (tính theo đúng số ngày thực giữ), hôm nay bạn có bao nhiêu tiền.',
+          helpBE: 'Hoà vốn thực là mức giá bạn cần bán ra để sau khi trừ phí mua, phí bán và thuế 0,1% thì không bị lỗ.',
+          helpDistBE: 'Khoảng cách giữa giá hiện tại và giá hoà vốn thực (cho biết cổ phiếu đang lãi trên hoà vốn hay cần tăng thêm bao nhiêu % để hoà vốn).',
+          helpTax: 'Thuế TNCN chứng khoán tại Việt Nam hiện là 0,1% trên tổng giá trị bán, bị khấu trừ tự động khi bạn đặt lệnh bán.',
+          helpLot: 'Mỗi lần bạn mua thêm cổ phiếu (dù cùng mã nhưng khác ngày/giá) được tính là 1 lô mua riêng để tính XIRR và FIFO chính xác.',
           portfolioShort: 'Danh mục',
           totalRetAfterFee: 'Lãi tổng (sau phí)',
           avgHeld: 'Nắm giữ TB',
@@ -1637,6 +1784,27 @@
           retryBtn: 'Retry',
           lastBackupNote: (d) => `Last JSON export: ${d} · IndexedDB mirror active`,
           noBackupYet: 'No JSON export yet · IndexedDB mirror active (export JSON periodically)',
+          navDashboard: 'Home',
+          navPortfolio: 'Holdings',
+          navAdd: 'Trade',
+          navSettings: 'Settings',
+          btnLangLbl: 'Lang',
+          btnRefreshLbl: 'Sync',
+          btnPrivacyLbl: 'Hide',
+          btnThemeLbl: 'Theme',
+          closedStatus: (src, time) => `Prev Close (${src}) • ${time}`,
+          liveStatus: (src, time) => `${src} Live • ${time}`,
+          chartEmptyNote: 'Chart will appear once at least 2 trading days of data are available.',
+          chartVsCostSub: 'vs cost basis',
+          needGainToBE: (pct) => `Needs +${pct}% to break even`,
+          aboveBE: (pct) => `+${pct}% above break-even`,
+          feeReminder: 'Default 0.15% is a common estimate — please verify & update to match your broker’s actual fee schedule.',
+          helpXirr: 'XIRR is your true annualized return (%/yr) weighted by the exact date and size of each buy/sell, making it directly comparable to bank savings rates.',
+          helpOpp: 'Opportunity Cost shows how much you would have today if you put the exact same money into bank savings on your exact buy dates for the actual holding days.',
+          helpBE: 'True Break-Even is the selling price needed so you break even after buy fee, sell fee, and 0.1% sell tax.',
+          helpDistBE: 'How far the current price is from your True Break-Even (either above break-even or how much % gain is needed to break even).',
+          helpTax: 'Vietnam stock personal income tax (PIT) is 0.1% on gross sell value, withheld automatically when selling.',
+          helpLot: 'Each stock purchase (even of the same ticker on a different date/price) is tracked as a separate buy lot for accurate XIRR & FIFO.',
           portfolioShort: 'Portfolio',
           totalRetAfterFee: 'Total Net Return',
           avgHeld: 'Avg Holding',
@@ -1957,9 +2125,30 @@
         if (compact) {
           if (abs >= 1e9) return `${sign}${(abs / 1e9).toFixed(2)}${isEn ? 'B' : ' tỷ'}`;
           if (abs >= 1e6) return `${sign}${(abs / 1e6).toFixed(2)}${isEn ? 'M' : ' tr'}`;
-          if (abs >= 1e3) return `${sign}${(abs / 1e3).toFixed(0)}k`;
         }
         return `${sign}${Math.round(abs).toLocaleString('vi-VN')} đ`;
+      }
+      function fmtDateVN(iso) {
+        if (!iso || typeof iso !== 'string') return '';
+        const parts = iso.split('-');
+        if (parts.length !== 3) return iso;
+        return `${parts[2]}/${parts[1]}/${parts[0]}`;
+      }
+      function isVNMarketOpen() {
+        try {
+          const now = new Date();
+          const vnStr = now.toLocaleString('en-US', { timeZone: 'Asia/Ho_Chi_Minh', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false });
+          const [wd, timePart] = vnStr.split(' ');
+          if (wd === 'Sat' || wd === 'Sun') return false;
+          const [h, m] = timePart.split(':').map(Number);
+          const mins = h * 60 + m;
+          return (mins >= 9 * 60 && mins <= 11 * 60 + 30) || (mins >= 13 * 60 && mins <= 15 * 60);
+        } catch (e) {
+          return false;
+        }
+      }
+      function helpTipHtml(key) {
+        return `<button type="button" class="help-tip" data-help-key="${key}" aria-label="Help">?</button>`;
       }
       function fmtAxisVal(val, isPriceMode) {
         if (!isPriceMode && state.settings.privacyMode) return '•••';
@@ -2418,25 +2607,28 @@
           state.lastSyncDate = todayISO();
           saveState();
           const timeStr = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
-          updatePriceStatus(`${vpsSuccess ? 'VPS Live' : 'VNDirect'} • ${timeStr}`, false, false);
+          const srcName = vpsSuccess ? 'VPS' : 'VNDirect';
+          const marketOpen = isVNMarketOpen();
+          updatePriceStatus(marketOpen ? t('liveStatus', srcName, timeStr) : t('closedStatus', srcName, timeStr), false, false, !marketOpen);
           if (!silent) showToast(t('toastUpdated', count));
           renderAll();
         } else {
           priceSyncError = true;
-          updatePriceStatus(t('offlineStatus'), false, true);
+          updatePriceStatus(t('offlineStatus'), false, true, false);
           if (!silent) showToast(t('toastOffline'));
           renderAll();
         }
         return updated;
       }
 
-      function updatePriceStatus(text, isLoading, isError = false) {
+      function updatePriceStatus(text, isLoading, isError = false, isClosed = false) {
         const dot = document.getElementById('live-dot');
         const label = document.getElementById('price-status-text');
         if (label) label.textContent = text;
         if (dot) {
           dot.classList.toggle('loading', !!isLoading);
           dot.classList.toggle('error', !isLoading && !!isError);
+          dot.classList.toggle('closed', !isLoading && !isError && !!isClosed);
         }
       }
 
@@ -2735,7 +2927,8 @@
         const deltaPct = chartData.mode === 'PRICE'
           ? (firstVal > 0 ? ((lastPt.value - firstVal) / firstVal) * 100 : 0)
           : (lastPt.cost > 0 ? ((lastPt.value - lastPt.cost) / lastPt.cost) * 100 : 0);
-        const deltaSuffix = chartData.mode === 'PRICE' ? `(${chartTimeframe})` : `(${t('chartCostLabel')})`;
+        const deltaSuffix = chartData.mode === 'PRICE' ? `(${chartTimeframe})` : t('chartVsCostSub');
+        const hasEnoughDays = pts.length >= 2 && pts[0].date !== lastPt.date;
 
         return `
           <div class="bento-card bento-surface span-full" id="line-chart-card">
@@ -2750,10 +2943,11 @@
                 ${chartData.mode === 'PRICE' ? `${fmtPrice(lastPt.value)} đ` : fmtVND(lastPt.value)}
               </div>
               <div class="chart-readout-sub num" id="chart-readout-sub">
-                ${lastPt.date} · <span class="${deltaPct >= 0 ? 'text-pos' : 'text-neg'}" style="font-weight:700;">${fmtPct(deltaPct)} ${deltaSuffix}</span>
+                ${fmtDateVN(lastPt.date)} · <span class="${deltaPct >= 0 ? 'text-pos' : 'text-neg'}" style="font-weight:700;">${fmtPct(deltaPct)} ${deltaSuffix}</span>
               </div>
             </div>
 
+            ${hasEnoughDays ? `
             <div class="stock-chart-box" id="stock-chart-box">
               <svg class="stock-chart-svg" id="stock-chart-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
                 <defs>
@@ -2785,6 +2979,7 @@
               </div>
               <span style="font-size:11px; opacity:0.78;">${t('chartHint')}</span>
             </div>
+            ` : `<div class="chart-empty-box">${t('chartEmptyNote')}</div>`}
           </div>
         `;
       }
@@ -2854,7 +3049,7 @@
           const buyBadge = buyOnDay
             ? ` · <strong style="color:var(--line-accent);">${t('chartBuyMarker')}: ${buyOnDay.symbol} (${buyOnDay.qty} ${t('sharesUnit')})</strong>`
             : '';
-          subEl.innerHTML = `${pt.date} · <span class="${chg >= 0 ? 'text-pos' : 'text-neg'}" style="font-weight:700;">${fmtPct(chg)}</span>${buyBadge}`;
+          subEl.innerHTML = `${fmtDateVN(pt.date)} · <span class="${chg >= 0 ? 'text-pos' : 'text-neg'}" style="font-weight:700;">${fmtPct(chg)}</span>${buyBadge}`;
         }
 
         function resetInspect() {
@@ -2863,9 +3058,9 @@
           const last = pts[pts.length - 1];
           const base = chartData.mode === 'PRICE' ? pts[0].value : last.cost;
           const chg = base > 0 ? ((last.value - base) / base) * 100 : 0;
-          const suffix = chartData.mode === 'PRICE' ? `(${chartTimeframe})` : `(${t('chartCostLabel')})`;
+          const suffix = chartData.mode === 'PRICE' ? `(${chartTimeframe})` : t('chartVsCostSub');
           valEl.textContent = chartData.mode === 'PRICE' ? `${fmtPrice(last.value)} đ` : fmtVND(last.value);
-          subEl.innerHTML = `${last.date} · <span class="${chg >= 0 ? 'text-pos' : 'text-neg'}" style="font-weight:700;">${fmtPct(chg)} ${suffix}</span>`;
+          subEl.innerHTML = `${fmtDateVN(last.date)} · <span class="${chg >= 0 ? 'text-pos' : 'text-neg'}" style="font-weight:700;">${fmtPct(chg)} ${suffix}</span>`;
         }
 
         box.onmousemove = (e) => inspectClientX(e.clientX);
@@ -2878,7 +3073,19 @@
       // ===== RENDERING =====
       function applyStaticTranslations() {
         document.documentElement.lang = state.settings.lang === 'en' ? 'en' : 'vi';
-        document.getElementById('btn-lang').textContent = state.settings.lang === 'en' ? 'VI' : 'EN';
+        const langCodeEl = document.getElementById('lbl-btn-lang-code');
+        if (langCodeEl) langCodeEl.textContent = state.settings.lang === 'en' ? 'VI' : 'EN';
+        const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+        setTxt('lbl-btn-lang', t('btnLangLbl'));
+        setTxt('lbl-btn-refresh', t('btnRefreshLbl'));
+        setTxt('lbl-btn-privacy', t('btnPrivacyLbl'));
+        setTxt('lbl-btn-theme', t('btnThemeLbl'));
+        setTxt('nav-lbl-dashboard', t('navDashboard'));
+        setTxt('nav-lbl-portfolio', t('navPortfolio'));
+        setTxt('nav-lbl-add', t('navAdd'));
+        setTxt('nav-lbl-settings', t('navSettings'));
+        setTxt('lbl-fee-reminder-buy', t('feeReminder'));
+        setTxt('lbl-fee-reminder-set', t('feeReminder'));
         document.getElementById('demo-banner-text').innerHTML = t('demoText');
         document.getElementById('btn-clear-demo').textContent = t('clearDemo');
 
@@ -3013,7 +3220,8 @@
           : (isShortTerm ? t('shortTermNote', Math.round(a.avgHeldDays)) : t('avgHoldNote', Math.round(a.avgHeldDays)));
 
         const displayRate = (!isShortTerm && a.xirr !== null) ? a.xirr : a.absReturnPct;
-        const barPct = Math.max(38, Math.min(82, displayRate <= 0 ? 38 : (displayRate / (displayRate + benchRate)) * 100));
+        const isNegRate = displayRate < 0;
+        const barPct = isNegRate ? 0 : Math.max(24, Math.min(82, (displayRate / (displayRate + benchRate)) * 100));
 
         const segColors = ['var(--seg-1)', 'var(--seg-2)', 'var(--seg-3)', 'var(--seg-4)', 'var(--seg-5)', 'var(--seg-6)'];
         const segBarHtml = a.holdings.map((h, i) => `<div class="seg-item" style="width:${Math.max(2, h.weightPct)}%; background:${segColors[i % segColors.length]};" data-open-sym="${h.symbol}"></div>`).join('');
@@ -3029,7 +3237,7 @@
                 <div class="buy-log-left">
                   <div class="buy-log-sym" style="${getSymbolColor(tx.symbol)}">${tx.symbol}</div>
                   <div class="buy-log-info">
-                    <div class="buy-log-title num"><span class="tx-tag tx-tag-sell">${t('tagSell')}</span>${tx.date.slice(2)} · ${tx.qty.toLocaleString('vi-VN')} ${t('sharesUnit')}</div>
+                    <div class="buy-log-title num" style="white-space:normal;"><span class="tx-tag tx-tag-sell">${t('tagSell')}</span>${fmtDateVN(tx.date)} · ${tx.qty.toLocaleString('vi-VN')} ${t('sharesUnit')}</div>
                     <div class="buy-log-meta">${tx.platform} (${tx.feePct}%) · ${fmtVND(tx.netProceeds, true)}</div>
                   </div>
                 </div>
@@ -3048,7 +3256,7 @@
               <div class="buy-log-left">
                 <div class="buy-log-sym" style="${getSymbolColor(tx.symbol)}">${tx.symbol}</div>
                 <div class="buy-log-info">
-                  <div class="buy-log-title num"><span class="tx-tag tx-tag-buy">${t('tagBuy')}</span>${tx.date.slice(2)} · ${tx.qty.toLocaleString('vi-VN')} ${t('sharesUnit')}</div>
+                  <div class="buy-log-title num" style="white-space:normal;"><span class="tx-tag tx-tag-buy">${t('tagBuy')}</span>${fmtDateVN(tx.date)} · ${tx.qty.toLocaleString('vi-VN')} ${t('sharesUnit')}</div>
                   <div class="buy-log-meta">${tx.platform} (${tx.feePct}%) · ${Math.round(tx.heldDays)} ${t('daysUnit')}${remBadge}</div>
                 </div>
               </div>
@@ -3074,7 +3282,7 @@
         const isStaleSync = !state.isDemo && state.lastSyncDate && daysBetween(state.lastSyncDate, todayISO()) > 2;
         const staleBannerHtml = (priceSyncError || isStaleSync) ? `
           <div class="stale-banner">
-            <span>${t('stalePriceBanner', state.lastSyncDate || '')}</span>
+            <span>${t('stalePriceBanner', state.lastSyncDate ? fmtDateVN(state.lastSyncDate) : '')}</span>
             <button id="btn-retry-sync">${t('retryBtn')}</button>
           </div>` : '';
 
@@ -3084,26 +3292,26 @@
             <!-- HERO XIRR -->
             <div class="bento-card bento-hero span-hero">
               <div class="card-header-row">
-                <span class="card-tag">${isShortTerm ? t('shortTag') : t('xirrTag')}</span>
+                <span class="card-tag">${isShortTerm ? t('shortTag') : t('xirrTag')}${helpTipHtml('helpXirr')}</span>
                 <span style="font-size:11.5px; font-weight:700; opacity:0.86;">${scopeLabel}</span>
               </div>
               <div class="hero-metric num"><span id="hero-xirr-num">${heroValText}</span><span class="hero-unit">${heroUnitText}</span></div>
               <div class="hero-sub">${alphaText}</div>
               <div class="hero-compare-bar">
-                <div class="hero-compare-fill num" style="width:${barPct}%;">${t('portfolioShort')} ${fmtPct(displayRate)}</div>
-                <div class="hero-compare-bench num">${benchName} ${benchRate.toFixed(1)}%</div>
+                <div class="hero-compare-fill num ${isNegRate ? 'neg' : ''}" ${isNegRate ? '' : `style="width:${barPct}%;"`}>${t('portfolioShort')} ${fmtPct(displayRate)}</div>
+                <div class="hero-compare-bench num">${benchName} +${benchRate.toFixed(1)}%</div>
               </div>
               <div class="mini-stats-row">
                 <div><div class="mini-stat-label">${t('totalRetAfterFee')}</div><div class="mini-stat-val num">${fmtPct(a.absReturnPct)}</div></div>
                 <div><div class="mini-stat-label">${t('avgHeld')}</div><div class="mini-stat-val num">${Math.round(a.avgHeldDays)} ${t('daysUnit')}</div></div>
-                <div><div class="mini-stat-label">${t('buyLotsCount')}</div><div class="mini-stat-val num">${a.lotCount} ${t('lotUnit')}</div></div>
+                <div><div class="mini-stat-label">${t('buyLotsCount')}${helpTipHtml('helpLot')}</div><div class="mini-stat-val num">${a.lotCount} ${t('lotUnit')}</div></div>
               </div>
             </div>
 
             <!-- SELL ALL TODAY -->
             <div class="bento-card bento-value span-side">
               <div class="card-header-row"><span class="card-tag">${t('sellAllToday')}</span></div>
-              <div style="font-size:11.5px; opacity:0.8;">${t('netTakeHome', state.settings.includeSellTax)}</div>
+              <div style="font-size:11.5px; opacity:0.8;">${t('netTakeHome', state.settings.includeSellTax)}${state.settings.includeSellTax ? helpTipHtml('helpTax') : ''}</div>
               <div class="big-num num" id="hero-netsell-num">${fmtVND(a.totalNetSell)}</div>
               <div class="med-num num" style="margin-bottom:6px;">${fmtSignedVND(a.netPnL)} <span style="font-size:12.5px; opacity:0.82;">(${fmtPct(a.absReturnPct)})</span></div>
               <div class="kv-list">
@@ -3120,7 +3328,7 @@
             <!-- OPPORTUNITY COST (EXACT PRORATED HOLDING DAYS) -->
             <div class="bento-card bento-opp span-half">
               <div class="card-header-row">
-                <span class="card-tag">${t('oppTag')}</span>
+                <span class="card-tag">${t('oppTag')}${helpTipHtml('helpOpp')}</span>
                 <span class="num" style="font-size:11.5px; font-weight:800;">${Math.round(a.avgHeldDays)} ${t('daysUnit')} · ${fmtPct(a.proratedBankPct)}</span>
               </div>
               <div style="font-size:12px; opacity:0.84;">
@@ -3205,11 +3413,13 @@
           const selArr = [...selectedSymbols].filter((s) => a.holdings.some((h) => h.symbol === s));
           if (selArr.length > 0) {
             const sub = analyzeSubset(selArr, portfolioPlatformFilter, false);
+            const subShort = sub.avgHeldDays < 30;
+            const subRateText = subShort ? `${t('shortTag')} ${fmtPct(sub.absReturnPct)}` : `XIRR ${sub.xirr !== null ? fmtPct(sub.xirr) : fmtPct(sub.absReturnPct)}${t('perYear')}`;
             basketEl.innerHTML = `
               <div class="basket-bar">
                 <div>
                   <div style="font-size:12px; font-weight:700; opacity:0.8;">${t('selectedCount', selArr.length, selArr.join(', '))}</div>
-                  <div class="num" style="font-size:17px; font-weight:800; margin-top:2px;">${fmtVND(sub.totalNetSell)} · XIRR ${sub.xirr !== null ? fmtPct(sub.xirr) : fmtPct(sub.absReturnPct)}${t('perYear')}</div>
+                  <div class="num" style="font-size:16px; font-weight:800; margin-top:2px;">${fmtVND(sub.totalNetSell)} · ${subRateText}</div>
                   <div class="num" style="font-size:12px; font-weight:600; opacity:0.85;">${t('netPnL')}: ${fmtSignedVND(sub.netPnL)} (${fmtPct(sub.absReturnPct)})</div>
                 </div>
                 <button class="basket-btn" id="btn-view-basket-dash">${t('analyzeBasket')}</button>
@@ -3233,6 +3443,15 @@
 
         listEl.innerHTML = a.holdings.map((h) => {
           const isSel = portfolioMultiMode && selectedSymbols.has(h.symbol);
+          const hHeldDays = h.avgHeldDays !== undefined ? h.avgHeldDays : (h.lots.length ? Math.max(...h.lots.map((l) => l.heldDays || 0)) : 0);
+          const hShort = hHeldDays < 30;
+          const rateLabel = hShort ? t('shortTag') : t('trueXirr');
+          const rateVal = hShort ? h.pnlPct : (h.xirr !== null ? h.xirr : h.pnlPct);
+          const rateStr = hShort ? fmtPct(h.pnlPct) : (h.xirr !== null ? `${fmtPct(h.xirr)}${t('perYear')}` : fmtPct(h.pnlPct));
+          const gainNeededPct = (h.curPrice > 0 && h.breakEvenPrice > h.curPrice)
+            ? ((h.breakEvenPrice - h.curPrice) / h.curPrice) * 100
+            : 0;
+          const beDistText = h.qty <= 0 ? '—' : (h.distToBE >= 0 ? t('aboveBE', h.distToBE.toFixed(2)) : t('needGainToBE', gainNeededPct.toFixed(2)));
           return `
             <div class="stock-card ${isSel ? 'selected' : ''}" data-sym="${h.symbol}">
               <div class="stock-top">
@@ -3249,14 +3468,15 @@
                 </div>
               </div>
               <div class="stock-bottom">
-                <div><div class="stock-bottom-label">${t('trueXirr')}</div><div class="stock-bottom-val num ${h.xirr !== null && h.xirr >= 0 ? 'text-pos' : 'text-neg'}">${h.xirr !== null ? `${fmtPct(h.xirr)}${t('perYear')}` : fmtPct(h.pnlPct)}</div></div>
-                <div><div class="stock-bottom-label">${t('trueBE')}</div><div class="stock-bottom-val num">${fmtPrice(h.breakEvenPrice)} đ</div></div>
-                <div style="text-align:right;"><div class="stock-bottom-label">${t('distBE')}</div><div class="stock-bottom-val num ${h.distToBE >= 0 ? 'text-pos' : 'text-neg'}">${fmtPct(h.distToBE)}</div></div>
+                <div><div class="stock-bottom-label">${rateLabel}${helpTipHtml('helpXirr')}</div><div class="stock-bottom-val num ${rateVal >= 0 ? 'text-pos' : 'text-neg'}">${rateStr}</div></div>
+                <div><div class="stock-bottom-label">${t('trueBE')}${helpTipHtml('helpBE')}</div><div class="stock-bottom-val num">${fmtPrice(h.breakEvenPrice)} đ</div></div>
+                <div style="text-align:right;"><div class="stock-bottom-label">${t('distBE')}${helpTipHtml('helpDistBE')}</div><div class="stock-bottom-val num ${h.distToBE >= 0 ? 'text-pos' : 'text-neg'}" style="font-size:11.5px;">${beDistText}</div></div>
               </div>
             </div>`;
         }).join('');
 
-        listEl.querySelectorAll('.stock-card').forEach((card) => card.onclick = () => {
+        listEl.querySelectorAll('.stock-card').forEach((card) => card.onclick = (e) => {
+          if (e.target.closest('.help-tip')) return;
           const sym = card.getAttribute('data-sym');
           if (portfolioMultiMode) {
             if (selectedSymbols.has(sym)) selectedSymbols.delete(sym); else selectedSymbols.add(sym);
@@ -3294,7 +3514,7 @@
               <span class="num ${l.pnl >= 0 ? 'text-pos' : 'text-neg'}">${l.remainingQty === 0 ? t('soldOutTag') : `${fmtSignedVND(l.pnl, true)} (${fmtPct(l.pnlPct)})`}</span>
             </div>
             <div class="lot-sub">
-              <span>${l.buyDate} · ${l.platform} (${l.buyFeePct}%) · ${Math.round(l.heldDays)} ${t('daysUnit')}${remInfo}</span>
+              <span>${fmtDateVN(l.buyDate)} · ${l.platform} (${l.buyFeePct}%) · ${Math.round(l.heldDays)} ${t('daysUnit')}${remInfo}</span>
               <button data-del-lot="${l.id}" style="background:none; border:none; color:var(--neg); font-weight:700; cursor:pointer; padding:0;">${t('deleteText')}</button>
             </div>
             ${l.thesis ? `<div class="lot-thesis">“${escapeHTML(l.thesis)}”</div>` : ''}
@@ -3311,7 +3531,7 @@
                   <span class="num ${s.realizedPnL >= 0 ? 'text-pos' : 'text-neg'}">${fmtSignedVND(s.realizedPnL, true)} (${fmtPct(s.realizedPnLPct)})</span>
                 </div>
                 <div class="lot-sub">
-                  <span>${s.sellDate} · ${s.platform} · ${fmtVND(s.netProceeds, true)}</span>
+                  <span>${fmtDateVN(s.sellDate)} · ${s.platform} · ${fmtVND(s.netProceeds, true)}</span>
                   <button data-del-sell="${s.id}" style="background:none; border:none; color:var(--neg); font-weight:700; cursor:pointer; padding:0;">${t('deleteText')}</button>
                 </div>
                 ${s.note ? `<div class="lot-thesis">“${escapeHTML(s.note)}”</div>` : ''}
@@ -3327,9 +3547,12 @@
                   <span>${d.type === 'cash' ? `+${fmtVND(d.amount)}` : `+${d.shares} ${t('sharesUnit')}`}</span>
                   <button data-del-div="${d.id}" style="background:none; border:none; color:var(--neg); font-weight:700; cursor:pointer;">${t('deleteText')}</button>
                 </div>
-                <div class="lot-sub"><span>${d.date}${d.note ? ' · ' + escapeHTML(d.note) : ''}</span></div>
+                <div class="lot-sub"><span>${fmtDateVN(d.date)}${d.note ? ' · ' + escapeHTML(d.note) : ''}</span></div>
               </div>`).join('')}
           </div>` : '';
+
+        const hHeldDays = h.avgHeldDays !== undefined ? h.avgHeldDays : (h.lots.length ? Math.max(...h.lots.map((l) => l.heldDays || 0)) : 0);
+        const hShort = hHeldDays < 30;
 
         document.getElementById('stock-modal-body').innerHTML = `
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
@@ -3344,7 +3567,7 @@
           <div class="bento-card bento-hero" style="margin-bottom:12px; padding:15px;">
             <div style="display:flex; justify-content:space-between; align-items:baseline;">
               <div><div style="font-size:11.5px; font-weight:700; opacity:0.82;">${t('modalNetSell', sym)}</div><div class="big-num num" style="margin:2px 0;">${fmtVND(h.netSell)}</div></div>
-              <div style="text-align:right;"><div style="font-size:11.5px; font-weight:700; opacity:0.82;">${t('trueXirr')}</div><div class="big-num num" style="margin:2px 0;">${h.xirr !== null ? fmtPct(h.xirr) : fmtPct(h.pnlPct)}</div></div>
+              <div style="text-align:right;"><div style="font-size:11.5px; font-weight:700; opacity:0.82;">${hShort ? t('shortTag') : t('trueXirr')}${helpTipHtml('helpXirr')}</div><div class="big-num num" style="margin:2px 0;">${hShort ? fmtPct(h.pnlPct) : (h.xirr !== null ? fmtPct(h.xirr) : fmtPct(h.pnlPct))}</div></div>
             </div>
             <div class="mini-stats-row" style="margin-top:8px;">
               <div><div class="mini-stat-label">${t('modalPnL')}</div><div class="mini-stat-val num">${fmtSignedVND(h.pnl, true)}</div></div>
@@ -3561,7 +3784,7 @@
       }
 
       const TABS = ['dashboard', 'portfolio', 'add', 'settings'];
-      const NAV_STEP_PX = 54; // 46px button + 8px gap
+      const NAV_STEP_PX = 72; // 68px button + 4px gap
 
       function setNavIndicator(idx, immediate = false) {
         const ind = document.getElementById('nav-indicator');
@@ -3605,7 +3828,7 @@
 
         function updateFromClientX(clientX) {
           const rect = nav.getBoundingClientRect();
-          const relX = clientX - rect.left - 6 - 23; // center of 46px thumb
+          const relX = clientX - rect.left - 5 - 34; // center of 68px thumb
           const clamped = Math.max(0, Math.min(maxOffset, relX));
           ind.style.transition = 'none';
           ind.style.transform = `translateX(${clamped}px)`;
@@ -3686,6 +3909,14 @@
         }, { passive: true });
       }
 
+      function syncDateDisplays() {
+        [['inp-date', 'inp-date-display'], ['sell-date', 'sell-date-display'], ['div-date', 'div-date-display']].forEach(([inpId, dispId]) => {
+          const inp = document.getElementById(inpId);
+          const disp = document.getElementById(dispId);
+          if (inp && disp) disp.textContent = fmtDateVN(inp.value) || 'DD/MM/YYYY';
+        });
+      }
+
       function renderAll() {
         applyTheme();
         applyStaticTranslations();
@@ -3693,20 +3924,30 @@
         renderDashboard();
         renderPortfolio();
         renderSettings();
+        syncDateDisplays();
         setNavIndicator(TABS.indexOf(currentTab), true);
         if (openModalSymbol) renderStockModalBody();
       }
 
       function escapeHTML(str) { return String(str).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); }
       let toastTimer = null;
-      function showToast(msg) {
+      function showToast(msg, duration = 2600) {
         const el = document.getElementById('toast');
         el.textContent = msg; el.classList.add('show');
-        clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+        clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), duration);
       }
 
       function initEvents() {
         initSwipeNavigation();
+        // Global beginner glossary (?) tooltip handler
+        document.addEventListener('click', (e) => {
+          const tipBtn = e.target.closest('.help-tip');
+          if (!tipBtn) return;
+          e.preventDefault();
+          e.stopPropagation();
+          const key = tipBtn.getAttribute('data-help-key');
+          if (key) showToast(t(key), 5500);
+        });
         document.getElementById('btn-lang').onclick = () => {
           state.settings.lang = state.settings.lang === 'en' ? 'vi' : 'en';
           if (state.settings.benchmarkName === 'Tiết kiệm NH' && state.settings.lang === 'en') state.settings.benchmarkName = 'Bank Savings';
@@ -3737,6 +3978,11 @@
         document.getElementById('inp-date').value = todayISO();
         document.getElementById('sell-date').value = todayISO();
         document.getElementById('div-date').value = todayISO();
+        ['inp-date', 'sell-date', 'div-date'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) { el.addEventListener('input', syncDateDisplays); el.addEventListener('change', syncDateDisplays); }
+        });
+        syncDateDisplays();
 
         // Sell form bindings
         document.getElementById('sell-symbol').onchange = () => { document.getElementById('sell-price').value = ''; syncSellSymbolDefaults(); };
