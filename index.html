@@ -1983,8 +1983,8 @@
         let totalGrossSell = 0, totalSellFees = 0, totalSellTax = 0, totalNetSell = 0;
         let totalRealizedProceeds = 0, totalRealizedCost = 0, totalRealizedPnL = 0;
         let totalCashDivs = 0;
-        let bankBuyFutureVal = 0, bankInflowFutureVal = 0;
-        let weightedDaysNum = 0;
+        let totalBankInterest = 0;
+        let weightedActualDaysNum = 0;
 
         const cashflows = [];
         const bySymbolMap = {};
@@ -1993,6 +1993,8 @@
 
         // 1) Prepare chronological lots per symbol for FIFO matching
         const sortedLots = [...filteredLots].sort((a, b) => a.buyDate.localeCompare(b.buyDate));
+        const firstBuyDays = sortedLots.length ? daysBetween(sortedLots[0].buyDate, today) : 0;
+
         for (const lot of sortedLots) {
           const sym = lot.symbol;
           const curPrice = getCurrentPrice(sym, useSimulated);
@@ -2002,8 +2004,6 @@
           const heldDays = daysBetween(lot.buyDate, today);
 
           totalCost += lotCost;
-          bankBuyFutureVal += lotCost * Math.pow(1 + benchRate, heldDays / 365);
-          weightedDaysNum += lotCost * heldDays;
           cashflows.push({ date: lot.buyDate, amount: -lotCost });
 
           const enrichedLot = {
@@ -2034,8 +2034,8 @@
               realizedCost: 0,
               realizedPnL: 0,
               cashDivs: 0,
-              bankBuyFutureVal: 0,
-              bankInflowFutureVal: 0,
+              bankInterest: 0,
+              weightedActualDaysNum: 0,
               lots: [],
               sells: [],
               dividends: [],
@@ -2044,24 +2044,20 @@
           }
           const s = bySymbolMap[sym];
           s.totalCost += lotCost;
-          s.bankBuyFutureVal += lotCost * Math.pow(1 + benchRate, heldDays / 365);
           s.lots.push(enrichedLot);
           s.cashflows.push({ date: lot.buyDate, amount: -lotCost });
         }
 
-        // 2) Apply stock dividends first (bonus shares at 0 cost) & cash dividends
+        // 2) Apply stock dividends (bonus shares at 0 cost) & cash dividends
         for (const div of filteredDivs) {
           const s = bySymbolMap[div.symbol];
           if (div.type === 'cash' && div.amount > 0) {
             totalCashDivs += div.amount;
             cashflows.push({ date: div.date, amount: div.amount });
-            const divFV = div.amount * Math.pow(1 + benchRate, daysBetween(div.date, today) / 365);
-            bankInflowFutureVal += divFV;
             if (s) {
               s.cashDivs += div.amount;
               s.dividends.push(div);
               s.cashflows.push({ date: div.date, amount: div.amount });
-              s.bankInflowFutureVal += divFV;
             }
           } else if (div.type === 'stock' && div.shares > 0 && s) {
             s.bonusQty += div.shares;
@@ -2069,7 +2065,7 @@
           }
         }
 
-        // 3) Apply FIFO sells chronologically
+        // 3) Apply FIFO sells chronologically — bank interest for sold portion stops on sellDate!
         const sortedSells = [...filteredSells].sort((a, b) => a.sellDate.localeCompare(b.sellDate));
         for (const sell of sortedSells) {
           const sym = sell.symbol;
@@ -2089,12 +2085,19 @@
               if (lot.remainingQty <= 0) continue;
               const take = Math.min(lot.remainingQty, qtyToConsume);
               const costPortion = (take / lot.qty) * lot.lotCost;
+              const soldHeldDays = daysBetween(lot.buyDate, sell.sellDate);
+              const soldBankInt = costPortion * (benchRate * soldHeldDays / 365);
+
               matchedCost += costPortion;
+              totalBankInterest += soldBankInt;
+              s.bankInterest += soldBankInt;
+              weightedActualDaysNum += costPortion * soldHeldDays;
+              s.weightedActualDaysNum += costPortion * soldHeldDays;
+
               lot.remainingQty -= take;
               lot.remainingCost = Math.max(0, lot.remainingCost - costPortion);
               qtyToConsume -= take;
             }
-            // If bonus shares remain, consume from bonusQty at 0 cost
             if (qtyToConsume > 0 && s.bonusQty > 0) {
               const takeBonus = Math.min(s.bonusQty, qtyToConsume);
               s.bonusQty -= takeBonus;
@@ -2104,12 +2107,10 @@
 
           const realizedPnL = netProceeds - matchedCost;
           const realizedPnLPct = matchedCost > 0 ? (realizedPnL / matchedCost) * 100 : 0;
-          const sellFV = netProceeds * Math.pow(1 + benchRate, daysBetween(sell.sellDate, today) / 365);
 
           totalRealizedProceeds += netProceeds;
           totalRealizedCost += matchedCost;
           totalRealizedPnL += realizedPnL;
-          bankInflowFutureVal += sellFV;
           cashflows.push({ date: sell.sellDate, amount: netProceeds });
 
           const enrichedSell = { ...sell, grossProceeds, fee, tax, netProceeds, matchedCost, realizedPnL, realizedPnLPct };
@@ -2119,16 +2120,23 @@
             s.realizedProceeds += netProceeds;
             s.realizedCost += matchedCost;
             s.realizedPnL += realizedPnL;
-            s.bankInflowFutureVal += sellFV;
             s.sells.push(enrichedSell);
             s.cashflows.push({ date: sell.sellDate, amount: netProceeds });
           }
         }
 
-        // 4) Value all remaining unsold shares at today's liquidation price
+        // 4) Value all remaining unsold shares at today's liquidation price + prorated bank interest up to today
         for (const s of Object.values(bySymbolMap)) {
           const curPrice = getCurrentPrice(s.symbol, useSimulated);
           for (const lot of s.lots) {
+            if (lot.remainingCost > 0) {
+              const remBankInt = lot.remainingCost * (benchRate * lot.heldDays / 365);
+              totalBankInterest += remBankInt;
+              s.bankInterest += remBankInt;
+              weightedActualDaysNum += lot.remainingCost * lot.heldDays;
+              s.weightedActualDaysNum += lot.remainingCost * lot.heldDays;
+            }
+
             const sellFeePct = getPlatformSellFee(lot.platform);
             const grossSell = lot.remainingQty * curPrice;
             const sellFee = grossSell * (sellFeePct / 100);
@@ -2136,7 +2144,6 @@
             const netSell = grossSell - sellFee - sellTax;
 
             lot.netSell = netSell;
-            // Lot P&L reflects remaining shares vs remaining cost (or 0 if fully sold)
             lot.pnl = lot.remainingQty > 0 ? (netSell - lot.remainingCost) : 0;
             lot.pnlPct = lot.remainingCost > 0 ? (lot.pnl / lot.remainingCost) * 100 : 0;
 
@@ -2153,7 +2160,6 @@
             totalSellTax += sellTax;
             totalNetSell += netSell;
           }
-          // Remaining bonus shares
           if (s.bonusQty > 0) {
             const sellFeePct = getPlatformSellFee(s.lots[0]?.platform || 'TCBS');
             const gSell = s.bonusQty * curPrice;
@@ -2172,12 +2178,14 @@
         const totalNetValue = totalNetSell + totalRealizedProceeds + totalCashDivs;
         const netPnL = totalNetValue - totalCost;
         const absReturnPct = totalCost > 0 ? (netPnL / totalCost) * 100 : 0;
-        const avgHeldDays = totalCost > 0 ? weightedDaysNum / totalCost : 0;
+        const avgHeldDays = totalCost > 0 ? weightedActualDaysNum / totalCost : 0;
         const xirr = computeXIRR(cashflows);
 
-        // Bank opportunity cost (100% mathematically consistent with XIRR!)
-        const bankCompareValue = Math.max(0, bankBuyFutureVal - bankInflowFutureVal);
-        const beatBankVND = (totalNetSell + bankInflowFutureVal) - bankBuyFutureVal;
+        // Prorated bank savings comparison: exact (benchRate * actualDays / 365)
+        const proratedBankPct = totalCost > 0 ? (totalBankInterest / totalCost) * 100 : 0;
+        const bankCompareValue = totalCost + totalBankInterest;
+        const beatBankVND = netPnL - totalBankInterest;
+        const beatBankPct = absReturnPct - proratedBankPct;
         const alphaPct = xirr !== null ? xirr - Number(state.settings.benchmarkRatePct || 6.0) : null;
 
         const allSymbolStats = Object.values(bySymbolMap).map((s) => {
@@ -2204,11 +2212,10 @@
             pnlPct: symPnLPct,
             xirr: symXirr,
             weightPct,
-            beatBankVND: (s.netSell + s.bankInflowFutureVal) - s.bankBuyFutureVal
+            beatBankVND: symPnL - s.bankInterest
           };
         }).sort((a, b) => b.netSell - a.netSell);
 
-        // Active holdings have remaining shares > 0 (keep sold-out accessible when specifically filtered)
         const holdings = allSymbolStats.filter((h) => h.qty > 0 || (filterSymbols && filterSymbols.includes(h.symbol)));
 
         const riskLimit = Number(state.settings.concentrationLimitPct || 35);
@@ -2217,7 +2224,6 @@
         enrichedLots.sort((a, b) => b.buyDate.localeCompare(a.buyDate));
         enrichedSells.sort((a, b) => b.sellDate.localeCompare(a.sellDate));
 
-        // Merged Buy & Sell transaction log for Dashboard
         const txLog = [
           ...enrichedLots.map((l) => ({ kind: 'BUY', date: l.buyDate, symbol: l.symbol, qty: l.qty, remainingQty: l.remainingQty, price: l.buyPrice, platform: l.platform, feePct: l.buyFeePct, heldDays: l.heldDays, pnl: l.pnl, pnlPct: l.pnlPct, id: l.id })),
           ...enrichedSells.map((s) => ({ kind: 'SELL', date: s.sellDate, symbol: s.symbol, qty: s.qty, price: s.sellPrice, platform: s.platform, feePct: s.sellFeePct, pnl: s.realizedPnL, pnlPct: s.realizedPnLPct, netProceeds: s.netProceeds, id: s.id }))
@@ -2244,9 +2250,13 @@
           netPnL,
           absReturnPct,
           avgHeldDays,
+          firstBuyDays,
           xirr,
-          bankCompareValue: bankBuyFutureVal,
+          totalBankInterest,
+          proratedBankPct,
+          bankCompareValue,
           beatBankVND,
+          beatBankPct,
           alphaPct,
           overweightHoldings
         };
@@ -2976,17 +2986,22 @@
             <!-- STOCK-STYLE LINE CHART (PRICE ON RIGHT AXIS) -->
             ${lineChartHtml}
 
-            <!-- OPPORTUNITY COST -->
+            <!-- OPPORTUNITY COST (EXACT PRORATED HOLDING DAYS) -->
             <div class="bento-card bento-opp span-half">
               <div class="card-header-row">
                 <span class="card-tag">${t('oppTag')}</span>
-                <span class="num" style="font-size:11.5px; font-weight:700;">${benchRate.toFixed(1)}%${t('perYear')}</span>
+                <span class="num" style="font-size:11.5px; font-weight:800;">${Math.round(a.avgHeldDays)} ${t('daysUnit')} · ${fmtPct(a.proratedBankPct)}</span>
               </div>
-              <div style="font-size:12px; opacity:0.82;">${t('ifBankSub', benchName)}</div>
+              <div style="font-size:12px; opacity:0.84;">
+                <strong>${benchName}</strong> (${benchRate.toFixed(2)}% × ${Math.round(a.avgHeldDays)}/365 ${t('daysUnit')}):
+              </div>
               <div class="big-num num" style="margin-top:4px;">${fmtVND(a.bankCompareValue)}</div>
+              <div class="num" style="font-size:12px; opacity:0.8;">
+                ${state.settings.lang === 'en' ? 'Bank interest:' : 'Lãi NH thực nhận:'} <strong>+${fmtVND(a.totalBankInterest, true)} (${fmtPct(a.proratedBankPct)})</strong>
+              </div>
               <div style="margin-top:8px; padding-top:8px; border-top:1px solid rgba(0,0,0,0.14); font-size:12.5px; font-weight:700;">
                 ${a.beatBankVND >= 0 ? t('aheadBank') : t('behindBank')}
-                <span class="num" style="font-size:15px; display:block; margin-top:2px;">${fmtSignedVND(a.beatBankVND)}</span>
+                <span class="num" style="font-size:15px; display:block; margin-top:2px;">${fmtSignedVND(a.beatBankVND)} <span style="font-size:12px; opacity:0.8;">(${fmtPct(a.beatBankPct)})</span></span>
               </div>
             </div>
 
