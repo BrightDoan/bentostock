@@ -1,0 +1,19 @@
+{
+  "name": "BentoStock — Quản lý Đầu tư Chứng khoán VN",
+  "short_name": "BentoStock",
+  "description": "Quản lý danh mục chứng khoán Việt Nam local trên điện thoại, cập nhật giá hằng ngày, tính XIRR thực tế sau phí & thuế.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
