@@ -411,10 +411,24 @@
 
     /* ===== STOCK-STYLE LINE CHART (RIGHT-SIDE PRICE AXIS) ===== */
     .chart-header {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
       margin-bottom: 10px;
+    }
+    .chart-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: nowrap;
+      margin-bottom: 4px;
+    }
+    .chart-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
     }
     .chart-readout-val {
       font-size: 21px;
@@ -424,29 +438,29 @@
     .chart-readout-sub {
       font-size: 11.5px;
       color: var(--text-muted);
-      margin-top: 3px;
-      min-height: 18px;
+      margin-top: 2px;
+      min-height: 17px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
     .tf-strip {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: var(--radius-pill);
-      padding: 3px;
-      gap: 3px;
+      padding: 2px;
+      gap: 1px;
     }
     .tf-btn {
       border: none;
       background: transparent;
       color: var(--text-muted);
-      font-size: 11.5px;
+      font-size: 10.5px;
       font-weight: 700;
-      padding: 6px 0;
+      padding: 3.5px 6.5px;
       border-radius: var(--radius-pill);
       cursor: pointer;
       text-align: center;
@@ -2092,17 +2106,17 @@
         return `
           <div class="bento-card bento-surface span-full" id="line-chart-card">
             <div class="chart-header">
-              <div>
-                <div style="font-size:12px; font-weight:700; color:var(--text-muted);">${chartData.title}</div>
-                <div class="chart-readout-val num" id="chart-readout-val">
-                  ${chartData.mode === 'PRICE' ? `${fmtPrice(lastPt.value)} đ` : fmtVND(lastPt.value)}
-                </div>
-                <div class="chart-readout-sub num" id="chart-readout-sub">
-                  ${lastPt.date} · <span class="${deltaPct >= 0 ? 'text-pos' : 'text-neg'}" style="font-weight:700;">${fmtPct(deltaPct)} ${deltaSuffix}</span>
+              <div class="chart-top-row">
+                <div class="chart-title">${chartData.title}</div>
+                <div class="tf-strip">
+                  ${tfs.map((tf) => `<button class="tf-btn ${chartTimeframe === tf ? 'active' : ''}" data-tf="${tf}">${tf}</button>`).join('')}
                 </div>
               </div>
-              <div class="tf-strip">
-                ${tfs.map((tf) => `<button class="tf-btn ${chartTimeframe === tf ? 'active' : ''}" data-tf="${tf}">${tf}</button>`).join('')}
+              <div class="chart-readout-val num" id="chart-readout-val">
+                ${chartData.mode === 'PRICE' ? `${fmtPrice(lastPt.value)} đ` : fmtVND(lastPt.value)}
+              </div>
+              <div class="chart-readout-sub num" id="chart-readout-sub">
+                ${lastPt.date} · <span class="${deltaPct >= 0 ? 'text-pos' : 'text-neg'}" style="font-weight:700;">${fmtPct(deltaPct)} ${deltaSuffix}</span>
               </div>
             </div>
 
