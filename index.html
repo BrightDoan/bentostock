@@ -1670,25 +1670,26 @@
       function createSampleState() {
         return {
           isDemo: true,
+          demoVersion: 2,
           lots: [
-            { id: 'lot-1', symbol: 'FPT', qty: 600, buyPrice: 41200, buyDate: daysOffsetISO(245), platform: 'TCBS', buyFeePct: 0.15, thesis: 'Tăng trưởng AI & xuất khẩu phần mềm, nắm giữ dài hạn' },
-            { id: 'lot-2', symbol: 'FPT', qty: 400, buyPrice: 44800, buyDate: daysOffsetISO(110), platform: 'TCBS', buyFeePct: 0.15, thesis: 'Mua gia tăng nhịp điều chỉnh quý 3' },
-            { id: 'lot-3', symbol: 'HPG', qty: 1500, buyPrice: 25600, buyDate: daysOffsetISO(195), platform: 'VPS', buyFeePct: 0.15, thesis: 'Chu kỳ phục hồi ngành thép & Dung Quất 2' },
-            { id: 'lot-4', symbol: 'VCB', qty: 300, buyPrice: 58500, buyDate: daysOffsetISO(160), platform: 'SSI', buyFeePct: 0.15, thesis: 'Cổ phiếu phòng thủ, chất lượng tài sản đầu ngành' },
-            { id: 'lot-5', symbol: 'MWG', qty: 500, buyPrice: 56000, buyDate: daysOffsetISO(78), platform: 'VPS', buyFeePct: 0.15, thesis: 'Bách Hoá Xanh có lãi ổn định, kỳ vọng tăng biên lợi nhuận' }
+            { id: 'lot-1', symbol: 'FPT', qty: 600, buyPrice: 57400, buyDate: '2026-07-22', platform: 'TCBS', buyFeePct: 0.15, thesis: 'Tăng trưởng AI & xuất khẩu phần mềm, nắm giữ dài hạn' },
+            { id: 'lot-2', symbol: 'FPT', qty: 400, buyPrice: 44700, buyDate: '2026-11-19', platform: 'TCBS', buyFeePct: 0.15, thesis: 'Mua gia tăng nhịp điều chỉnh tháng 11' },
+            { id: 'lot-3', symbol: 'HPG', qty: 1500, buyPrice: 20700, buyDate: '2026-07-22', platform: 'VPS', buyFeePct: 0.15, thesis: 'Chu kỳ phục hồi ngành thép & Dung Quất 2' },
+            { id: 'lot-4', symbol: 'VCB', qty: 300, buyPrice: 54050, buyDate: '2026-07-22', platform: 'SSI', buyFeePct: 0.15, thesis: 'Cổ phiếu phòng thủ, chất lượng tài sản đầu ngành' },
+            { id: 'lot-5', symbol: 'MWG', qty: 500, buyPrice: 68600, buyDate: '2026-07-22', platform: 'VPS', buyFeePct: 0.15, thesis: 'Bách Hoá Xanh có lãi ổn định, kỳ vọng tăng biên lợi nhuận' }
           ],
           sells: [
-            { id: 'sell-1', symbol: 'FPT', qty: 300, sellPrice: 49500, sellDate: daysOffsetISO(45), platform: 'TCBS', sellFeePct: 0.15, sellTaxPct: 0.1, note: 'Chốt lời 30% vị thế FPT khi vượt đỉnh' },
-            { id: 'sell-2', symbol: 'HPG', qty: 500, sellPrice: 27800, sellDate: daysOffsetISO(62), platform: 'VPS', sellFeePct: 0.15, sellTaxPct: 0.1, note: 'Hạ tỷ trọng 1/3 để cân bằng danh mục' }
+            { id: 'sell-1', symbol: 'FPT', qty: 300, sellPrice: 65600, sellDate: '2026-09-16', platform: 'TCBS', sellFeePct: 0.15, sellTaxPct: 0.1, note: 'Chốt lời 50% lô đầu khi FPT tăng mạnh tháng 9' },
+            { id: 'sell-2', symbol: 'HPG', qty: 500, sellPrice: 21150, sellDate: '2026-10-21', platform: 'VPS', sellFeePct: 0.15, sellTaxPct: 0.1, note: 'Hạ tỷ trọng 1/3 để cân bằng danh mục' }
           ],
           dividends: [
-            { id: 'div-1', symbol: 'FPT', date: daysOffsetISO(92), type: 'cash', amount: 950000, shares: 0, note: 'Cổ tức tiền mặt đợt 1 (đã trừ 5% thuế)' }
+            { id: 'div-1', symbol: 'FPT', date: '2026-09-18', type: 'cash', amount: 950000, shares: 0, note: 'Cổ tức tiền mặt đợt 1 (đã trừ 5% thuế)' }
           ],
           prices: {
             FPT: { price: 47050, refPrice: 47750, changePct: -1.47, updatedAt: new Date().toISOString(), source: 'Sample', history: [] },
-            HPG: { price: 28400, refPrice: 28100, changePct: 1.07, updatedAt: new Date().toISOString(), source: 'Sample', history: [] },
-            VCB: { price: 63200, refPrice: 62800, changePct: 0.64, updatedAt: new Date().toISOString(), source: 'Sample', history: [] },
-            MWG: { price: 62500, refPrice: 61800, changePct: 1.13, updatedAt: new Date().toISOString(), source: 'Sample', history: [] }
+            HPG: { price: 19800, refPrice: 19950, changePct: -0.75, updatedAt: new Date().toISOString(), source: 'Sample', history: [] },
+            VCB: { price: 46700, refPrice: 47000, changePct: -0.64, updatedAt: new Date().toISOString(), source: 'Sample', history: [] },
+            MWG: { price: 69300, refPrice: 68800, changePct: 0.73, updatedAt: new Date().toISOString(), source: 'Sample', history: [] }
           },
           lastSyncDate: null,
           settings: {
@@ -1711,14 +1712,16 @@
           if (!raw) return createSampleState();
           const parsed = JSON.parse(raw);
           const def = createSampleState();
+          // Auto-upgrade untouched demo data to real-market-matched sample prices
+          if (parsed.isDemo && parsed.demoVersion !== 2) {
+            const upgraded = createSampleState();
+            upgraded.settings = { ...upgraded.settings, ...(parsed.settings || {}) };
+            return upgraded;
+          }
           parsed.settings = { ...def.settings, ...(parsed.settings || {}) };
           parsed.settings.platforms = { ...DEFAULT_PLATFORMS, ...(parsed.settings.platforms || {}) };
           parsed.lots = Array.isArray(parsed.lots) ? parsed.lots : [];
           parsed.sells = Array.isArray(parsed.sells) ? parsed.sells : [];
-          // Auto-seed sample partial sells if user is still viewing untouched demo data
-          if (parsed.isDemo && parsed.sells.length === 0 && parsed.lots.some((l) => l.id === 'lot-1')) {
-            parsed.sells = def.sells;
-          }
           parsed.dividends = Array.isArray(parsed.dividends) ? parsed.dividends : [];
           parsed.prices = parsed.prices || {};
           return parsed;
