@@ -2,7 +2,7 @@
 <html lang="vi" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#FFFFFF" id="meta-theme-color" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -203,7 +203,36 @@
       flex-shrink: 0;
     }
     .live-dot.loading { background: #F59E0B; animation: pulse 0.9s infinite; }
+    .live-dot.error { background: var(--neg); }
     @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+    .stale-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: var(--radius-md);
+      background: rgba(239, 68, 68, 0.10);
+      border: 1px solid rgba(239, 68, 68, 0.28);
+      margin-bottom: 10px;
+      font-size: 12px;
+      color: var(--text);
+      line-height: 1.35;
+    }
+    .stale-banner button {
+      border: 0;
+      background: var(--neg);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 11.5px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-family: inherit;
+    }
 
     .topbar-actions {
       display: flex;
@@ -1317,6 +1346,7 @@
       <div class="settings-card">
         <h3 id="lbl-set-backup"></h3>
         <p style="font-size:12.5px; color:var(--text-muted); margin:0 0 12px;" id="lbl-backup-desc"></p>
+        <div id="backup-status-note" style="font-size:11.5px; color:var(--text-muted); margin:-6px 0 10px; font-weight:600;"></div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button class="btn-secondary" id="btn-export-json" style="flex:1;"></button>
           <button class="btn-secondary" id="btn-import-json" style="flex:1;"></button>
@@ -1403,6 +1433,13 @@
           beatBench: (name, pct) => `Vượt ${name} ${pct}/năm`,
           lagBench: (name, pct) => `Thấp hơn ${name} ${pct}/năm`,
           avgHoldNote: (d) => `Nắm giữ TB ${d} ngày`,
+          shortTermNote: (d) => `Nắm giữ TB ${d} ngày (< 30 ngày — chưa quy năm XIRR)`,
+          toastSaveError: 'Lỗi lưu localStorage (có thể đầy bộ nhớ / ẩn danh)! Hãy Xuất JSON ngay.',
+          toastRestoredIDB: 'Đã tự động khôi phục dữ liệu từ bản sao lưu IndexedDB!',
+          stalePriceBanner: (d) => d ? `Không thể kết nối API giá thị trường (VPS/VNDirect). Đang dùng giá cũ từ ${d}.` : 'Không thể kết nối API giá thị trường (VPS/VNDirect). Đang dùng giá lưu tạm.',
+          retryBtn: 'Thử lại',
+          lastBackupNote: (d) => `Sao lưu JSON gần nhất: ${d} · Tự động sao lưu kép IndexedDB`,
+          noBackupYet: 'Chưa xuất file JSON · Đã bật sao lưu kép IndexedDB (nên xuất JSON định kỳ)',
           portfolioShort: 'Danh mục',
           totalRetAfterFee: 'Lãi tổng (sau phí)',
           avgHeld: 'Nắm giữ TB',
@@ -1593,6 +1630,13 @@
           beatBench: (name, pct) => `Beating ${name} by ${pct}/yr`,
           lagBench: (name, pct) => `Trailing ${name} by ${pct}/yr`,
           avgHoldNote: (d) => `Avg hold ${d} days`,
+          shortTermNote: (d) => `Avg hold ${d}d (< 30d — not annualized as XIRR)`,
+          toastSaveError: 'Failed to save to localStorage (quota/private mode)! Export JSON now.',
+          toastRestoredIDB: 'Automatically recovered your portfolio from IndexedDB backup!',
+          stalePriceBanner: (d) => d ? `Could not reach market price APIs (VPS/VNDirect). Showing cached prices from ${d}.` : 'Could not reach market price APIs (VPS/VNDirect). Showing cached prices.',
+          retryBtn: 'Retry',
+          lastBackupNote: (d) => `Last JSON export: ${d} · IndexedDB mirror active`,
+          noBackupYet: 'No JSON export yet · IndexedDB mirror active (export JSON periodically)',
           portfolioShort: 'Portfolio',
           totalRetAfterFee: 'Total Net Return',
           avgHeld: 'Avg Holding',
@@ -1818,28 +1862,63 @@
         };
       }
 
+      let hadLocalState = false;
+
+      function normalizeLoadedState(parsed) {
+        const def = createSampleState();
+        if (parsed.isDemo && parsed.demoVersion !== 2) {
+          const upgraded = createSampleState();
+          upgraded.settings = { ...upgraded.settings, ...(parsed.settings || {}) };
+          return upgraded;
+        }
+        parsed.settings = { ...def.settings, ...(parsed.settings || {}) };
+        parsed.settings.platforms = { ...DEFAULT_PLATFORMS, ...(parsed.settings.platforms || {}) };
+        parsed.lots = Array.isArray(parsed.lots) ? parsed.lots : [];
+        parsed.sells = Array.isArray(parsed.sells) ? parsed.sells : [];
+        parsed.dividends = Array.isArray(parsed.dividends) ? parsed.dividends : [];
+        parsed.prices = parsed.prices || {};
+        return parsed;
+      }
+
       function loadState() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return createSampleState();
-          const parsed = JSON.parse(raw);
-          const def = createSampleState();
-          // Auto-upgrade untouched demo data to real-market-matched sample prices
-          if (parsed.isDemo && parsed.demoVersion !== 2) {
-            const upgraded = createSampleState();
-            upgraded.settings = { ...upgraded.settings, ...(parsed.settings || {}) };
-            return upgraded;
-          }
-          parsed.settings = { ...def.settings, ...(parsed.settings || {}) };
-          parsed.settings.platforms = { ...DEFAULT_PLATFORMS, ...(parsed.settings.platforms || {}) };
-          parsed.lots = Array.isArray(parsed.lots) ? parsed.lots : [];
-          parsed.sells = Array.isArray(parsed.sells) ? parsed.sells : [];
-          parsed.dividends = Array.isArray(parsed.dividends) ? parsed.dividends : [];
-          parsed.prices = parsed.prices || {};
-          return parsed;
+          hadLocalState = true;
+          return normalizeLoadedState(JSON.parse(raw));
         } catch (e) {
           return createSampleState();
         }
+      }
+
+      // Secondary IndexedDB mirror to survive Safari localStorage eviction
+      const IDB_NAME = 'bentostock_backup_db';
+      const IDB_STORE = 'kv';
+      function openBackupDB() {
+        return new Promise((resolve, reject) => {
+          if (!window.indexedDB) return reject(new Error('No IDB'));
+          const req = indexedDB.open(IDB_NAME, 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+      function idbSave(raw) {
+        openBackupDB().then((db) => {
+          const tx = db.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).put(raw, 'state');
+        }).catch(() => {});
+      }
+      function idbLoad() {
+        return openBackupDB().then((db) => new Promise((resolve) => {
+          const tx = db.transaction(IDB_STORE, 'readonly');
+          const req = tx.objectStore(IDB_STORE).get('state');
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => resolve(null);
+        })).catch(() => null);
       }
 
       let state = loadState();
@@ -1851,9 +1930,22 @@
       let portfolioPlatformFilter = 'ALL';
       let openModalSymbol = null;
       let simulatedPrices = {};
+      let priceSyncError = false;
 
       function saveState() {
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+        let raw = '';
+        try {
+          raw = JSON.stringify(state);
+        } catch (e) {
+          showToast(t('toastSaveError'));
+          return;
+        }
+        try {
+          localStorage.setItem(STORAGE_KEY, raw);
+        } catch (e) {
+          showToast(t('toastSaveError'));
+        }
+        idbSave(raw);
       }
 
       // ===== FORMATTING =====
@@ -2322,24 +2414,30 @@
         btn.classList.remove('spinning');
         const count = Object.keys(updated).length;
         if (count > 0) {
+          priceSyncError = false;
           state.lastSyncDate = todayISO();
           saveState();
           const timeStr = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
-          updatePriceStatus(`${vpsSuccess ? 'VPS Live' : 'VNDirect'} • ${timeStr}`, false);
+          updatePriceStatus(`${vpsSuccess ? 'VPS Live' : 'VNDirect'} • ${timeStr}`, false, false);
           if (!silent) showToast(t('toastUpdated', count));
           renderAll();
         } else {
-          updatePriceStatus(t('offlineStatus'), false);
+          priceSyncError = true;
+          updatePriceStatus(t('offlineStatus'), false, true);
           if (!silent) showToast(t('toastOffline'));
+          renderAll();
         }
         return updated;
       }
 
-      function updatePriceStatus(text, isLoading) {
+      function updatePriceStatus(text, isLoading, isError = false) {
         const dot = document.getElementById('live-dot');
         const label = document.getElementById('price-status-text');
         if (label) label.textContent = text;
-        if (dot) dot.classList.toggle('loading', !!isLoading);
+        if (dot) {
+          dot.classList.toggle('loading', !!isLoading);
+          dot.classList.toggle('error', !isLoading && !!isError);
+        }
       }
 
       // ===== STOCK LINE CHART SERIES BUILDER (with Buy Point Markers) =====
@@ -2424,43 +2522,68 @@
 
         const chronoLots = [...analysis.enrichedLots].sort((a, b) => a.buyDate.localeCompare(b.buyDate));
         const chronoSells = [...analysis.enrichedSells].sort((a, b) => a.sellDate.localeCompare(b.sellDate));
+        const symFilterSet = filterSyms ? new Set(filterSyms) : null;
+        const chronoStockDivs = (state.dividends || [])
+          .filter((div) => div.type === 'stock' && Number(div.shares) > 0 && (!symFilterSet || symFilterSet.has(div.symbol)))
+          .sort((a, b) => a.date.localeCompare(b.date));
 
         const pts = [];
         for (const d of dates) {
-          // Compute FIFO remaining shares per lot as of date d
+          // Compute FIFO remaining shares per lot + stock dividend bonus shares as of date d
           const activeLotsBySym = {};
+          const bonusBySym = {};
           for (const lot of chronoLots) {
             if (lot.buyDate <= d) {
               if (!activeLotsBySym[lot.symbol]) activeLotsBySym[lot.symbol] = [];
               activeLotsBySym[lot.symbol].push({ ...lot, remQty: lot.qty, remCost: lot.lotCost });
             }
           }
+          for (const div of chronoStockDivs) {
+            if (div.date <= d) {
+              bonusBySym[div.symbol] = (bonusBySym[div.symbol] || 0) + Number(div.shares || 0);
+            }
+          }
           for (const sell of chronoSells) {
-            if (sell.sellDate <= d && activeLotsBySym[sell.symbol]) {
+            if (sell.sellDate <= d) {
               let need = sell.qty;
-              for (const lot of activeLotsBySym[sell.symbol]) {
-                if (need <= 0) break;
-                const take = Math.min(lot.remQty, need);
-                lot.remCost = Math.max(0, lot.remCost - (take / lot.qty) * lot.lotCost);
-                lot.remQty -= take;
-                need -= take;
+              if (activeLotsBySym[sell.symbol]) {
+                for (const lot of activeLotsBySym[sell.symbol]) {
+                  if (need <= 0) break;
+                  const take = Math.min(lot.remQty, need);
+                  lot.remCost = Math.max(0, lot.remCost - (take / lot.qty) * lot.lotCost);
+                  lot.remQty -= take;
+                  need -= take;
+                }
+              }
+              if (need > 0 && bonusBySym[sell.symbol] > 0) {
+                const takeBonus = Math.min(bonusBySym[sell.symbol], need);
+                bonusBySym[sell.symbol] -= takeBonus;
+                need -= takeBonus;
               }
             }
           }
 
           let netVal = 0;
           let cumCost = 0;
-          for (const lotsArr of Object.values(activeLotsBySym)) {
+          for (const [sym, lotsArr] of Object.entries(activeLotsBySym)) {
             for (const lot of lotsArr) {
               if (lot.remQty > 0) {
                 cumCost += lot.remCost;
-                const p = d === today ? lot.curPrice : getCloseOnDate(lot.symbol, d, lot.buyPrice);
+                const p = d === today ? lot.curPrice : getCloseOnDate(sym, d, lot.buyPrice);
                 const sRate = (getPlatformSellFee(lot.platform) + sellTaxPct) / 100;
                 netVal += lot.remQty * p * (1 - sRate);
               }
             }
           }
-          if (cumCost > 0 || d === today) {
+          for (const [sym, bQty] of Object.entries(bonusBySym)) {
+            if (bQty > 0) {
+              const refLot = activeLotsBySym[sym]?.[0] || chronoLots.find((l) => l.symbol === sym);
+              const p = d === today ? getCurrentPrice(sym, false) : getCloseOnDate(sym, d, refLot?.buyPrice || getCurrentPrice(sym, false));
+              const sRate = (getPlatformSellFee(refLot?.platform || 'TCBS') + sellTaxPct) / 100;
+              netVal += bQty * p * (1 - sRate);
+            }
+          }
+          if (cumCost > 0 || netVal > 0 || d === today) {
             pts.push({ date: d, value: netVal, cost: cumCost });
           }
         }
@@ -2882,12 +3005,12 @@
 
         const benchRate = Number(state.settings.benchmarkRatePct || 6.0);
         const benchName = state.settings.benchmarkName || (state.settings.lang === 'en' ? 'Bank Savings' : 'Tiết kiệm NH');
-        const isShortTerm = a.avgHeldDays < 7;
+        const isShortTerm = a.avgHeldDays < 30;
         const heroValText = isShortTerm ? fmtPct(a.absReturnPct) : (a.xirr !== null ? fmtPct(a.xirr) : fmtPct(a.absReturnPct));
         const heroUnitText = isShortTerm ? t('shortUnit') : t('perYear');
         const alphaText = (!isShortTerm && a.alphaPct !== null)
           ? (a.alphaPct >= 0 ? t('beatBench', benchName, fmtPct(a.alphaPct)) : t('lagBench', benchName, fmtPct(Math.abs(a.alphaPct), false)))
-          : t('avgHoldNote', Math.round(a.avgHeldDays));
+          : (isShortTerm ? t('shortTermNote', Math.round(a.avgHeldDays)) : t('avgHoldNote', Math.round(a.avgHeldDays)));
 
         const displayRate = (!isShortTerm && a.xirr !== null) ? a.xirr : a.absReturnPct;
         const barPct = Math.max(38, Math.min(82, displayRate <= 0 ? 38 : (displayRate / (displayRate + benchRate)) * 100));
@@ -2948,7 +3071,15 @@
             </div>
           </div>` : '';
 
+        const isStaleSync = !state.isDemo && state.lastSyncDate && daysBetween(state.lastSyncDate, todayISO()) > 2;
+        const staleBannerHtml = (priceSyncError || isStaleSync) ? `
+          <div class="stale-banner">
+            <span>${t('stalePriceBanner', state.lastSyncDate || '')}</span>
+            <button id="btn-retry-sync">${t('retryBtn')}</button>
+          </div>` : '';
+
         container.innerHTML = `
+          ${staleBannerHtml}
           <div class="bento-grid">
             <!-- HERO XIRR -->
             <div class="bento-card bento-hero span-hero">
@@ -3030,6 +3161,8 @@
         `;
 
         bindStockLineChartEvents(chartData);
+        const retryBtn = document.getElementById('btn-retry-sync');
+        if (retryBtn) retryBtn.onclick = () => fetchLivePrices(null, false);
         container.querySelectorAll('[data-open-sym]').forEach((el) => el.onclick = () => openStockModal(el.getAttribute('data-open-sym')));
 
         // Smooth native number roll-up animation
@@ -3285,6 +3418,11 @@
         const curSellPlat = sellPlat.value || 'TCBS';
         sellPlat.innerHTML = Object.keys(state.settings.platforms).map((p) => `<option value="${p}">${p}</option>`).join('');
         sellPlat.value = state.settings.platforms[curSellPlat] ? curSellPlat : 'TCBS';
+
+        const backupNote = document.getElementById('backup-status-note');
+        if (backupNote) {
+          backupNote.textContent = state.lastBackupAt ? t('lastBackupNote', state.lastBackupAt) : t('noBackupYet');
+        }
 
         syncAddFormFees();
         populateSellForm();
@@ -3709,6 +3847,9 @@
           saveState(); renderAll(); showToast(t('toastSavedFees'));
         };
         document.getElementById('btn-export-json').onclick = () => {
+          state.lastBackupAt = todayISO();
+          saveState();
+          renderSettings();
           const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a'); a.href = url; a.download = `bentostock-backup-${todayISO()}.json`; a.click(); URL.revokeObjectURL(url);
@@ -3719,7 +3860,7 @@
           const file = e.target.files[0]; if (!file) return;
           const reader = new FileReader();
           reader.onload = () => {
-            try { const parsed = JSON.parse(reader.result); if (!Array.isArray(parsed.lots)) throw new Error('Invalid'); parsed.sells = Array.isArray(parsed.sells) ? parsed.sells : []; state = parsed; saveState(); renderAll(); showToast(t('toastImported', state.lots.length)); }
+            try { const parsed = JSON.parse(reader.result); if (!Array.isArray(parsed.lots)) throw new Error('Invalid'); state = normalizeLoadedState(parsed); saveState(); renderAll(); showToast(t('toastImported', state.lots.length)); }
             catch (err) { showToast(t('toastInvalidFile')); }
           };
           reader.readAsText(file); e.target.value = '';
@@ -3773,7 +3914,23 @@
 
       initEvents();
       renderAll();
-      updatePriceStatus(t('readyStatus'), false);
+      updatePriceStatus(t('readyStatus'), false, false);
+      if (!hadLocalState) {
+        idbLoad().then((raw) => {
+          if (raw) {
+            try {
+              const parsed = JSON.parse(raw);
+              if (parsed && Array.isArray(parsed.lots) && !parsed.isDemo) {
+                state = normalizeLoadedState(parsed);
+                saveState();
+                renderAll();
+                showToast(t('toastRestoredIDB'));
+                if (state.lots.length > 0) fetchLivePrices(null, true);
+              }
+            } catch (e) {}
+          }
+        });
+      }
       if (state.lots.length > 0) {
         fetchLivePrices(null, true);
       }

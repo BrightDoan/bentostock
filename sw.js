@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bentostock-shell-v13';
+const CACHE_NAME = 'bentostock-shell-v14';
 const SHELL_ASSETS = [
   './',
   './index.html',
@@ -24,7 +24,7 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
-  // Always fetch live market APIs from network
+  // Always fetch live market APIs directly from network
   if (
     url.hostname.includes('vps.com.vn') ||
     url.hostname.includes('vndirect.com.vn') ||
@@ -33,17 +33,18 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(fetch(event.request));
     return;
   }
-  // Cache-first for local app shell
+
+  // Network-First for app shell so users always get the latest version immediately when online,
+  // while seamlessly falling back to cache when offline.
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      if (cached) return cached;
-      return fetch(event.request).then((resp) => {
+    fetch(event.request)
+      .then((resp) => {
         if (resp && resp.status === 200 && resp.type === 'basic') {
           const clone = resp.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
         }
         return resp;
-      }).catch(() => caches.match('./index.html'));
-    })
+      })
+      .catch(() => caches.match(event.request).then((cached) => cached || caches.match('./index.html')))
   );
 });
