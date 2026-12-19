@@ -1671,15 +1671,18 @@
         return {
           isDemo: true,
           lots: [
-            { id: 'lot-1', symbol: 'FPT', qty: 600, buyPrice: 41200, buyDate: daysOffsetISO(245), platform: 'TCBS', buyFeePct: 0.15, thesis: 'AI & software export growth, long-term hold' },
-            { id: 'lot-2', symbol: 'FPT', qty: 400, buyPrice: 44800, buyDate: daysOffsetISO(110), platform: 'TCBS', buyFeePct: 0.15, thesis: 'Added on Q3 pullback' },
-            { id: 'lot-3', symbol: 'HPG', qty: 1500, buyPrice: 25600, buyDate: daysOffsetISO(195), platform: 'VPS', buyFeePct: 0.15, thesis: 'Steel cycle recovery & Dung Quat 2' },
-            { id: 'lot-4', symbol: 'VCB', qty: 300, buyPrice: 58500, buyDate: daysOffsetISO(160), platform: 'SSI', buyFeePct: 0.15, thesis: 'Defensive banking leader' },
-            { id: 'lot-5', symbol: 'MWG', qty: 500, buyPrice: 56000, buyDate: daysOffsetISO(78), platform: 'VPS', buyFeePct: 0.15, thesis: 'Bach Hoa Xanh profitability inflection' }
+            { id: 'lot-1', symbol: 'FPT', qty: 600, buyPrice: 41200, buyDate: daysOffsetISO(245), platform: 'TCBS', buyFeePct: 0.15, thesis: 'Tăng trưởng AI & xuất khẩu phần mềm, nắm giữ dài hạn' },
+            { id: 'lot-2', symbol: 'FPT', qty: 400, buyPrice: 44800, buyDate: daysOffsetISO(110), platform: 'TCBS', buyFeePct: 0.15, thesis: 'Mua gia tăng nhịp điều chỉnh quý 3' },
+            { id: 'lot-3', symbol: 'HPG', qty: 1500, buyPrice: 25600, buyDate: daysOffsetISO(195), platform: 'VPS', buyFeePct: 0.15, thesis: 'Chu kỳ phục hồi ngành thép & Dung Quất 2' },
+            { id: 'lot-4', symbol: 'VCB', qty: 300, buyPrice: 58500, buyDate: daysOffsetISO(160), platform: 'SSI', buyFeePct: 0.15, thesis: 'Cổ phiếu phòng thủ, chất lượng tài sản đầu ngành' },
+            { id: 'lot-5', symbol: 'MWG', qty: 500, buyPrice: 56000, buyDate: daysOffsetISO(78), platform: 'VPS', buyFeePct: 0.15, thesis: 'Bách Hoá Xanh có lãi ổn định, kỳ vọng tăng biên lợi nhuận' }
           ],
-          sells: [],
+          sells: [
+            { id: 'sell-1', symbol: 'FPT', qty: 300, sellPrice: 49500, sellDate: daysOffsetISO(45), platform: 'TCBS', sellFeePct: 0.15, sellTaxPct: 0.1, note: 'Chốt lời 30% vị thế FPT khi vượt đỉnh' },
+            { id: 'sell-2', symbol: 'HPG', qty: 500, sellPrice: 27800, sellDate: daysOffsetISO(62), platform: 'VPS', sellFeePct: 0.15, sellTaxPct: 0.1, note: 'Hạ tỷ trọng 1/3 để cân bằng danh mục' }
+          ],
           dividends: [
-            { id: 'div-1', symbol: 'FPT', date: daysOffsetISO(92), type: 'cash', amount: 950000, shares: 0, note: 'Cash dividend #1 (net after 5% tax)' }
+            { id: 'div-1', symbol: 'FPT', date: daysOffsetISO(92), type: 'cash', amount: 950000, shares: 0, note: 'Cổ tức tiền mặt đợt 1 (đã trừ 5% thuế)' }
           ],
           prices: {
             FPT: { price: 47050, refPrice: 47750, changePct: -1.47, updatedAt: new Date().toISOString(), source: 'Sample', history: [] },
@@ -1712,6 +1715,10 @@
           parsed.settings.platforms = { ...DEFAULT_PLATFORMS, ...(parsed.settings.platforms || {}) };
           parsed.lots = Array.isArray(parsed.lots) ? parsed.lots : [];
           parsed.sells = Array.isArray(parsed.sells) ? parsed.sells : [];
+          // Auto-seed sample partial sells if user is still viewing untouched demo data
+          if (parsed.isDemo && parsed.sells.length === 0 && parsed.lots.some((l) => l.id === 'lot-1')) {
+            parsed.sells = def.sells;
+          }
           parsed.dividends = Array.isArray(parsed.dividends) ? parsed.dividends : [];
           parsed.prices = parsed.prices || {};
           return parsed;
