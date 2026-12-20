@@ -70,7 +70,7 @@
 
       --seg-1: #C9FF29;
       --seg-2: #5EB1EA;
-      --seg-3: #B6F5E3;
+      --seg-3: #0A1219;
       --seg-4: #FCD8F4;
       --seg-5: #C9FF29;
       --seg-6: #5EB1EA;
@@ -120,7 +120,7 @@
 
       --seg-1: #C9FF29;
       --seg-2: #5EB1EA;
-      --seg-3: #B6F5E3;
+      --seg-3: #0A1219;
       --seg-4: #FCD8F4;
       --seg-5: #C9FF29;
       --seg-6: #5EB1EA;
@@ -271,9 +271,9 @@
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      border: 1px solid var(--ink);
-      background: var(--ink);
-      color: var(--lime);
+      border: 1.4px solid var(--ink);
+      background: transparent;
+      color: var(--ink);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -283,6 +283,10 @@
       font-family: inherit;
       padding: 0;
       transition: transform 0.15s ease, background var(--transition);
+    }
+    .icon-btn:last-child {
+      background: var(--ink);
+      color: var(--lime);
     }
     .icon-btn:active { transform: scale(0.92); }
     .icon-btn.spinning svg { animation: spin 0.8s linear infinite; }
@@ -397,17 +401,17 @@
     }
     .pill-chip.multi-on { border-style: dashed; }
 
-    /* ===== BENTO GRID (Tight Interlocking Puzzle Blocks) ===== */
+    /* ===== BENTO GRID (Tight 4px Pure-Black Seam Interlocking Puzzle Blocks) ===== */
     .bento-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 6px;
+      gap: 4px;
     }
 
     @media (min-width: 820px) {
       .bento-grid {
         grid-template-columns: repeat(12, 1fr);
-        gap: 8px;
+        gap: 6px;
       }
       .span-full { grid-column: span 12; }
       .span-hero { grid-column: span 7; }
@@ -420,48 +424,278 @@
     }
 
     .bento-card {
-      border-radius: var(--radius-xl);
+      border-radius: 28px;
       padding: 16px;
       position: relative;
       overflow: hidden;
-      box-shadow: var(--shadow-card);
+      box-shadow: none;
     }
 
-    .bento-hero { background: var(--card-hero-bg); color: var(--card-hero-fg); }
-    .bento-value { background: var(--card-value-bg); color: var(--card-value-fg); }
-    .bento-opp { background: var(--card-opp-bg); color: var(--card-opp-fg); }
-    .bento-alert { background: var(--card-alert-bg); color: var(--card-alert-fg); }
+    .bento-card, .stock-card, .settings-card {
+      --text: #0A1219;
+      --text-muted: rgba(10, 18, 25, 0.68);
+      --border: rgba(10, 18, 25, 0.16);
+      --surface: rgba(255, 255, 255, 0.78);
+      --surface-2: rgba(255, 255, 255, 0.54);
+      --grid-line: rgba(10, 18, 25, 0.12);
+      --cost-line: rgba(10, 18, 25, 0.42);
+      --line-pos: #0B6B4F;
+      --line-neg: #BE123C;
+      --line-accent: #0A1219;
+      --pos: #0B6B4F;
+      --neg: #BE123C;
+    }
+
+    .bento-hero, .tile-lime { background: var(--lime); color: var(--ink); }
+    .bento-value, .tile-sky { background: var(--sky); color: var(--ink); }
+    .bento-opp, .tile-mint { background: var(--mint); color: var(--ink); }
+    .bento-alert, .tile-pink { background: var(--pink); color: var(--ink); }
     .bento-surface {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
+      background: var(--mint);
+      color: var(--ink);
+      border: none;
     }
+    /* Crisp high-contrast ink inside ALL pastel/neon tiles */
+    .bento-card.bento-surface .chart-title,
+    .bento-card.bento-surface .buy-log-meta,
+    .bento-card.bento-surface .stock-meta,
+    .bento-card.bento-surface .lot-sub,
+    .tile-mint .text-muted,
+    .tile-pink .text-muted,
+    .tile-sky .text-muted,
+    .tile-lime .text-muted { color: rgba(10, 18, 25, 0.68) !important; }
+    .bento-card.bento-surface .text-pos,
+    .tile-mint .text-pos, .tile-pink .text-pos, .tile-sky .text-pos, .tile-lime .text-pos { color: #0B6B4F !important; }
+    .bento-card.bento-surface .text-neg,
+    .tile-mint .text-neg, .tile-pink .text-neg, .tile-sky .text-neg, .tile-lime .text-neg { color: #BE123C !important; }
+    .bento-card.bento-surface .buy-log-row {
+      border-bottom: 1px solid rgba(10, 18, 25, 0.12);
+    }
+    .bento-card.bento-surface .buy-log-row:last-child { border-bottom: none; }
+    .bento-card.bento-surface .seg-bar { background: rgba(10, 18, 25, 0.14); border: 2px solid var(--ink); }
+    .bento-card.bento-surface .tf-btn {
+      background: transparent;
+      border: 1px solid rgba(10, 18, 25, 0.35);
+      color: var(--ink);
+    }
+    .bento-card.bento-surface .tf-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--lime);
+    }
+    .bento-card.bento-surface .form-input,
+    .bento-card.bento-surface .form-select,
+    .bento-card.bento-surface .vn30-search {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1.5px solid rgba(10, 18, 25, 0.28);
+      color: var(--ink);
+    }
+    .bento-card.bento-surface .seg-tabs {
+      background: rgba(10, 18, 25, 0.10);
+      border: 1px solid rgba(10, 18, 25, 0.18);
+    }
+    .bento-card.bento-surface .seg-tab-btn { color: rgba(10, 18, 25, 0.72); }
+    .bento-card.bento-surface .seg-tab-btn.active { background: var(--ink); color: var(--lime); }
+    .bento-card.bento-surface .calc-preview {
+      background: rgba(255, 255, 255, 0.58);
+      border: 1px solid rgba(10, 18, 25, 0.16);
+      color: var(--ink);
+    }
+    .bento-card.bento-surface .radar-svg-wrap {
+      background: rgba(255, 255, 255, 0.52);
+      border: 1px solid rgba(10, 18, 25, 0.10);
+    }
+    .bento-card.bento-surface .radar-peak-detail,
+    .bento-card.bento-surface .radar-forecast-box {
+      background: rgba(255, 255, 255, 0.56);
+      border: 1px solid rgba(10, 18, 25, 0.14);
+      border-left: 4px solid var(--ink);
+      color: var(--ink);
+    }
+    .bento-card.bento-surface .radar-scen-pill,
+    .bento-card.bento-surface .radar-meta-chip {
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(10, 18, 25, 0.16);
+      color: var(--ink);
+    }
+    .bento-card.bento-surface .radar-layer-btn,
+    .bento-card.bento-surface .radar-peak-pill,
+    .bento-card.bento-surface .draw-tool-btn {
+      background: transparent;
+      border: 1px solid rgba(10, 18, 25, 0.45);
+      color: var(--ink);
+    }
+    .bento-card.bento-surface .radar-layer-btn.active,
+    .bento-card.bento-surface .radar-peak-pill.active,
+    .bento-card.bento-surface .draw-tool-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--lime);
+    }
+    .bento-card.bento-surface .radar-season-mode {
+      background: rgba(10, 18, 25, 0.10);
+      border: 1px solid rgba(10, 18, 25, 0.22);
+    }
+    .bento-card.bento-surface .radar-season-mode button { color: var(--ink); }
+    .bento-card.bento-surface .radar-season-mode button.active { background: var(--ink); color: var(--lime); }
+    .bento-card.bento-surface .radar-matrix-row,
+    .bento-card.bento-surface .vn30-row { border-bottom: 1px solid rgba(10, 18, 25, 0.12); }
 
-    /* Signature interlocking dark puzzle-notch indicator on top of Hero & Value cards */
-    .bento-hero::after {
-      content: "";
+    /* ===== SIGNATURE PUZZLE-BLOCK GEOMETRY FROM REFERENCE IMAGE ===== */
+    /* 1. Interlocking Jigsaw Tab (protrudes cleanly across the black seam) */
+    .puzzle-has-tab { overflow: visible !important; z-index: 2; }
+    .puzzle-tab-down {
       position: absolute;
-      bottom: -5px;
+      bottom: -11px;
       left: 50%;
       transform: translateX(-50%);
-      width: 28px;
-      height: 10px;
-      border-radius: 999px;
-      background: var(--bg);
-      opacity: 0.9;
+      width: 34px;
+      height: 15px;
+      border-radius: 0 0 11px 11px;
+      background: inherit;
+      border: 4px solid var(--bg);
+      border-top: 0;
+      z-index: 4;
       pointer-events: none;
     }
+    .puzzle-tab-up {
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 34px;
+      height: 15px;
+      border-radius: 11px 11px 0 0;
+      background: inherit;
+      border: 4px solid var(--bg);
+      border-bottom: 0;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    /* 2. Three-Bead Black Seam Track (● ● ✓ straddling border between Mint & Lime) */
+    .seam-beads {
+      position: absolute;
+      top: -11px;
+      left: 22px;
+      right: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      z-index: 5;
+    }
+    .seam-bead {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--bg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--lime);
+      font-size: 9px;
+      font-weight: 900;
+    }
+    .seam-bead.lg { width: 22px; height: 22px; font-size: 11px; }
+
+    /* 3. Top-Right Pure-Black Carved-Out Corner Stat Box (like "20% Discount") */
+    .cutout-corner {
+      position: absolute;
+      top: 0;
+      right: 0;
+      background: var(--bg);
+      color: #FFFFFF;
+      padding: 10px 14px 12px 16px;
+      border-bottom-left-radius: 24px;
+      text-align: right;
+      min-width: 96px;
+      z-index: 3;
+    }
+    .cutout-corner-val {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      color: #FFFFFF;
+    }
+    .cutout-corner-lbl {
+      font-size: 10px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.72);
+      margin-top: 2px;
+    }
+
+    /* 4. Left-Edge Pure-Black Pill Cutout Ribbon (like "Annual charity event by city council") */
+    .black-ribbon-cutout {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg);
+      color: #FFFFFF;
+      margin: 8px 0 10px -16px;
+      padding: 7px 18px 7px 16px;
+      border-radius: 0 999px 999px 0;
+      font-size: 11.5px;
+      font-weight: 700;
+      max-width: calc(100% + 12px);
+    }
+
+    /* 5. Editorial Card Header: Solid Black Circle Badge + Thin-Outlined Pill Button */
+    .tile-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .tile-head-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .dark-circle-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #FFFFFF;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.05;
+      flex-shrink: 0;
+    }
+    .dark-circle-badge svg { width: 18px; height: 18px; stroke: #FFFFFF; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .outline-pill-btn {
+      border: 1px solid var(--ink);
+      background: transparent;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-family: inherit;
+    }
+    .outline-pill-btn:active { background: var(--ink); color: var(--lime); }
 
     .card-tag {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      border: 1px solid currentColor;
+      border: 1px solid var(--ink);
       border-radius: var(--radius-pill);
       padding: 3px 10px;
       font-size: 11px;
       font-weight: 700;
-      opacity: 0.92;
+      color: var(--ink);
     }
 
     .card-header-row {
@@ -724,28 +958,36 @@
     /* ===== PORTFOLIO LIST ===== */
     .section-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
     .section-title { font-size: 18px; font-weight: 700; margin: 0; }
-    .stock-list { display: flex; flex-direction: column; gap: 10px; }
+    .stock-list { display: flex; flex-direction: column; gap: 4px; }
 
     .stock-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 14px 15px;
+      background: var(--mint);
+      color: var(--ink);
+      border: none;
+      border-radius: 26px;
+      padding: 15px 16px;
       cursor: pointer;
     }
-    .stock-card.selected { border-color: var(--pill-active-bg); box-shadow: 0 0 0 1px var(--pill-active-bg); }
+    .stock-card:nth-child(4n+2) { background: var(--pink); }
+    .stock-card:nth-child(4n+3) { background: var(--sky); }
+    .stock-card:nth-child(4n+4) { background: var(--lime); }
+    .stock-card .stock-sub, .stock-card .stock-meta { color: rgba(10, 18, 25, 0.72); }
+    .stock-card .text-pos { color: #0B6B4F !important; }
+    .stock-card .text-neg { color: #BE123C !important; }
+    .stock-card.selected { outline: 3px solid var(--lime); }
     .stock-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .stock-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .stock-badge {
-      width: 42px;
-      height: 42px;
-      border-radius: 13px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 13px;
-      color: #0A0A0A;
+      font-size: 12px;
+      background: #0A1219 !important;
+      color: #FFFFFF !important;
       flex-shrink: 0;
     }
     .stock-check {
@@ -927,13 +1169,28 @@
 
     /* ===== SETTINGS ===== */
     .settings-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 15px;
-      margin-bottom: 12px;
+      background: var(--mint);
+      color: var(--ink);
+      border: none;
+      border-radius: 26px;
+      padding: 16px;
+      margin-bottom: 4px;
     }
-    .settings-card h3 { margin: 0 0 11px; font-size: 15px; font-weight: 700; }
+    .settings-card:nth-of-type(3n+2) { background: var(--pink); }
+    .settings-card:nth-of-type(3n+3) { background: var(--sky); }
+    .settings-card .form-input,
+    .settings-card .form-select {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1.5px solid rgba(10, 18, 25, 0.28);
+      color: var(--ink);
+    }
+    .settings-card .btn-secondary {
+      background: transparent;
+      border: 1.2px solid var(--ink);
+      color: var(--ink);
+      border-radius: 999px;
+    }
+    .settings-card h3 { margin: 0 0 11px; font-size: 15px; font-weight: 800; color: var(--ink); }
     .toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; }
     .switch { position: relative; width: 46px; height: 26px; flex-shrink: 0; }
     .switch input { opacity: 0; width: 0; height: 0; }
@@ -4058,11 +4315,24 @@
         container.innerHTML = `
           ${staleBannerHtml}
           <div class="bento-grid">
-            <!-- HERO XIRR -->
-            <div class="bento-card bento-hero span-hero">
-              <div class="card-header-row">
-                <span class="card-tag">${isShortTerm ? t('shortTag') : t('xirrTag')}${helpTipHtml(isShortTerm ? 'helpShortTerm' : 'helpXirr')}</span>
-                <span style="font-size:11.5px; font-weight:700; opacity:0.86;">${scopeLabel}</span>
+            <!-- HERO XIRR (ACID LIME + 3-DOT SEAM BEADS + JIGSAW PUZZLE TAB DOWN) -->
+            <div class="bento-card bento-hero puzzle-has-tab span-hero">
+              <div class="seam-beads" aria-hidden="true">
+                <span class="seam-bead"></span>
+                <span class="seam-bead"></span>
+                <span class="seam-bead lg">✓</span>
+              </div>
+              <div class="tile-head" style="margin-top:2px;">
+                <div class="tile-head-left">
+                  <span class="dark-circle-badge">
+                    <svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 7-7"/><path d="M14 8h6v6"/></svg>
+                  </span>
+                  <div style="min-width:0;">
+                    <div style="font-size:13px; font-weight:800; line-height:1.15;">${isShortTerm ? t('shortTag') : t('xirrTag')}${helpTipHtml(isShortTerm ? 'helpShortTerm' : 'helpXirr')}</div>
+                    <div style="font-size:11px; opacity:0.74; font-weight:600;">${scopeLabel}</div>
+                  </div>
+                </div>
+                <span class="outline-pill-btn num">${Math.round(a.avgHeldDays)} ${t('daysUnit')}</span>
               </div>
               <div class="hero-metric num"><span id="hero-xirr-num">${heroValText}</span><span class="hero-unit">${heroUnitText}</span></div>
               <div class="hero-sub">${alphaText}</div>
@@ -4075,15 +4345,27 @@
                 <div><div class="mini-stat-label">${t('avgHeld')}</div><div class="mini-stat-val num">${Math.round(a.avgHeldDays)} ${t('daysUnit')}</div></div>
                 <div><div class="mini-stat-label">${t('buyLotsCount')}${helpTipHtml('helpLot')}</div><div class="mini-stat-val num">${a.lotCount} ${t('lotUnit')}</div></div>
               </div>
+              <div class="puzzle-tab-down" aria-hidden="true"></div>
             </div>
 
-            <!-- SELL ALL TODAY -->
-            <div class="bento-card bento-value span-side">
-              <div class="card-header-row"><span class="card-tag">${t('sellAllToday')}</span></div>
-              <div style="font-size:11.5px; opacity:0.8;">${t('netTakeHome', state.settings.includeSellTax)}${state.settings.includeSellTax ? helpTipHtml('helpTax') : ''}</div>
-              <div class="big-num num" id="hero-netsell-num">${fmtVND(a.totalNetSell)}</div>
-              <div class="med-num num" style="margin-bottom:6px;">${fmtSignedVND(a.netPnL)} <span style="font-size:12.5px; opacity:0.82;">(${fmtPct(a.absReturnPct)})</span></div>
-              <div class="kv-list">
+            <!-- SELL ALL TODAY (SKY BLUE + PURE-BLACK TOP-RIGHT CARVED CORNER BOX LIKE "20% Discount") -->
+            <div class="bento-card bento-value span-side" style="padding-top:18px;">
+              <div class="cutout-corner">
+                <div class="cutout-corner-val num">${fmtPct(a.absReturnPct)}</div>
+                <div class="cutout-corner-lbl">${state.settings.lang === 'en' ? 'Net Return' : 'Lãi ròng'}</div>
+              </div>
+              <div class="tile-head-left" style="margin-bottom:12px; padding-right:104px;">
+                <span class="dark-circle-badge">
+                  <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>
+                </span>
+                <div style="min-width:0;">
+                  <div style="font-size:13px; font-weight:800; line-height:1.15;">${t('sellAllToday')}</div>
+                  <div style="font-size:11px; opacity:0.76; font-weight:600;">${t('netTakeHome', state.settings.includeSellTax)}${state.settings.includeSellTax ? helpTipHtml('helpTax') : ''}</div>
+                </div>
+              </div>
+              <div class="big-num num" id="hero-netsell-num" style="font-size:29px;">${fmtVND(a.totalNetSell)}</div>
+              <div class="med-num num" style="margin-bottom:8px;">${fmtSignedVND(a.netPnL)}</div>
+              <div class="kv-list" style="border-top:1px solid rgba(10,18,25,0.16); padding-top:8px;">
                 <div class="kv-row"><span>${t('totalCostLabel')}</span><span class="num">${fmtVND(a.totalCost, true)}</span></div>
                 <div class="kv-row"><span>${t('estSellCost')}</span><span class="num">-${fmtVND(a.totalSellFees + a.totalSellTax, true)}</span></div>
                 ${a.sellCount > 0 ? `<div class="kv-row"><span>${t('realizedPnLLabel')}</span><span class="num">${fmtSignedVND(a.totalRealizedPnL, true)}</span></div>` : ''}
@@ -4091,33 +4373,50 @@
               </div>
             </div>
 
-            <!-- STOCK-STYLE LINE CHART (PRICE ON RIGHT AXIS) -->
+            <!-- STOCK-STYLE LINE CHART (MINT AQUA TILE) -->
             ${lineChartHtml}
 
-            <!-- OPPORTUNITY COST (EXACT PRORATED HOLDING DAYS) -->
-            <div class="bento-card bento-opp span-half">
-              <div class="card-header-row">
-                <span class="card-tag">${t('oppTag')}${helpTipHtml('helpOpp')}</span>
-                <span class="num" style="font-size:11.5px; font-weight:800;">${Math.round(a.avgHeldDays)} ${t('daysUnit')} · ${fmtPct(a.proratedBankPct)}</span>
+            <!-- OPPORTUNITY COST (BLOSSOM PINK + LEFT-EDGE BLACK PILL CUTOUT RIBBON) -->
+            <div class="bento-card tile-pink puzzle-has-tab span-half">
+              <div class="puzzle-tab-up" aria-hidden="true"></div>
+              <div class="tile-head" style="margin-bottom:4px;">
+                <div class="tile-head-left">
+                  <span class="dark-circle-badge">
+                    <svg viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>
+                  </span>
+                  <div style="min-width:0;">
+                    <div style="font-size:13px; font-weight:800;">${t('oppTag')}${helpTipHtml('helpOpp')}</div>
+                    <div style="font-size:11px; opacity:0.72; font-weight:600;">${benchName} · ${benchRate.toFixed(2)}%</div>
+                  </div>
+                </div>
+                <span class="outline-pill-btn num">${fmtPct(a.proratedBankPct)}</span>
               </div>
-              <div style="font-size:12px; opacity:0.84;">
-                <strong>${benchName}</strong> (${benchRate.toFixed(2)}% × ${Math.round(a.avgHeldDays)}/365 ${t('daysUnit')}):
+              <div class="black-ribbon-cutout num">
+                ${benchName} (${benchRate.toFixed(2)}% × ${Math.round(a.avgHeldDays)}/365 ${t('daysUnit')})
               </div>
-              <div class="big-num num" style="margin-top:4px;">${fmtVND(a.bankCompareValue)}</div>
-              <div class="num" style="font-size:12px; opacity:0.8;">
-                ${state.settings.lang === 'en' ? 'Bank interest:' : 'Lãi NH thực nhận:'} <strong>+${fmtVND(a.totalBankInterest, true)} (${fmtPct(a.proratedBankPct)})</strong>
-              </div>
-              <div style="margin-top:8px; padding-top:8px; border-top:1px solid rgba(0,0,0,0.14); font-size:12.5px; font-weight:700;">
-                ${a.beatBankVND >= 0 ? t('aheadBank') : t('behindBank')}
-                <span class="num" style="font-size:15px; display:block; margin-top:2px;">${fmtSignedVND(a.beatBankVND)} <span style="font-size:12px; opacity:0.8;">(${fmtPct(a.beatBankPct)})</span></span>
+              <div class="big-num num">${fmtVND(a.bankCompareValue)}</div>
+              <div class="mini-stats-row" style="margin-top:10px;">
+                <div>
+                  <div class="mini-stat-label">${state.settings.lang === 'en' ? 'Bank Gain' : 'Lãi NH'}</div>
+                  <div class="mini-stat-val num">+${fmtVND(a.totalBankInterest, true)}</div>
+                </div>
+                <div style="grid-column: span 2; text-align:right;">
+                  <div class="mini-stat-label">${a.beatBankVND >= 0 ? t('aheadBank') : t('behindBank')}</div>
+                  <div class="mini-stat-val num">${fmtSignedVND(a.beatBankVND, true)} (${fmtPct(a.beatBankPct)})</div>
+                </div>
               </div>
             </div>
 
-            <!-- ALLOCATION CARD -->
-            <div class="bento-card bento-surface span-half">
-              <div class="card-header-row" style="margin-bottom:4px;">
-                <span style="font-weight:700; font-size:14.5px;">${t('allocTitle')}</span>
-                <span class="num" style="font-size:12px; color:var(--text-muted);">${t('tickersCount', a.holdings.filter((h) => h.qty > 0).length)}</span>
+            <!-- ALLOCATION CARD (MINT AQUA TILE) -->
+            <div class="bento-card tile-mint span-half">
+              <div class="tile-head" style="margin-bottom:6px;">
+                <div class="tile-head-left">
+                  <span class="dark-circle-badge">${a.holdings.filter((h) => h.qty > 0).length}</span>
+                  <div>
+                    <div style="font-weight:800; font-size:14px;">${t('allocTitle')}</div>
+                    <div style="font-size:11px; opacity:0.72; font-weight:600;">${t('tickersCount', a.holdings.filter((h) => h.qty > 0).length)}</div>
+                  </div>
+                </div>
               </div>
               <div class="seg-bar">${segBarHtml}</div>
               <div class="legend-wrap">${legendHtml}</div>
@@ -4126,11 +4425,10 @@
             <!-- RISK RADAR -->
             ${riskHtml}
 
-            <!-- BUY & SELL TRANSACTION LOG ON DASHBOARD -->
-            <div class="bento-card bento-surface span-full">
-              <div class="card-header-row" style="margin-bottom:4px;">
-                <span style="font-weight:700; font-size:14.5px;">${t('txLogTitle')}</span>
-                <span class="num" style="font-size:12px; color:var(--text-muted);">${t('txLogSub', a.enrichedLots.length, a.enrichedSells.length)}</span>
+            <!-- BUY & SELL TRANSACTION LOG ON DASHBOARD (BLOSSOM PINK TILE + BLACK RIBBON) -->
+            <div class="bento-card tile-pink span-full">
+              <div class="black-ribbon-cutout" style="margin-top:0;">
+                ${t('txLogTitle')} · ${t('txLogSub', a.enrichedLots.length, a.enrichedSells.length)}
               </div>
               <div class="buy-log-list">${buyLogHtml}</div>
             </div>
@@ -6367,12 +6665,11 @@
         const xAt = (idx) => padL + (idx / Math.max(1, n - 1)) * histW;
         const yAt = (val) => padT + plotH - ((val - yMin) / Math.max(1e-6, yMax - yMin)) * plotH;
 
-        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-        const gridColor = isDark ? 'rgba(182,245,227,0.10)' : 'rgba(10,18,25,0.08)';
-        const axisText = isDark ? '#93AABB' : '#526776';
-        const lineColor = isDark ? '#5EB1EA' : '#1B75B8';
-        const accentPin = isDark ? '#C9FF29' : '#0A1219';
-        const accentPinText = isDark ? '#0A1219' : '#C9FF29';
+        const gridColor = 'rgba(10,18,25,0.10)';
+        const axisText = '#2C3E4C';
+        const lineColor = '#0A1219';
+        const accentPin = '#0A1219';
+        const accentPinText = '#C9FF29';
 
         // 1. Level Bands Layer
         let levelSvg = '';
@@ -6385,18 +6682,18 @@
               const hotLower = [...validIdx].reverse().map((i) => `${xAt(i).toFixed(1)},${yAt(metrics.ma200Series[i] * r75).toFixed(1)}`).join(' ');
               const valUpper = validIdx.map((i) => `${xAt(i).toFixed(1)},${yAt(metrics.ma200Series[i] * r30).toFixed(1)}`).join(' ');
               const valLower = [...validIdx].reverse().map((i) => `${xAt(i).toFixed(1)},${yAt(metrics.ma200Series[i] * r10).toFixed(1)}`).join(' ');
-              levelSvg += `<polygon points="${hotUpper} ${hotLower}" fill="rgba(252,216,244,0.22)" />`;
-              levelSvg += `<polygon points="${valUpper} ${valLower}" fill="rgba(182,245,227,0.22)" />`;
+              levelSvg += `<polygon points="${hotUpper} ${hotLower}" fill="rgba(225,29,72,0.14)" />`;
+              levelSvg += `<polygon points="${valUpper} ${valLower}" fill="rgba(13,122,95,0.16)" />`;
             }
           } else {
             const yP95 = yAt(metrics.p95), yP75 = yAt(metrics.p75), yP50 = yAt(metrics.p50), yP30 = yAt(metrics.p30), yP10 = yAt(metrics.p10);
-            levelSvg += `<rect x="${padL}" y="${yP95.toFixed(1)}" width="${histW.toFixed(1)}" height="${Math.max(2, yP75 - yP95).toFixed(1)}" fill="rgba(252,216,244,0.18)" />`;
-            levelSvg += `<rect x="${padL}" y="${yP30.toFixed(1)}" width="${histW.toFixed(1)}" height="${Math.max(2, yP10 - yP30).toFixed(1)}" fill="rgba(182,245,227,0.18)" />`;
-            levelSvg += `<line x1="${padL}" y1="${yP95.toFixed(1)}" x2="${(padL + histW).toFixed(1)}" y2="${yP95.toFixed(1)}" stroke="#FB7185" stroke-width="1" stroke-dasharray="3,3" opacity="0.8" />`;
-            levelSvg += `<line x1="${padL}" y1="${yP50.toFixed(1)}" x2="${(padL + histW).toFixed(1)}" y2="${yP50.toFixed(1)}" stroke="${lineColor}" stroke-width="1" stroke-dasharray="4,3" opacity="0.55" />`;
-            levelSvg += `<line x1="${padL}" y1="${yP10.toFixed(1)}" x2="${(padL + histW).toFixed(1)}" y2="${yP10.toFixed(1)}" stroke="#34D399" stroke-width="1" stroke-dasharray="3,3" opacity="0.8" />`;
-            levelSvg += `<text x="${(padL + 4).toFixed(1)}" y="${(yP95 + 10).toFixed(1)}" font-size="8.5" font-weight="700" fill="#FB7185">${isEn ? 'Peak Level' : 'Level Đỉnh'}</text>`;
-            levelSvg += `<text x="${(padL + 4).toFixed(1)}" y="${(yP10 - 3).toFixed(1)}" font-size="8.5" font-weight="700" fill="#34D399">${isEn ? 'Floor Level' : 'Level Sàn'}</text>`;
+            levelSvg += `<rect x="${padL}" y="${yP95.toFixed(1)}" width="${histW.toFixed(1)}" height="${Math.max(2, yP75 - yP95).toFixed(1)}" fill="rgba(225,29,72,0.13)" />`;
+            levelSvg += `<rect x="${padL}" y="${yP30.toFixed(1)}" width="${histW.toFixed(1)}" height="${Math.max(2, yP10 - yP30).toFixed(1)}" fill="rgba(13,122,95,0.14)" />`;
+            levelSvg += `<line x1="${padL}" y1="${yP95.toFixed(1)}" x2="${(padL + histW).toFixed(1)}" y2="${yP95.toFixed(1)}" stroke="#BE123C" stroke-width="1" stroke-dasharray="3,3" opacity="0.75" />`;
+            levelSvg += `<line x1="${padL}" y1="${yP50.toFixed(1)}" x2="${(padL + histW).toFixed(1)}" y2="${yP50.toFixed(1)}" stroke="#1B75B8" stroke-width="1" stroke-dasharray="4,3" opacity="0.55" />`;
+            levelSvg += `<line x1="${padL}" y1="${yP10.toFixed(1)}" x2="${(padL + histW).toFixed(1)}" y2="${yP10.toFixed(1)}" stroke="#0B6B4F" stroke-width="1" stroke-dasharray="3,3" opacity="0.75" />`;
+            levelSvg += `<text x="${(padL + 4).toFixed(1)}" y="${(yP95 + 10).toFixed(1)}" font-size="8.5" font-weight="800" fill="#BE123C">${isEn ? 'Peak Level' : 'Level Đỉnh'}</text>`;
+            levelSvg += `<text x="${(padL + 4).toFixed(1)}" y="${(yP10 - 3).toFixed(1)}" font-size="8.5" font-weight="800" fill="#0B6B4F">${isEn ? 'Floor Level' : 'Level Sàn'}</text>`;
           }
         }
 
@@ -6415,7 +6712,7 @@
           if (metrics.ma200Series[i] > 0) ma200Pts.push(`${xAt(i).toFixed(1)},${yAt(metrics.ma200Series[i]).toFixed(1)}`);
         }
         const ma200Svg = ma200Pts.length > 2
-          ? `<polyline fill="none" stroke="#FCD8F4" stroke-width="1.45" stroke-dasharray="4,3" opacity="0.92" points="${ma200Pts.join(' ')}" />`
+          ? `<polyline fill="none" stroke="#D97706" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.92" points="${ma200Pts.join(' ')}" />`
           : '';
 
         // 4. Main Price Line + Subtle Area
@@ -6432,14 +6729,14 @@
           const yBull = yAt(metrics.forecast.bullTarget);
           const yBase = yAt(metrics.forecast.baseTarget);
           const yBear = yAt(metrics.forecast.bearTarget);
-          fcSvg += `<rect x="${xNow.toFixed(1)}" y="${padT}" width="${fcW.toFixed(1)}" height="${plotH}" fill="${isDark ? 'rgba(94,177,234,0.10)' : 'rgba(94,177,234,0.08)'}" />`;
-          fcSvg += `<line x1="${xNow.toFixed(1)}" y1="${padT}" x2="${xNow.toFixed(1)}" y2="${(padT + plotH).toFixed(1)}" stroke="${lineColor}" stroke-width="1" stroke-dasharray="2,3" opacity="0.65" />`;
-          fcSvg += `<polygon points="${xNow.toFixed(1)},${yNow.toFixed(1)} ${xEnd.toFixed(1)},${yBull.toFixed(1)} ${xEnd.toFixed(1)},${yBear.toFixed(1)}" fill="rgba(94,177,234,0.14)" />`;
-          fcSvg += `<line x1="${xNow.toFixed(1)}" y1="${yNow.toFixed(1)}" x2="${xEnd.toFixed(1)}" y2="${yBull.toFixed(1)}" stroke="#C9FF29" stroke-width="1.8" stroke-dasharray="3,2.5" />`;
-          fcSvg += `<line x1="${xNow.toFixed(1)}" y1="${yNow.toFixed(1)}" x2="${xEnd.toFixed(1)}" y2="${yBase.toFixed(1)}" stroke="${lineColor}" stroke-width="1.7" stroke-dasharray="4,2" />`;
-          fcSvg += `<line x1="${xNow.toFixed(1)}" y1="${yNow.toFixed(1)}" x2="${xEnd.toFixed(1)}" y2="${yBear.toFixed(1)}" stroke="#FB7185" stroke-width="1.6" stroke-dasharray="3,2.5" />`;
-          fcSvg += `<circle cx="${xNow.toFixed(1)}" cy="${yNow.toFixed(1)}" r="3.5" fill="#C9FF29" stroke="#0A1219" stroke-width="1.5" />`;
-          fcSvg += `<text x="${(xNow + fcW / 2).toFixed(1)}" y="${(padT + 10).toFixed(1)}" text-anchor="middle" font-size="8.5" font-weight="800" fill="${lineColor}">+3M</text>`;
+          fcSvg += `<rect x="${xNow.toFixed(1)}" y="${padT}" width="${fcW.toFixed(1)}" height="${plotH}" fill="rgba(10,18,25,0.06)" />`;
+          fcSvg += `<line x1="${xNow.toFixed(1)}" y1="${padT}" x2="${xNow.toFixed(1)}" y2="${(padT + plotH).toFixed(1)}" stroke="#0A1219" stroke-width="1" stroke-dasharray="2,3" opacity="0.55" />`;
+          fcSvg += `<polygon points="${xNow.toFixed(1)},${yNow.toFixed(1)} ${xEnd.toFixed(1)},${yBull.toFixed(1)} ${xEnd.toFixed(1)},${yBear.toFixed(1)}" fill="rgba(94,177,234,0.22)" />`;
+          fcSvg += `<line x1="${xNow.toFixed(1)}" y1="${yNow.toFixed(1)}" x2="${xEnd.toFixed(1)}" y2="${yBull.toFixed(1)}" stroke="#0B6B4F" stroke-width="1.8" stroke-dasharray="3,2.5" />`;
+          fcSvg += `<line x1="${xNow.toFixed(1)}" y1="${yNow.toFixed(1)}" x2="${xEnd.toFixed(1)}" y2="${yBase.toFixed(1)}" stroke="#0A1219" stroke-width="1.7" stroke-dasharray="4,2" />`;
+          fcSvg += `<line x1="${xNow.toFixed(1)}" y1="${yNow.toFixed(1)}" x2="${xEnd.toFixed(1)}" y2="${yBear.toFixed(1)}" stroke="#BE123C" stroke-width="1.6" stroke-dasharray="3,2.5" />`;
+          fcSvg += `<circle cx="${xNow.toFixed(1)}" cy="${yNow.toFixed(1)}" r="3.8" fill="#C9FF29" stroke="#0A1219" stroke-width="1.6" />`;
+          fcSvg += `<text x="${(xNow + fcW / 2).toFixed(1)}" y="${(padT + 10).toFixed(1)}" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0A1219">+3M</text>`;
         }
 
         // 6. Peak Pins ① ② ③ ④
@@ -6454,12 +6751,12 @@
             const isAct = idx === activeIdx;
             const pinY = Math.max(padT + 9, py - 14);
             if (isAct) {
-              peaksSvg += `<line x1="${px.toFixed(1)}" y1="${py.toFixed(1)}" x2="${px.toFixed(1)}" y2="${(padT + plotH).toFixed(1)}" stroke="#C9FF29" stroke-width="1.2" stroke-dasharray="3,3" opacity="0.85" />`;
+              peaksSvg += `<line x1="${px.toFixed(1)}" y1="${py.toFixed(1)}" x2="${px.toFixed(1)}" y2="${(padT + plotH).toFixed(1)}" stroke="#0A1219" stroke-width="1.2" stroke-dasharray="3,3" opacity="0.7" />`;
             }
             peaksSvg += `
               <g class="radar-peak-pin" data-pidx="${idx}" style="cursor:pointer;">
-                <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${isAct ? 4.2 : 3}" fill="${isAct ? '#C9FF29' : '#5EB1EA'}" stroke="#0A1219" stroke-width="1.2" />
-                <circle cx="${px.toFixed(1)}" cy="${pinY.toFixed(1)}" r="${isAct ? 10 : 8.5}" fill="${isAct ? accentPin : '#B6F5E3'}" stroke="#0A1219" stroke-width="1.5" />
+                <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${isAct ? 4.2 : 3}" fill="${isAct ? '#C9FF29' : '#5EB1EA'}" stroke="#0A1219" stroke-width="1.4" />
+                <circle cx="${px.toFixed(1)}" cy="${pinY.toFixed(1)}" r="${isAct ? 10 : 8.5}" fill="${isAct ? accentPin : '#C9FF29'}" stroke="#0A1219" stroke-width="1.5" />
                 <text x="${px.toFixed(1)}" y="${(pinY + 3.4).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="800" fill="${isAct ? accentPinText : '#0A1219'}">${pk.num}</text>
               </g>`;
           });
@@ -6481,8 +6778,8 @@
           <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="5Y Trend Peak & Level Chart">
             <defs>
               <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="${lineColor}" stop-opacity="0.24" />
-                <stop offset="100%" stop-color="${lineColor}" stop-opacity="0.01" />
+                <stop offset="0%" stop-color="#0A1219" stop-opacity="0.14" />
+                <stop offset="100%" stop-color="#0A1219" stop-opacity="0.01" />
               </linearGradient>
             </defs>
             ${gridSvg}
@@ -6505,9 +6802,8 @@
         const plotW = W - padL - padR;
         const plotH = H - padT - padB;
         const curMonth = new Date().getMonth() + 1;
-        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-        const axisText = isDark ? '#9CA3AF' : '#64748B';
-        const gridColor = isDark ? 'rgba(255,255,255,0.09)' : 'rgba(15,20,25,0.09)';
+        const axisText = '#2C3E4C';
+        const gridColor = 'rgba(10,18,25,0.14)';
 
         const vals = months.map((m) => (m.medianReturn !== null ? m.medianReturn : 0));
         const maxAbs = Math.max(3, ...vals.map((v) => Math.abs(v))) * 1.18;
@@ -6533,25 +6829,25 @@
 
         let colsSvg = '';
         let wavePts = [];
-        const waveCol = isDark ? '#5EB1EA' : '#1B75B8';
-        const curCol = isDark ? '#C9FF29' : '#0A1219';
-        const haloCol = isDark ? '#1A2835' : '#F2F7F9';
+        const waveCol = '#0A1219';
+        const curCol = '#0A1219';
+        const haloCol = '#F6ECFA';
         for (let i = 0; i < 12; i++) {
           const mNum = i + 1;
           const cx = padL + colW * (i + 0.5);
           const v = vals[i];
           const isCur = mNum === curMonth;
           if (isCur) {
-            colsSvg += `<rect x="${(padL + colW * i + 1).toFixed(1)}" y="${padT}" width="${(colW - 2).toFixed(1)}" height="${plotH}" rx="5" fill="${isDark ? 'rgba(201,255,41,0.14)' : 'rgba(94,177,234,0.18)'}" stroke="${curCol}" stroke-width="1" />`;
+            colsSvg += `<rect x="${(padL + colW * i + 1).toFixed(1)}" y="${padT}" width="${(colW - 2).toFixed(1)}" height="${plotH}" rx="5" fill="rgba(201,255,41,0.45)" stroke="#0A1219" stroke-width="1.2" />`;
           } else if (next3.has(mNum)) {
-            colsSvg += `<rect x="${(padL + colW * i + 1).toFixed(1)}" y="${padT}" width="${(colW - 2).toFixed(1)}" height="${plotH}" rx="4" fill="rgba(182,245,227,0.10)" />`;
+            colsSvg += `<rect x="${(padL + colW * i + 1).toFixed(1)}" y="${padT}" width="${(colW - 2).toFixed(1)}" height="${plotH}" rx="4" fill="rgba(94,177,234,0.18)" />`;
           }
           const bh = Math.max(2, Math.abs(v) * barScale);
           const by = v >= 0 ? yZero - bh : yZero;
-          const fill = v >= 2.5 ? '#0D7A5F' : v > 0 ? '#34D399' : v <= -2.5 ? '#E11D48' : '#FB7185';
-          colsSvg += `<rect x="${(cx - barW / 2).toFixed(1)}" y="${by.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="${fill}" opacity="0.9" />`;
+          const fill = v >= 2.5 ? '#0B6B4F' : v > 0 ? '#10B981' : v <= -2.5 ? '#BE123C' : '#F43F5E';
+          colsSvg += `<rect x="${(cx - barW / 2).toFixed(1)}" y="${by.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="${fill}" opacity="0.92" />`;
           const valY = v >= 0 ? Math.max(padT + 9, by - 3) : Math.min(padT + plotH - 2, by + bh + 9);
-          colsSvg += `<text x="${cx.toFixed(1)}" y="${valY.toFixed(1)}" text-anchor="middle" font-size="8" font-weight="800" fill="${v >= 0 ? '#34D399' : '#FB7185'}" stroke="${haloCol}" stroke-width="2.6" paint-order="stroke">${v >= 0 ? '+' : ''}${v.toFixed(1)}</text>`;
+          colsSvg += `<text x="${cx.toFixed(1)}" y="${valY.toFixed(1)}" text-anchor="middle" font-size="8" font-weight="800" fill="${v >= 0 ? '#0B6B4F' : '#BE123C'}" stroke="${haloCol}" stroke-width="2.6" paint-order="stroke">${v >= 0 ? '+' : ''}${v.toFixed(1)}</text>`;
           colsSvg += `<text x="${cx.toFixed(1)}" y="${(H - 6).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="${isCur ? '800' : '700'}" fill="${isCur ? curCol : axisText}">${isEn ? `M${mNum}` : `T${mNum}`}${isCur ? '★' : ''}</text>`;
           wavePts.push(`${cx.toFixed(1)},${yCum(cum[i]).toFixed(1)}`);
         }
@@ -6560,7 +6856,7 @@
           <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="12-Month Seasonal Wave Chart">
             <line x1="${padL}" y1="${yZero.toFixed(1)}" x2="${(W - padR).toFixed(1)}" y2="${yZero.toFixed(1)}" stroke="${gridColor}" stroke-width="1.2" />
             <text x="${(W - padR + 4).toFixed(1)}" y="${(yZero + 3).toFixed(1)}" font-size="8.5" font-weight="700" fill="${axisText}">0%</text>
-            <text x="${(W - padR + 4).toFixed(1)}" y="${(padT + 10).toFixed(1)}" font-size="8" font-weight="700" fill="${waveCol}">${isEn ? 'Wave' : 'Sóng'}</text>
+            <text x="${(W - padR + 4).toFixed(1)}" y="${(padT + 10).toFixed(1)}" font-size="8" font-weight="800" fill="${waveCol}">${isEn ? 'Wave' : 'Sóng'}</text>
             ${colsSvg}
             <polyline fill="none" stroke="${waveCol}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="${wavePts.join(' ')}" />
             ${wavePts.map((pt, idx) => {
@@ -6647,22 +6943,22 @@
         const displayPrice = metrics ? metrics.last : getMarketPrice(sym);
         const displayChg = metrics ? metrics.dayChangePct : (vn30Quotes[sym]?.changePct || 0);
 
-        // 1) HERO CARD (#5EB1EA)
+        // 1) HERO CARD (ACID LIME + PUZZLE TAB DOWN)
         const heroHtml = `
-          <div class="bento-card bento-hero" style="margin-bottom:10px;">
+          <div class="bento-card bento-hero puzzle-has-tab" style="margin-bottom:4px;">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
               <div style="min-width:0;">
                 <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:4px;">
-                  <span style="font-size:22px; font-weight:800; letter-spacing:-0.02em;">${sym}</span>
+                  <span style="font-size:24px; font-weight:800; letter-spacing:-0.03em;">${sym}</span>
                   ${prof ? `<span class="radar-badge-volt">${isEn ? prof.levelLabelEn : prof.levelLabel}</span>` : `<span class="radar-badge-glass">${isEn ? 'VN Stock' : 'Cổ phiếu VN'}</span>`}
                 </div>
-                <div style="font-size:12px; opacity:0.86; font-weight:600;">
+                <div style="font-size:12px; opacity:0.82; font-weight:600;">
                   ${prof ? `${isEn ? prof.nameEn : prof.name} · ${isEn ? prof.sectorEn : prof.sector}` : (isEn ? 'Custom VN ticker (5Y VNDirect)' : 'Mã cổ phiếu VN (Dữ liệu 5Y VNDirect)')}
                 </div>
               </div>
               <div style="text-align:right; flex-shrink:0;">
-                <div class="num" style="font-size:21px; font-weight:800; line-height:1.1;">${displayPrice > 0 ? fmtMarketPrice(sym, displayPrice) : (radarLoading ? '...' : '—')}${displayPrice > 0 && !isIndexSym(sym) ? ' đ' : ''}</div>
-                <div class="num" style="font-size:12px; font-weight:700; opacity:0.92;">${displayPrice > 0 ? fmtPct(displayChg) : ''}</div>
+                <div class="num" style="font-size:22px; font-weight:800; line-height:1.1;">${displayPrice > 0 ? fmtMarketPrice(sym, displayPrice) : (radarLoading ? '...' : '—')}${displayPrice > 0 && !isIndexSym(sym) ? ' đ' : ''}</div>
+                <div class="num" style="font-size:12px; font-weight:700; opacity:0.9;">${displayPrice > 0 ? fmtPct(displayChg) : ''}</div>
               </div>
             </div>
             <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; margin-top:10px;">
@@ -6673,6 +6969,7 @@
               </div>
               ${!isIndexSym(sym) ? `<button type="button" id="btn-radar-quick-buy" style="border:1px solid #0A1219; background:#0A1219; color:#C9FF29; font-weight:800; font-size:11.5px; padding:6px 12px; border-radius:999px; cursor:pointer; font-family:inherit;">+ ${isEn ? `Log Buy ${sym}` : `Ghi lệnh mua ${sym}`}</button>` : ''}
             </div>
+            <div class="puzzle-tab-down" aria-hidden="true"></div>
           </div>`;
 
         // 1.5) 5Y PEAK-BY-TREND + LEVEL BANDS + 3M FORECAST VISUAL CHART
