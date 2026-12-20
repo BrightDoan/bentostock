@@ -1420,6 +1420,205 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
+
+    /* ===== RADAR (SEASONALITY · TREND · LEVEL) INSIDE TAB 5 ===== */
+    .market-mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 4px;
+      margin-bottom: 10px;
+    }
+    .market-mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 8px 10px;
+      border-radius: 11px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+    .market-mode-btn.active {
+      background: #5154D6;
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(81, 84, 214, 0.28);
+    }
+
+    .radar-search-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .radar-search-row input {
+      flex: 1;
+      min-width: 0;
+      height: 40px;
+      text-transform: uppercase;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .radar-search-row .btn-primary,
+    .radar-search-row .btn-secondary {
+      width: auto;
+      flex-shrink: 0;
+      margin-top: 0;
+      min-height: 40px;
+      height: 40px;
+      padding: 0 13px;
+      font-size: 12.5px;
+      white-space: nowrap;
+    }
+
+    .radar-chip-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 4px;
+      margin-bottom: 10px;
+    }
+    .radar-chip-strip::-webkit-scrollbar { display: none; }
+    .radar-own-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #10B981;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    .radar-bento-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 365px) {
+      .radar-bento-2col { grid-template-columns: 1fr; }
+    }
+
+    .radar-badge-volt {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #E4FF2A;
+      color: #0F1419;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .radar-badge-glass {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+
+    .level-bar-track {
+      position: relative;
+      height: 11px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #105E62 0%, #A2C3FF 48%, #F59E0B 78%, #EF4444 100%);
+      margin: 12px 0 8px;
+      border: 1px solid rgba(15, 20, 25, 0.14);
+    }
+    .level-bar-marker {
+      position: absolute;
+      top: 50%;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #0F1419;
+      border: 2.5px solid #FFFFFF;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+    .level-ticks-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      font-size: 10px;
+      font-weight: 700;
+      color: #0F1419;
+      gap: 4px;
+    }
+
+    .season-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin: 10px 0;
+    }
+    .season-cell {
+      border-radius: 12px;
+      padding: 8px 5px;
+      text-align: center;
+      border: 1px solid var(--border);
+      transition: transform 0.14s ease;
+    }
+    .season-cell.cur-month {
+      border: 2px solid #5154D6;
+      box-shadow: 0 0 0 2px rgba(81, 84, 214, 0.18);
+    }
+    .season-cell.pos-strong { background: rgba(16, 94, 98, 0.22); color: #0B4649; }
+    .season-cell.pos-mild { background: rgba(16, 94, 98, 0.10); color: #105E62; }
+    .season-cell.neg-mild { background: rgba(239, 68, 68, 0.10); color: #B91C1C; }
+    .season-cell.neg-strong { background: rgba(239, 68, 68, 0.22); color: #991B1B; }
+    .season-cell.neutral { background: var(--surface-2); color: var(--text-muted); }
+    [data-theme="dark"] .season-cell.pos-strong { background: rgba(16, 185, 129, 0.26); color: #6EE7B7; }
+    [data-theme="dark"] .season-cell.pos-mild { background: rgba(16, 185, 129, 0.13); color: #A7F3D0; }
+    [data-theme="dark"] .season-cell.neg-mild { background: rgba(239, 68, 68, 0.14); color: #FCA5A5; }
+    [data-theme="dark"] .season-cell.neg-strong { background: rgba(239, 68, 68, 0.28); color: #FECACA; }
+    .season-m { font-size: 10.5px; font-weight: 800; opacity: 0.85; }
+    .season-ret { font-size: 12.5px; font-weight: 800; margin: 2px 0 1px; }
+    .season-win { font-size: 9.5px; font-weight: 700; opacity: 0.78; }
+
+    .radar-sky-card {
+      background: #A2C3FF;
+      color: #0F1419;
+      border-radius: var(--radius-xl);
+      padding: 15px 16px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow-card);
+    }
+    .radar-lag-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 10px 0;
+    }
+    .radar-lag-box {
+      background: rgba(255, 255, 255, 0.56);
+      border-radius: 12px;
+      padding: 9px 10px;
+    }
+    .radar-matrix-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 8px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .radar-matrix-row:last-child { border-bottom: none; }
+    .radar-matrix-row:active { background: var(--surface-2); border-radius: 10px; }
   </style>
 </head>
 <body>
@@ -1718,12 +1917,21 @@
       </div>
     </section>
 
-    <!-- TAB 5: VN30 MARKET WATCH, DRAWING & REAL-TIME FORECAST ALERTS -->
+    <!-- TAB 5: VN30 MARKET WATCH, DRAWING STUDIO & SEASONALITY RADAR -->
     <section id="view-market" class="view-section">
-      <div id="market-alerts-wrap"></div>
-      <div id="vn30-hero-wrap"></div>
-      <div id="market-chart-card-wrap"></div>
-      <div id="vn30-board-wrap"></div>
+      <div class="market-mode-tabs" id="market-mode-tabs">
+        <button type="button" class="market-mode-btn active" id="btn-mode-chart" data-mmode="chart">Biểu đồ & Dự báo</button>
+        <button type="button" class="market-mode-btn" id="btn-mode-radar" data-mmode="radar">Radar Mùa vụ</button>
+      </div>
+      <div id="market-mode-chart">
+        <div id="market-alerts-wrap"></div>
+        <div id="vn30-hero-wrap"></div>
+        <div id="market-chart-card-wrap"></div>
+        <div id="vn30-board-wrap"></div>
+      </div>
+      <div id="market-mode-radar" style="display:none;">
+        <div id="radar-root"></div>
+      </div>
     </section>
   </div>
 
@@ -4027,18 +4235,19 @@
         document.getElementById('meta-theme-color').setAttribute('content', theme === 'dark' ? '#0A0B0E' : '#FFFFFF');
       }
 
-      // ===== TAB 5: VN30 MARKET WATCH, DRAWING STUDIO & REAL-TIME FORECAST ALERTS =====
+      // ===== TAB 5: VN30 MARKET WATCH, DRAWING STUDIO & SEASONALITY RADAR =====
       const VN30_SYMBOLS = [
-        'ACB','BCM','BID','BVH','CTG','FPT','GAS','GVR','HDB','HPG',
-        'LPB','MBB','MSN','MWG','PLX','SAB','SHB','SSB','SSI','STB',
-        'TCB','TPB','VCB','VHM','VIB','VIC','VJC','VNM','VPB','VRE'
+        'ACB','BID','BSR','CTG','FPT','GAS','GVR','HDB','HPG','LPB',
+        'MBB','MCH','MSN','MWG','SAB','SHB','SSB','SSI','STB','TCB',
+        'TCX','VCB','VHM','VIB','VIC','VJC','VNM','VPB','VPL','VRE'
       ];
+      let marketSubMode = 'chart'; // 'chart' | 'radar'
       let vn30Quotes = {};       // { sym: { price, refPrice, changePct, high, low, vol, source } }
       let vn30Histories = {};    // { sym: [{ date, close }] }
       let vn30LastFetchMs = 0;
       let vn30Loading = false;
       let marketSelectedSym = 'VN30';
-      let marketTimeframe = '3M'; // '1M' | '3M' | '6M' | '1Y'
+      let marketTimeframe = '3M'; // '1M' | '3M' | '6M' | '1Y' | '5Y'
       let marketDrawTool = 'inspect'; // 'inspect' | 'trend' | 'hline' | 'forecast'
       let marketShowMA20 = true;
       let marketBoardFilter = 'ALL'; // 'ALL' | 'FORECAST' | 'DEVIATED' | 'GAIN' | 'LOSS'
@@ -4046,7 +4255,7 @@
       let alertedDeviationKeys = new Set();
       let marketPollTimer = null;
 
-      function isIndexSym(sym) { return sym === 'VN30'; }
+      function isIndexSym(sym) { return ['VN30', 'VNINDEX', 'HNXINDEX'].includes(sym); }
       function fmtMarketPrice(sym, val) {
         if (val === null || val === undefined || !isFinite(val) || val <= 0) return '—';
         if (isIndexSym(sym)) return Number(val).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -4968,6 +5177,933 @@
         });
       }
 
+      // ===== RADAR (MÙA VỤ · TREND · LEVEL) ENGINE INSIDE TAB 5 =====
+      const VN30_PROFILES = {
+        VN30: {
+          name: 'Chỉ số VN30 (30 vốn hóa lớn)', nameEn: 'VN30 Large-Cap Index',
+          sector: 'Chỉ số thị trường', sectorEn: 'Market Index',
+          levelType: 'compounder', levelLabel: 'Nâng Level dài hạn', levelLabelEn: 'Long-term Compounder',
+          peakMonths: [1, 2, 7, 11], weakMonths: [4, 9, 10],
+          seasonNote: 'Thường có sóng đầu năm (T1–T2 trước ĐHCĐ), nhịp KQKD bán niên (T7) và sóng chốt NAV cuối năm (T11–T12); hay rung lắc T4 & T9–T10.',
+          seasonNoteEn: 'Typically rallies in Jan–Feb (pre-AGM), Jul (H1 earnings), and Nov–Dec (year-end NAV); volatile in Apr and Sep–Oct.',
+          tags: ['rate'],
+          events: ['Chu kỳ lãi suất NHNN & Fed, tỷ giá USD/VND', 'Tiến độ nâng hạng thị trường FTSE / MSCI & dòng vốn ngoại', 'Tăng trưởng tín dụng toàn hệ thống (Ngân hàng chiếm >45% tỷ trọng)'],
+          marketLag: '0 – 1 phiên', marketLagNote: 'Phản ánh tức thì dòng tiền ETF, khối ngoại & biến động vĩ mô toàn cầu.',
+          earningsLag: '1 Quý', earningsLagNote: 'BCTC quý nhóm Ngân hàng & vốn hóa lớn công bố sau 20–30 ngày kết thúc quý.',
+          strategy: 'Tích sản đều khi chỉ số điều chỉnh về vùng chiết khấu so với MA200; hạ tỷ trọng hưng phấn khi kéo xa trên MA200.'
+        },
+        // --- NGÂN HÀNG (13) ---
+        ACB: {
+          name: 'Ngân hàng Á Châu', nameEn: 'Asia Commercial Bank',
+          sector: 'Ngân hàng', sectorEn: 'Banking',
+          levelType: 'compounder', levelLabel: 'Nâng Level bền vững', levelLabelEn: 'Steady Compounder',
+          peakMonths: [1, 2, 5, 11], weakMonths: [4, 9],
+          seasonNote: 'Đều đặn tăng trước mùa ĐHCĐ & chia cổ tức tiền mặt + cổ phiếu (T4–T6), tích lũy cuối năm.',
+          seasonNoteEn: 'Consistent pre-AGM & dividend season strength (Apr–Jun) and Q4 credit push.',
+          tags: ['rate'],
+          events: ['Tăng trưởng tín dụng bán lẻ & SME, chất lượng tài sản sạch nhất khối tư nhân', 'Biên lãi ròng NIM & chi phí vốn CASA', 'Cổ tức tiền mặt + cổ phiếu đều đặn hằng năm'],
+          marketLag: '1 – 3 phiên', marketLagNote: 'Phản ứng nhanh với room tín dụng NHNN & mặt bằng lãi suất huy động.',
+          earningsLag: '1 – 2 Quý', earningsLagNote: 'Lãi suất huy động giảm thấm vào NIM sau 1–2 quý tái định giá khoản vay.',
+          strategy: 'Cổ phiếu lõi tích sản dài hạn; ưu tiên gom khi điều chỉnh về gần MA200 hoặc vùng chiết khấu xu hướng.'
+        },
+        BID: {
+          name: 'Ngân hàng BIDV', nameEn: 'BIDV',
+          sector: 'Ngân hàng', sectorEn: 'Banking',
+          levelType: 'event', levelLabel: 'Nhạy sóng chính sách', levelLabelEn: 'Policy & Event Driven',
+          peakMonths: [1, 2, 7, 12], weakMonths: [4, 10],
+          seasonNote: 'Thường bứt tốc mạnh đầu năm (sóng giải ngân đầu tư công & ngân hàng quốc doanh) và cuối năm.',
+          seasonNoteEn: 'Strong early-year SOE banking waves and year-end credit expansion.',
+          tags: ['rate'],
+          events: ['Nhạy sóng chính sách DNNN (Nghị quyết 79) & định hướng tăng vốn Big 4', 'Kế hoạch tăng vốn điều lệ & chia cổ tức cổ phiếu', 'Lưu ý mốc mở khóa cổ phiếu phát hành riêng lẻ (Q1/2027) có thể tạo áp lực cung ngắn hạn'],
+          marketLag: '0 – 3 phiên', marketLagNote: 'Phản ứng rất nhạy ngay khi có tin chính sách DNNN hoặc kế hoạch tăng vốn.',
+          earningsLag: '2 – 3 Quý', earningsLagNote: 'Tăng vốn & giảm trích lập dự phòng thấm dần vào ROE sau 2–3 quý.',
+          strategy: 'Đánh theo nhịp chính sách & chu kỳ tăng vốn; thận trọng quản trị tỷ trọng trước mốc mở khóa cung Q1/2027.'
+        },
+        CTG: {
+          name: 'VietinBank', nameEn: 'VietinBank',
+          sector: 'Ngân hàng', sectorEn: 'Banking',
+          levelType: 'compounder', levelLabel: 'Nâng Level phục hồi', levelLabelEn: 'Re-rating Compounder',
+          peakMonths: [1, 2, 7, 11], weakMonths: [4, 9],
+          seasonNote: 'Mạnh vào T1–T2 (đầu năm) và T7–T8 khi công bố KQKD bán niên giảm trích lập.',
+          seasonNoteEn: 'Strong in Jan–Feb and Jul–Aug on lower provisioning catalysts.',
+          tags: ['rate'],
+          events: ['Hoàn thành chu kỳ trích lập dự phòng → lợi nhuận bứt tốc', 'Tăng vốn từ lợi nhuận giữ lại & mở rộng tín dụng doanh nghiệp lớn', 'Sóng chính sách nhóm Big 4'],
+          marketLag: '1 – 3 phiên', marketLagNote: 'Bám sát dòng tiền nhóm ngân hàng quốc doanh và tin room tín dụng.',
+          earningsLag: '1 – 2 Quý', earningsLagNote: 'Chi phí dự phòng giảm phản ánh rõ qua từng BCTC quý.',
+          strategy: 'Nắm giữ theo xu hướng trung–dài hạn khi duy trì trên MA50/MA200; mua thêm ở các nhịp điều chỉnh.'
+        },
+        HDB: {
+          name: 'HDBank', nameEn: 'HDBank',
+          sector: 'Ngân hàng', sectorEn: 'Banking',
+          levelType: 'compounder', levelLabel: 'Nâng Level tăng trưởng', levelLabelEn: 'Growth Compounder',
+          peakMonths: [1, 5, 7, 11], weakMonths: [4, 9],
+          seasonNote: 'Tăng trưởng ROE cao ổn định, thường có sóng tốt vào T5–T7 và cuối năm.',
+          seasonNoteEn: 'High-ROE compounder with strong May–Jul and Q4 seasonal runs.',
+          tags: ['rate'],
+          events: ['Hạn mức tăng trưởng tín dụng cao nhờ tham gia tái cơ cấu ngân hàng yếu kém', 'Hệ sinh thái tiêu dùng HD SAISON & tín dụng nông thôn', 'Cổ tức kết hợp tiền mặt và cổ phiếu'],
+          marketLag: '1 – 3 phiên', marketLagNote: 'Phản ứng theo thông tin cấp room tín dụng & KQKD quý.',
+          earningsLag: '1 – 2 Quý', earningsLagNote: 'Tăng trưởng dư nợ cao chuyển hóa thành thu nhập lãi thuần sau 1–2 quý.',
+          strategy: 'Ưu tiên nắm giữ theo xu hướng Uptrend; mua gom khi giá lùi về vùng cân bằng MA200.'
+        },
+        LPB: {
+          name: 'LPBank', nameEn: 'LPBank',
+          sector: 'Ngân hàng', sectorEn: 'Banking',
+          levelType: 'event', levelLabel: 'Tái cơ cấu & Sự kiện', levelLabelEn: 'Restructuring & Event',
+          peakMonths: [1, 5, 6, 11], weakMonths: [3, 9],
+          seasonNote: 'Thường chạy mạnh theo từng nhịp sự kiện tăng vốn, chia cổ tức và KQKD đột biến.',
+          seasonNoteEn: 'Moves in event-driven waves around capital raises and earnings surprises.',
+          tags: ['rate'],
+          events: ['Tối ưu chi phí hoạt động CIR & chuyển đổi số mạnh', 'Tăng trưởng tín dụng doanh nghiệp và mở rộng mạng lưới', 'Biến động cung cầu cổ phiếu cô đặc'],
+          marketLag: '0 – 2 phiên', marketLagNote: 'Biến động nhanh theo tin tăng vốn và dòng tiền nội bộ.',
+          earningsLag: '1 – 2 Quý', earningsLagNote: 'Hiệu quả cắt giảm chi phí thấm nhanh vào lợi nhuận quý.',
+          strategy: 'Theo sát cấu trúc Trend MA50; tránh mua đuổi khi giá đã kéo quá xa vùng cân bằng.'
+        },
+        MBB: {
+          name: 'Ngân hàng Quân đội', nameEn: 'MB Bank',
+          sector: 'Ngân hàng', sectorEn: 'Banking',
+          levelType: 'compounder', levelLabel: 'Nâng Level cốt lõi', levelLabelEn: 'Core Compounder',
+          peakMonths: [1, 2, 7, 11], weakMonths: [4, 9],
+          seasonNote: 'Mạnh vào T1–T2 (đầu năm) và mùa KQKD Q2/Q4 nhờ lợi thế CASA đầu ngành.',
+          seasonNoteEn: 'Leads bank rallies in Jan–Feb and Q2/Q4 earnings via top-tier CASA.',
+          tags: ['rate'],
+          events: ['Tỷ lệ CASA top đầu giúp chi phí vốn thấp bền vững', 'Hạn mức tăng trưởng tín dụng ưu tiên cao', 'Chất lượng nợ nhóm BĐS & năng lượng tái tạo'],
+          marketLag: '0 – 2 phiên', marketLagNote: 'Thanh khoản lớn, phản ánh ngay dòng tiền tổ chức vào nhóm ngân hàng.',
+          earningsLag: '1 – 2 Quý', earningsLagNote: 'Dư nợ tăng trưởng mạnh phản ánh rõ trong 1–2 quý tiếp theo.',
+          strategy: 'Cổ phiếu lõi cho danh mục dài hạn; tích lũy dần mỗi khi có nhịp điều chỉnh trong Uptrend.'
+        },
+        SHB: {
+          name: 'Ngân hàng SHB', nameEn: 'SHB',
+          sector: 'Ngân hàng', sectorEn: 'Banking',
+          levelType: 'cyclical', levelLabel: 'Chu kỳ dòng tiền', levelLabelEn: 'Liquidity Cyclical',
+          peakMonths: [1, 3, 7, 11], weakMonths: [4, 9, 10],
+          seasonNote: 'Hay tạo sóng ngắn theo dòng tiền thị trường đầu năm và mùa ĐHCĐ chia cổ tức.',
+          seasonNoteEn: 'Beta-heavy bank rallying during liquidity surges and AGM dividend windows.',
+          tags: ['rate'],
+          events: ['Dòng tiền đầu cơ & thanh khoản toàn thị trường', 'Kế hoạch bán vốn công ty tài chính tiêu dùng & tìm đối tác chiến lược', 'Tốc độ xử lý nợ xấu & cải thiện bộ đệm dự phòng'],
+          marketLag: '0 – 2 phiên', marketLagNote: 'Nhạy cao với sóng thanh khoản chung và tin tức chia cổ tức.',
+          earningsLag: '2 Quý', earningsLagNote: 'Cải thiện chất lượng tài sản cần 2 quý để thể hiện rõ trên BCTC.',
+          strategy: 'Giao dịch theo vùng Level 5 năm (gom gần P10–P30, chốt dần khi tiếp cận P75–P95).'
+        },
+        SSB: {
+          name: 'SeABank', nameEn: 'SeABank',
+          sector: 'Ngân hàng', sectorEn: 'Banking',
+          levelType: 'defensive', levelLabel: 'Phòng thủ / Đi ngang', levelLabelEn: 'Defensive / Range',
+          peakMonths: [2, 6, 11], weakMonths: [4, 8, 10],
+          seasonNote: 'Biên độ hẹp hơn nhóm ngân hàng beta cao; hay có nhịp tăng quanh kỳ cơ cấu quỹ.',
+          seasonNoteEn: 'Lower-beta bank with occasional moves around ETF rebalancing windows.',
+          tags: ['rate'],
+          events: ['Hợp tác vốn quốc tế (DFC, IFC) & phát hành cổ phiếu cho đối tác', 'Kỳ cơ cấu ETF VN30 (T1, T4, T7, T10)', 'Tăng trưởng tín dụng bán lẻ & doanh nghiệp vừa'],
+          marketLag: '1 – 3 phiên', marketLagNote: 'Phản ứng chủ yếu theo kỳ review ETF và tin hợp tác quốc tế.',
+          earningsLag: '1 – 2 Quý', earningsLagNote: 'Biến động lợi nhuận ổn định theo tăng trưởng tín dụng.',
+          strategy: 'Chỉ giải ngân ở vùng nền tích lũy thấp; không phù hợp lướt sóng ngắn.'
+        },
+        STB: {
+          name: 'Sacombank', nameEn: 'Sacombank',
+          sector: 'Ngân hàng', sectorEn: 'Banking',
+          levelType: 'event', levelLabel: 'Tái cơ cấu tài sản', levelLabelEn: 'Turnaround / Event',
+          peakMonths: [1, 2, 7, 11], weakMonths: [4, 9],
+          seasonNote: 'Thường tăng mạnh đầu năm và mỗi khi có tiến triển đấu giá tài sản bảo đảm (KCN Phong Phú, 32.5% cổ phần).',
+          seasonNoteEn: 'Catalyst-driven rallies on collateral auctions and restructuring milestones.',
+          tags: ['rate'],
+          events: ['Tiến độ xử lý lô 32.5% cổ phần VAMC & hoàn tất đề án tái cơ cấu', 'Thu hồi nợ xấu KCN Phong Phú tạo lợi nhuận đột biến', 'Triển vọng chia cổ tức trở lại sau tái cơ cấu'],
+          marketLag: '0 – 2 phiên', marketLagNote: 'Rất nhạy với tin tiến độ đấu giá tài sản & ĐHCĐ.',
+          earningsLag: '1 – 3 Quý', earningsLagNote: 'Hoàn nhập dự phòng chỉ hạch toán khi dòng tiền thu hồi nợ thực về.',
+          strategy: 'Nắm giữ theo câu chuyện tái cơ cấu; quản trị vị thế khi xuất hiện nhịp rung lắc mạnh.'
+        },
+        TCB: {
+          name: 'Techcombank', nameEn: 'Techcombank',
+          sector: 'Ngân hàng', sectorEn: 'Banking',
+          levelType: 'compounder', levelLabel: 'Nâng Level chu kỳ BĐS', levelLabelEn: 'Compounder + Property Beta',
+          peakMonths: [1, 2, 5, 11], weakMonths: [4, 9, 10],
+          seasonNote: 'Mạnh vào T1–T2 (đầu năm) và T5–T6 (mùa cổ tức tiền mặt), nhạy với chu kỳ phục hồi BĐS.',
+          seasonNoteEn: 'Strong Jan–Feb and May–Jun cash-dividend rallies; closely tied to property recovery.',
+          tags: ['rate'],
+          events: ['Chu kỳ phục hồi thị trường BĐS & trái phiếu doanh nghiệp', 'Tỷ lệ CASA dẫn đầu & chính sách cổ tức tiền mặt đều đặn', 'Động lực từ hệ sinh thái TCBS / wealth management'],
+          marketLag: '0 – 2 phiên', marketLagNote: 'Phản ứng tức thì với lãi suất cho vay mua nhà & tin thị trường BĐS.',
+          earningsLag: '1 – 2 Quý', earningsLagNote: 'Tín dụng mua nhà & phí dịch vụ phản ánh rõ sau 1–2 quý.',
+          strategy: 'Cổ phiếu tăng trưởng chất lượng cao; mua tích lũy khi điều chỉnh về gần MA200.'
+        },
+        VCB: {
+          name: 'Vietcombank', nameEn: 'Vietcombank',
+          sector: 'Ngân hàng', sectorEn: 'Banking',
+          levelType: 'compounder', levelLabel: 'Trụ cột Nâng Level', levelLabelEn: 'Blue-chip Compounder',
+          peakMonths: [1, 2, 7, 12], weakMonths: [4, 9, 10],
+          seasonNote: 'Trụ dẫn sóng chỉ số đầu năm (T1–T2) và giữ nhịp thị trường giai đoạn cuối năm.',
+          seasonNoteEn: 'Index anchor leading early-year rallies and stabilizing Q4 sessions.',
+          tags: ['rate'],
+          events: ['Kế hoạch phát hành riêng lẻ tăng vốn điều lệ', 'Chất lượng tài sản & tỷ lệ bao phủ nợ xấu cao nhất hệ thống', 'Biến động tỷ giá USD/VND & dòng vốn ngoại'],
+          marketLag: '0 – 2 phiên', marketLagNote: 'Thường dẫn dắt tâm lý VN30 ngay khi khối ngoại quay lại mua ròng.',
+          earningsLag: '1 – 2 Quý', earningsLagNote: 'Tăng trưởng lợi nhuận ổn định, ít sốc đột biến.',
+          strategy: 'Tài sản phòng thủ tăng trưởng lõi; mua khi giá lùi về vùng chiết khấu so với MA200.'
+        },
+        VIB: {
+          name: 'Ngân hàng Quốc tế VIB', nameEn: 'VIB',
+          sector: 'Ngân hàng', sectorEn: 'Banking',
+          levelType: 'cyclical', levelLabel: 'Chu kỳ bán lẻ', levelLabelEn: 'Retail Banking Cyclical',
+          peakMonths: [1, 2, 7, 11], weakMonths: [4, 9, 10],
+          seasonNote: 'Nhạy với chu kỳ tiêu dùng, vay mua nhà/ô tô và chính sách cổ tức tiền mặt cao.',
+          seasonNoteEn: 'Tracks consumer credit, auto/mortgage demand, and high cash dividend payouts.',
+          tags: ['rate'],
+          events: ['Phục hồi tín dụng bán lẻ (vay mua nhà, ô tô, thẻ tín dụng)', 'Kiểm soát nợ xấu bán lẻ & chi phí trích lập dự phòng', 'Cổ tức tiền mặt tỷ lệ cao'],
+          marketLag: '1 – 3 phiên', marketLagNote: 'Nhạy với lãi suất cho vay tiêu dùng & KQKD bán lẻ.',
+          earningsLag: '1 – 2 Quý', earningsLagNote: 'Giảm nợ xấu bán lẻ cần 1–2 quý để hạ chi phí dự phòng.',
+          strategy: 'Tích lũy ở vùng nền thấp khi nợ xấu tạo đỉnh; chốt bớt ở vùng kháng cự P75+.'
+        },
+        VPB: {
+          name: 'VPBank', nameEn: 'VPBank',
+          sector: 'Ngân hàng', sectorEn: 'Banking',
+          levelType: 'cyclical', levelLabel: 'Chu kỳ tài chính tiêu dùng', levelLabelEn: 'Consumer Finance Cyclical',
+          peakMonths: [1, 3, 7, 11], weakMonths: [4, 9, 10],
+          seasonNote: 'Thường bứt phá mạnh khi FE Credit tạo đáy lợi nhuận và thanh khoản thị trường dồi dào.',
+          seasonNoteEn: 'Rallies strongly during FE Credit turnaround phases and high market liquidity.',
+          tags: ['rate'],
+          events: ['Đà phục hồi lợi nhuận của FE Credit & thu nhập người lao động', 'Đệm vốn dày sau thương vụ SMBC & cổ tức tiền mặt', 'Tăng trưởng tín dụng tiêu dùng và BĐS'],
+          marketLag: '1 – 3 phiên', marketLagNote: 'Phản ứng theo số liệu phục hồi tiêu dùng & kết quả FE Credit.',
+          earningsLag: '2 Quý', earningsLagNote: 'Chất lượng nợ FE Credit cải thiện cần 2 quý để phản ánh đậm vào hợp nhất.',
+          strategy: 'Đánh theo chu kỳ phục hồi tài chính tiêu dùng; chia lệnh gom ở vùng P10–P35.'
+        },
+        // --- CHỨNG KHOÁN (2) ---
+        SSI: {
+          name: 'Chứng khoán SSI', nameEn: 'SSI Securities',
+          sector: 'Chứng khoán', sectorEn: 'Brokerage',
+          levelType: 'cyclical', levelLabel: 'Chu kỳ thanh khoản', levelLabelEn: 'Liquidity Cyclical',
+          peakMonths: [1, 3, 7, 11], weakMonths: [4, 9, 10],
+          seasonNote: 'Chạy mạnh nhất khi thanh khoản sàn HOSE bùng nổ (T1–T3, T7–T8) và các đợt tăng vốn.',
+          seasonNoteEn: 'Outperforms during HOSE turnover surges (Q1, Q3) and market upgrade catalysts.',
+          tags: ['rate'],
+          events: ['Thanh khoản thị trường (GTGD bình quân phiên) & dư nợ margin toàn ngành', 'Tiến độ nâng hạng thị trường FTSE & hệ thống KRX/Non-prefunding', 'Kế hoạch tăng vốn mở rộng hạn mức cho vay margin'],
+          marketLag: '0 – 1 phiên', marketLagNote: 'Phản ứng gần như tức thì ngay phiên thanh khoản HOSE tăng vọt.',
+          earningsLag: '1 Quý', earningsLagNote: 'Phí môi giới & lãi margin hạch toán thẳng vào BCTC quý đó.',
+          strategy: 'Cổ phiếu chu kỳ beta cao: mua khi thanh khoản tạo đáy ở vùng P10–P30, chốt lời từng phần khi hưng phấn P75–P95.'
+        },
+        TCX: {
+          name: 'Chứng khoán Kỹ thương (TCBS)', nameEn: 'Techcom Securities (TCX)',
+          sector: 'Chứng khoán', sectorEn: 'Brokerage / WealthTech',
+          levelType: 'compounder', levelLabel: 'Nâng Level WealthTech', levelLabelEn: 'WealthTech Compounder',
+          peakMonths: [1, 3, 7, 11], weakMonths: [4, 9],
+          seasonNote: 'Cổ phiếu mới niêm yết (dữ liệu lịch sử ngắn ~1 năm); bám sát thanh khoản chứng khoán & trái phiếu.',
+          seasonNoteEn: 'Recently listed (~1Y history); tracks equity turnover and corporate bond issuance.',
+          tags: ['rate'],
+          events: ['Thị phần trái phiếu doanh nghiệp & dư nợ margin dẫn đầu', 'Mô hình Zero-Fee thu hút tệp khách hàng giàu có (WealthTech)', 'Sóng nâng hạng thị trường & dòng tiền tổ chức'],
+          marketLag: '0 – 2 phiên', marketLagNote: 'Nhạy theo thanh khoản sàn và sóng nhóm chứng khoán.',
+          earningsLag: '1 Quý', earningsLagNote: 'Biên lợi nhuận cao phản ánh trực tiếp vào BCTC hằng quý.',
+          strategy: 'Theo dõi thêm nền giá tích lũy (do lịch sử niêm yết mới); ưu tiên mua khi điều chỉnh về hỗ trợ MA50.'
+        },
+        // --- BĐS & HỆ SINH THÁI VIN (4) ---
+        VIC: {
+          name: 'Tập đoàn Vingroup', nameEn: 'Vingroup',
+          sector: 'BĐS & Đa ngành', sectorEn: 'Real Estate & Conglomerate',
+          levelType: 'event', levelLabel: 'Nhạy sự kiện & Hệ sinh thái', levelLabelEn: 'Event & Ecosystem Driven',
+          peakMonths: [2, 5, 8, 11], weakMonths: [4, 9, 10],
+          seasonNote: 'Biến động chủ yếu theo các mốc sự kiện lớn của VinFast, VHM và cấu trúc vốn hệ sinh thái.',
+          seasonNoteEn: 'Driven primarily by VinFast deliveries, VHM sales, and ecosystem capital events.',
+          tags: ['rate'],
+          events: ['Doanh số bàn giao xe điện VinFast & áp lực dòng tiền đầu tư', 'Tiến độ mở bán đại đô thị VHM & tài trợ vốn quốc tế', 'Lãi suất & tỷ giá ảnh hưởng chi phí nợ vay'],
+          marketLag: '0 – 2 phiên', marketLagNote: 'Phản ứng tức thì theo tin tức VinFast (US/VN) & sự kiện tập đoàn.',
+          earningsLag: '2 – 3 Quý', earningsLagNote: 'Điểm hòa vốn mảng xe điện cần nhiều quý để phản ánh vào hợp nhất.',
+          strategy: 'Phù hợp giao dịch theo sóng sự kiện & cấu trúc Trend rõ ràng; luôn đặt ngưỡng quản trị rủi ro.'
+        },
+        VHM: {
+          name: 'Vinhomes', nameEn: 'Vinhomes',
+          sector: 'Bất động sản', sectorEn: 'Real Estate',
+          levelType: 'cyclical', levelLabel: 'Chu kỳ BĐS & Lãi suất', levelLabelEn: 'Real Estate Cyclical',
+          peakMonths: [2, 6, 10, 12], weakMonths: [4, 8, 9],
+          seasonNote: 'Thường cải thiện mạnh vào mùa mở bán & bàn giao quý 4, hưởng lợi khi lãi suất vay mua nhà hạ.',
+          seasonNoteEn: 'Seasonal handovers peak in Q4; benefits strongly from lower mortgage rates.',
+          tags: ['rate'],
+          events: ['Doanh số bán hàng (presales) các đại đô thị mới & bán buôn (bulk sales)', 'Mặt bằng lãi suất cho vay mua nhà & pháp lý Luật Đất đai', 'Dòng tiền giao dịch cổ phiếu quỹ / khối ngoại'],
+          marketLag: '1 – 3 phiên', marketLagNote: 'Phản ứng nhanh với tin mở bán dự án mới và lãi suất ngân hàng.',
+          earningsLag: '2 – 4 Quý', earningsLagNote: 'Presales hôm nay mất 2–4 quý xây dựng mới bàn giao và ghi nhận doanh thu.',
+          strategy: 'Tích lũy ở vùng Level thấp khi lãi suất tạo đỉnh; kiên nhẫn nắm giữ theo chu kỳ bàn giao.'
+        },
+        VRE: {
+          name: 'Vincom Retail', nameEn: 'Vincom Retail',
+          sector: 'BĐS Bán lẻ', sectorEn: 'Retail Mall Real Estate',
+          levelType: 'cyclical', levelLabel: 'Chu kỳ tiêu dùng & BĐS', levelLabelEn: 'Retail Mall Cyclical',
+          peakMonths: [1, 6, 11, 12], weakMonths: [4, 8, 9],
+          seasonNote: 'Lưu lượng khách & doanh thu cho thuê TTTM cao điểm vào mùa lễ Tết (Q4–Q1) và mùa hè.',
+          seasonNoteEn: 'Mall footfall and leasing peak in Q4–Q1 festive season and summer.',
+          tags: ['rate'],
+          events: ['Tỷ lệ lấp đầy TTTM & mở mới các Vincom Mega Mall', 'Sức mua tiêu dùng nội địa & khách du lịch quốc tế', 'Cơ cấu cổ đông lớn sau chuyển nhượng vốn'],
+          marketLag: '1 – 3 phiên', marketLagNote: 'Diễn biến chậm hơn VHM/VIC, nhạy với số liệu bán lẻ & tin cổ đông.',
+          earningsLag: '1 – 2 Quý', earningsLagNote: 'Mở mới TTTM cần 1–2 quý để lấp đầy và đóng góp lợi nhuận.',
+          strategy: 'Mua gom vùng định giá thấp P10–P30, hưởng lợi đều từ dòng tiền cho thuê.'
+        },
+        VPL: {
+          name: 'Vinpearl', nameEn: 'Vinpearl',
+          sector: 'Du lịch & Nghỉ dưỡng', sectorEn: 'Hospitality & Tourism',
+          levelType: 'event', levelLabel: 'Mùa du lịch & Sự kiện', levelLabelEn: 'Tourism Seasonality & Event',
+          peakMonths: [5, 6, 7, 12], weakMonths: [3, 9, 10],
+          seasonNote: 'Cao điểm du lịch hè (T5–T7) và mùa khách quốc tế cuối năm (T11–T1); nhạy với chi phí di chuyển/xăng dầu.',
+          seasonNoteEn: 'Peaks in summer domestic travel (May–Jul) & Q4 international arrivals; sensitive to travel/fuel costs.',
+          tags: ['oil'],
+          events: ['Lượng khách du lịch quốc tế & công suất phòng hệ thống Vinpearl', 'Giá vé máy bay & giá nhiên liệu/xăng dầu ảnh hưởng trực tiếp nhu cầu du lịch', 'Lịch sử niêm yết mới (~1.6 năm), thanh khoản theo sóng sự kiện'],
+          marketLag: '1 – 3 phiên', marketLagNote: 'Nhạy với số liệu khách quốc tế hằng tháng & sóng ngành du lịch.',
+          earningsLag: '1 – 2 Quý', earningsLagNote: 'Doanh thu mùa cao điểm hè/Tết hạch toán ngay trong Q2–Q3 và Q4.',
+          strategy: 'Đón đầu trước mùa cao điểm hè (T4) và cuối năm (T10); kiểm soát tỷ trọng vì lịch sử giao dịch còn ngắn.'
+        },
+        // --- TIÊU DÙNG & BÁN LẺ (5) ---
+        MCH: {
+          name: 'Masan Consumer', nameEn: 'Masan Consumer',
+          sector: 'Tiêu dùng FMCG', sectorEn: 'Consumer Staples (FMCG)',
+          levelType: 'compounder', levelLabel: 'Nâng Level siêu cổ tức', levelLabelEn: 'High-Dividend Compounder',
+          peakMonths: [1, 6, 11, 12], weakMonths: [3, 9],
+          seasonNote: 'Mùa cao điểm tiêu dùng Tết (Q4–Q1) và sóng chuyển sàn HOSE / chia cổ tức tiền mặt lớn.',
+          seasonNoteEn: 'Festive FMCG demand peak (Q4–Q1) plus HOSE listing & high cash dividend catalysts.',
+          tags: ['commodity'],
+          events: ['Chuyển sàn sang HOSE & lọt rổ VN30 thu hút dòng vốn ETF', 'Chiến lược Go Global & cao cấp hóa danh mục gia vị/đồ uống', 'Chi phí nguyên liệu đầu vào nông sản & chính sách cổ tức tiền mặt cao'],
+          marketLag: '1 – 3 phiên', marketLagNote: 'Phản ứng mạnh với tin chuyển sàn, ETF & cổ tức tiền mặt.',
+          earningsLag: '1 Quý', earningsLagNote: 'Doanh thu FMCG quay vòng nhanh, phản ánh ngay từng quý.',
+          strategy: 'Cổ phiếu phòng thủ tăng trưởng chất lượng cao; ưu tiên nắm giữ ăn cổ tức và gom khi chiết khấu về MA200.'
+        },
+        MSN: {
+          name: 'Tập đoàn Masan', nameEn: 'Masan Group',
+          sector: 'Tiêu dùng & Bán lẻ', sectorEn: 'Consumer & Retail',
+          levelType: 'cyclical', levelLabel: 'Chu kỳ tiêu dùng & Tái cấu trúc', levelLabelEn: 'Consumer & Deleveraging',
+          peakMonths: [1, 7, 11, 12], weakMonths: [4, 9],
+          seasonNote: 'Hưởng lợi mùa mua sắm cuối năm (WinCommerce + MCH) và câu chuyện giảm đòn bẩy nợ vay.',
+          seasonNoteEn: 'Q4 retail/FMCG strength alongside WinCommerce profitability and deleveraging.',
+          tags: ['rate', 'commodity'],
+          events: ['Lợi nhuận WinCommerce vượt điểm hòa vốn & mở rộng chuỗi WinMart+', 'Giảm nợ vay ròng & hưởng lợi từ lãi suất thấp', 'Định giá lại tài sản từ MCH chuyển sàn & mảng khoáng sản MHT'],
+          marketLag: '1 – 3 phiên', marketLagNote: 'Nhạy với dòng vốn ngoại, tỷ giá và tin tức hệ sinh thái MCH/WCM.',
+          earningsLag: '1 – 2 Quý', earningsLagNote: 'Chi phí lãi vay giảm & lãi WCM thấm dần qua từng quý.',
+          strategy: 'Tích lũy khi giá về vùng nền thấp P10–P35; theo dõi đà cải thiện lợi nhuận ròng sau chi phí lãi vay.'
+        },
+        MWG: {
+          name: 'Thế Giới Di Động', nameEn: 'Mobile World Group',
+          sector: 'Bán lẻ', sectorEn: 'Retail',
+          levelType: 'cyclical', levelLabel: 'Chu kỳ bán lẻ & Bách Hóa Xanh', levelLabelEn: 'Retail Recovery Cyclical',
+          peakMonths: [1, 5, 7, 11], weakMonths: [3, 9],
+          seasonNote: 'Cao điểm bán máy lạnh/điện máy mùa nắng nóng (T4–T6) và mùa ra mắt iPhone/Tết (Q4–Q1).',
+          seasonNoteEn: 'Summer AC/electronics peak (Apr–Jun) and Q4–Q1 iPhone & Tet retail surge.',
+          tags: ['rate'],
+          events: ['Bách Hóa Xanh có lãi bền vững & mở mới cửa hàng toàn quốc', 'Chu kỳ thay thế điện thoại/điện máy & sức mua người tiêu dùng', 'Cập nhật doanh thu từng tháng công bố rất minh bạch'],
+          marketLag: '0 – 2 phiên', marketLagNote: 'Phản ứng ngay ngày công bố doanh thu hàng tháng của BHX & TGDĐ/ĐMX.',
+          earningsLag: '1 Quý', earningsLagNote: 'Doanh thu bán lẻ phản ánh trực tiếp vào BCTC quý kế tiếp.',
+          strategy: 'Bám sát tăng trưởng doanh thu/cửa hàng BHX hằng tháng; mua khi điều chỉnh trong Uptrend.'
+        },
+        VNM: {
+          name: 'Vinamilk', nameEn: 'Vinamilk',
+          sector: 'Thực phẩm & Đồ uống', sectorEn: 'Food & Beverage',
+          levelType: 'defensive', levelLabel: 'Phòng thủ cổ tức', levelLabelEn: 'Defensive Dividend',
+          peakMonths: [6, 7, 12], weakMonths: [3, 9, 10],
+          seasonNote: 'Thường hồi phục nhẹ vào mùa hè (nhu cầu sữa tăng) và trước các đợt chốt quyền cổ tức tiền mặt.',
+          seasonNoteEn: 'Modest summer demand lift and pre-dividend cash payout windows.',
+          tags: ['commodity'],
+          events: ['Giá bột sữa nguyên liệu thế giới (GDT) tác động trực tiếp biên lãi gộp', 'Thị phần sữa nội địa & tăng trưởng xuất khẩu Trung Đông/ASEAN', 'Tỷ suất cổ tức tiền mặt ~5–6%/năm ổn định'],
+          marketLag: '2 – 5 phiên', marketLagNote: 'Diễn biến chậm, chủ yếu là nơi trú ẩn khi thị trường chung rung lắc.',
+          earningsLag: '1 – 2 Quý', earningsLagNote: 'Giá sữa bột thế giới giảm thấm vào giá vốn sau 1–2 quý tồn kho.',
+          strategy: 'Phù hợp mục tiêu giữ tiền & nhận cổ tức đều ở vùng P10–P30; không kỳ vọng tăng giá đột biến.'
+        },
+        SAB: {
+          name: 'Sabeco', nameEn: 'Sabeco',
+          sector: 'Đồ uống', sectorEn: 'Beverage',
+          levelType: 'defensive', levelLabel: 'Phòng thủ & Chi phí nguyên liệu', levelLabelEn: 'Defensive Beverage',
+          peakMonths: [5, 6, 11, 12], weakMonths: [2, 9, 10],
+          seasonNote: 'Tiêu thụ bia cao điểm vào mùa nắng nóng (Q2–Q3) và mùa lễ hội cuối năm (Q4).',
+          seasonNoteEn: 'Beer consumption peaks in summer (Q2–Q3) and year-end holidays (Q4).',
+          tags: ['commodity'],
+          events: ['Giá đại mạch (malt) & vỏ lon nhôm ảnh hưởng biên lợi nhuận gộp', 'Tác động Nghị định 100 & lộ trình thuế tiêu thụ đặc biệt', 'Lượng tiền mặt ròng lớn & cổ tức tiền mặt đều'],
+          marketLag: '2 – 5 phiên', marketLagNote: 'Ít biến động ngắn hạn, phản ứng khi có tin chính sách thuế hoặc giá nguyên liệu.',
+          earningsLag: '1 – 2 Quý', earningsLagNote: 'Hợp đồng chốt giá malt/nhôm phản ánh vào biên gộp sau 1–2 quý.',
+          strategy: 'Phòng thủ ăn cổ tức khi giá ở vùng sàn dài hạn; tránh kỳ vọng tăng trưởng nóng.'
+        },
+        // --- DẦU KHÍ & NĂNG LƯỢNG (2) ---
+        BSR: {
+          name: 'Lọc hóa dầu Bình Sơn', nameEn: 'Binh Son Refining (BSR)',
+          sector: 'Dầu khí & Lọc dầu', sectorEn: 'Oil & Gas Refining',
+          levelType: 'cyclical', levelLabel: 'Chu kỳ Crack Spread', levelLabelEn: 'Crack Spread Cyclical',
+          peakMonths: [2, 6, 7, 11], weakMonths: [4, 9, 10],
+          seasonNote: 'Nhạy cực mạnh với biên lọc dầu Châu Á (Crack Spread xăng/diesel) và lịch bảo dưỡng tổng thể nhà máy Dung Quất.',
+          seasonNoteEn: 'Highly sensitive to Asian refining Crack Spreads and Dung Quat turnaround schedules.',
+          tags: ['oil', 'commodity'],
+          events: ['Biên lợi nhuận lọc dầu Crack Spread (xăng Mogas/Diesel vs dầu thô Brent)', 'Giá dầu Brent biến động mạnh gây lãi/lỗ hàng tồn kho ngắn hạn', 'Chuyển sàn HOSE, vào rổ VN30 & dự án nâng cấp mở rộng nhà máy'],
+          marketLag: '0 – 2 phiên', marketLagNote: 'Phản ứng ngay lập tức theo giá dầu Brent & Crack Spread khu vực Châu Á.',
+          earningsLag: '1 Quý', earningsLagNote: 'Crack Spread & biến động tồn kho dầu thô hạch toán trực tiếp trong quý.',
+          strategy: 'Cổ phiếu chu kỳ điển hình: gom mạnh khi Crack Spread tạo đáy ở vùng P10–P30, chốt lời khi biên lọc dầu hưng phấn P75+.'
+        },
+        GAS: {
+          name: 'PV GAS', nameEn: 'PV GAS',
+          sector: 'Dầu khí & Khí đốt', sectorEn: 'Oil & Gas Utilities',
+          levelType: 'defensive', levelLabel: 'Phòng thủ neo giá dầu', levelLabelEn: 'Oil-Linked Defensive',
+          peakMonths: [2, 5, 6, 10], weakMonths: [3, 8, 12],
+          seasonNote: 'Hưởng lợi kép khi giá dầu FO/Brent cao và mùa nắng nóng El Niño tăng huy động điện khí (Q2).',
+          seasonNoteEn: 'Benefits from higher FO/Brent oil prices and Q2 summer / El Niño gas-power dispatch.',
+          tags: ['oil', 'commodity'],
+          events: ['Giá dầu nhiên liệu FO Singapore & dầu Brent (giá bán khí neo theo dầu)', 'Sản lượng khí cấp cho nhà máy điện (hưởng lợi khi thủy điện thiếu nước / El Niño)', 'Mảng LNG nhập khẩu & đường ống Lô B – Ô Môn dài hạn'],
+          marketLag: '0 – 2 phiên', marketLagNote: 'Phản ứng trực tiếp cùng nhịp giá dầu Brent thế giới.',
+          earningsLag: '1 Quý', earningsLagNote: 'Giá bán khí điều chỉnh theo bình quân giá dầu FO hằng tháng/quý.',
+          strategy: 'Phòng thủ tốt khi lạm phát/giá dầu tăng; gom gần vùng hỗ trợ P10–P35 và nhận cổ tức tiền mặt cao.'
+        },
+        // --- CÔNG NGHỆ (1) ---
+        FPT: {
+          name: 'Tập đoàn FPT', nameEn: 'FPT Corporation',
+          sector: 'Công nghệ & Viễn thông', sectorEn: 'Technology & Telecom',
+          levelType: 'compounder', levelLabel: 'Siêu cổ phiếu Nâng Level', levelLabelEn: 'Secular Tech Compounder',
+          peakMonths: [1, 4, 7, 11], weakMonths: [3, 9],
+          seasonNote: 'Tăng trưởng doanh thu CNTT nước ngoài đều quanh năm; hay có sóng mạnh sau ĐHCĐ (T4) và mùa KQKD quý.',
+          seasonNoteEn: 'Consistent global IT services growth; rallies around Apr AGM and quarterly earnings.',
+          tags: ['rate'],
+          events: ['Doanh số ký mới CNTT nước ngoài (Nhật Bản, Mỹ, EU) & tỷ giá JPY/USD', 'Triển khai AI Factory hợp tác NVIDIA & mảng bán dẫn/giáo dục', 'Tăng trưởng lợi nhuận kép ~18–20%/năm rất ổn định'],
+          marketLag: '1 – 2 phiên', marketLagNote: 'Phản ứng nhanh với báo cáo KQKD hằng tháng & xu hướng cổ phiếu công nghệ Mỹ.',
+          earningsLag: '1 – 2 Quý', earningsLagNote: 'Hợp đồng ký mới (backlog) chuyển thành doanh thu đều trong 1–2 quý sau.',
+          strategy: 'Cổ phiếu lõi tích sản dài hạn; KHÔNG dùng đỉnh 5 năm tĩnh để bán non — gom khi chiết khấu so với MA200.'
+        },
+        // --- THÉP & VẬT LIỆU (1) ---
+        HPG: {
+          name: 'Tập đoàn Hòa Phát', nameEn: 'Hoa Phat Group',
+          sector: 'Thép & Vật liệu', sectorEn: 'Steel & Materials',
+          levelType: 'cyclical', levelLabel: 'Chu kỳ Hàng hóa (Steel Spread)', levelLabelEn: 'Commodity Cyclical (Steel Spread)',
+          peakMonths: [1, 2, 5, 11], weakMonths: [4, 8, 9],
+          seasonNote: 'Thường tăng mạnh đầu năm (mùa xây dựng & kỳ vọng đầu tư công) và T11; hay điều chỉnh mùa mưa T8–T9.',
+          seasonNoteEn: 'Strong Q1 construction/public-investment season; softer during rainy Q3 months.',
+          tags: ['commodity'],
+          events: ['Công thức cốt lõi: Steel Spread ≈ HRC − (1.6×Quặng sắt + 0.6×Than cốc)', 'Tiến độ chạy lò cao Dung Quất 2 nâng mạnh công suất thép cuộn cán nóng HRC', 'Thuế chống bán phá giá HRC nhập khẩu Trung Quốc & sản lượng bán hàng hằng tháng'],
+          marketLag: '0 – 3 phiên', marketLagNote: 'Sàn kỳ hạn DCE/SHFE Trung Quốc mở sớm hơn HOSE 1h nên bảng điện phản ứng ngay trong 0–3 phiên (nhịp sóng chính 2–6 tuần).',
+          earningsLag: '1 – 2 Quý', earningsLagNote: 'Do tồn kho quặng sắt & than cốc thường kéo dài 1,5–2,5 tháng nên biến động giá nguyên liệu thấm vào biên lợi nhuận BCTC sau 1–2 quý.',
+          strategy: 'Cổ phiếu chu kỳ quốc dân: mua tích lũy mạnh khi Steel Spread tạo đáy & giá ở P10–P35; chốt dần khi biên thép hưng phấn.'
+        },
+        // --- CAO SU & KCN (1) ---
+        GVR: {
+          name: 'Tập đoàn Công nghiệp Cao su VN', nameEn: 'Vietnam Rubber Group',
+          sector: 'Cao su & KCN', sectorEn: 'Rubber & Industrial Parks',
+          levelType: 'cyclical', levelLabel: 'Chu kỳ Cao su & Chuyển đổi đất KCN', levelLabelEn: 'Rubber + Industrial Land Cyclical',
+          peakMonths: [2, 6, 7, 11], weakMonths: [4, 9, 10],
+          seasonNote: 'Mùa cạo mủ cao điểm Q3–Q4; giá cao su tự nhiên đồng biến với giá dầu (qua cao su tổng hợp).',
+          seasonNoteEn: 'Peak rubber tapping in Q3–Q4; natural rubber tracks crude oil via synthetic rubber.',
+          tags: ['oil', 'commodity'],
+          events: ['Giá cao su tự nhiên thế giới (đồng biến giá dầu do thay thế cao su tổng hợp)', 'Tiến độ chuyển đổi quỹ đất cao su sang Khu công nghiệp & dòng vốn FDI', 'Thu nhập đền bù đất & thoái vốn ngoài ngành'],
+          marketLag: '1 – 3 phiên', marketLagNote: 'Nhạy với giá cao su TOCOM/SHFE, giá dầu và tin phê duyệt KCN.',
+          earningsLag: '1 – 2 Quý', earningsLagNote: 'Giá bán mủ cao su phản ánh nhanh trong 1 quý; chuyển đổi đất KCN cần nhiều quý.',
+          strategy: 'Đánh theo sóng giá cao su + câu chuyện đất KCN; giải ngân khi điều chỉnh về nền MA200.'
+        },
+        // --- HÀNG KHÔNG (1) ---
+        VJC: {
+          name: 'Vietjet Air', nameEn: 'Vietjet Air',
+          sector: 'Hàng không', sectorEn: 'Aviation',
+          levelType: 'cyclical', levelLabel: 'Chu kỳ Du lịch (Nghịch biến Dầu)', levelLabelEn: 'Aviation (Inverse Oil)',
+          peakMonths: [1, 5, 6, 12], weakMonths: [3, 8, 9],
+          seasonNote: 'Cao điểm Tết Nguyên Đán (Q1) và du lịch hè (Q2–Q3); biên lợi nhuận NGHỊCH BIẾN mạnh với giá dầu Jet A1.',
+          seasonNoteEn: 'Peaks in Tet (Q1) & Summer (Q2–Q3); margins move INVERSELY to Jet A1 oil prices.',
+          tags: ['oil', 'rate'],
+          events: ['NGHỊCH BIẾN giá dầu: Nhiên liệu Jet A1 chiếm ~35–40% chi phí vận hành (dầu giảm → VJC hưởng lợi mạnh)', 'Mở rộng đội bay & đường bay quốc tế (Ấn Độ, Úc, Hàn Quốc, Trung Quốc)', 'Biến động tỷ giá USD/VND ảnh hưởng chi phí thuê/mua tàu bay'],
+          marketLag: '0 – 3 phiên', marketLagNote: 'Nhạy ngược chiều khi giá dầu Brent/Jet A1 giảm sâu hoặc số liệu khách bay tăng.',
+          earningsLag: '1 Quý', earningsLagNote: 'Chi phí nhiên liệu bay phản ánh thẳng vào giá vốn ngay trong quý đó.',
+          strategy: 'Theo dõi sát giá dầu Brent & mùa cao điểm bay; thận trọng khi giá dầu tăng sốc.'
+        }
+      };
+
+      let radarSelectedSym = 'HPG';
+      let radarMatrixFilter = 'ALL';
+      let radarHistoryCache = {}; // { sym: [{ date, year, month, close, high, low }] }
+      let radarLoading = false;
+
+      function percentileSorted(sortedArr, p) {
+        if (!sortedArr.length) return 0;
+        const idx = (p / 100) * (sortedArr.length - 1);
+        const lo = Math.floor(idx), hi = Math.ceil(idx);
+        if (lo === hi) return sortedArr[lo];
+        return sortedArr[lo] + (sortedArr[hi] - sortedArr[lo]) * (idx - lo);
+      }
+      function medianArr(arr) {
+        if (!arr.length) return null;
+        const s = [...arr].sort((a, b) => a - b);
+        const mid = Math.floor(s.length / 2);
+        return s.length % 2 === 0 ? (s[mid - 1] + s[mid]) / 2 : s[mid];
+      }
+
+      async function fetchRadarHistory(sym, force = false) {
+        const S = sym.toUpperCase();
+        if (!force && radarHistoryCache[S] && radarHistoryCache[S].length > 20) return { data: radarHistoryCache[S], source: 'VNDirect 5Y' };
+        const nowSec = Math.floor(Date.now() / 1000);
+        const fromSec = nowSec - 1855 * 86400;
+        try {
+          const r = await fetch(`https://dchart-api.vndirect.com.vn/dchart/history?resolution=D&symbol=${encodeURIComponent(S)}&from=${fromSec}&to=${nowSec}`, { cache: 'no-store' });
+          if (r.ok) {
+            const d = await r.json();
+            if (Array.isArray(d.t) && Array.isArray(d.c) && d.c.length > 0) {
+              const idxFlag = isIndexSym(S);
+              const mult = idxFlag ? 1 : 1000;
+              const arr = d.t.map((ts, i) => {
+                const dt = new Date(ts * 1000);
+                const y = dt.getFullYear(), m = dt.getMonth() + 1, day = dt.getDate();
+                const cVal = Number(d.c[i]);
+                const hVal = Number((d.h && d.h[i]) || cVal);
+                const lVal = Number((d.l && d.l[i]) || cVal);
+                return {
+                  date: `${y}-${String(m).padStart(2, '0')}-${String(day).padStart(2, '0')}`,
+                  year: y,
+                  month: m,
+                  close: idxFlag ? Number(cVal.toFixed(2)) : Math.round(cVal * mult),
+                  high: idxFlag ? Number(hVal.toFixed(2)) : Math.round(hVal * mult),
+                  low: idxFlag ? Number(lVal.toFixed(2)) : Math.round(lVal * mult)
+                };
+              });
+              radarHistoryCache[S] = arr;
+              // Share with Tab 5 chart cache too
+              vn30Histories[S] = arr.map((x) => ({ date: x.date, close: x.close }));
+              return { data: arr, source: 'VNDirect 5Y' };
+            }
+          }
+        } catch (e) {}
+
+        // Offline / API error fallback: local 1Y history from state.prices if available
+        const localHist = state.prices?.[S]?.history || [];
+        if (localHist.length > 5) {
+          const mapped = localHist.map((pt) => {
+            const [y, m] = pt.date.split('-').map(Number);
+            return { date: pt.date, year: y, month: m, close: pt.close, high: pt.close, low: pt.close };
+          });
+          return { data: mapped, source: 'Local Cache' };
+        }
+        return { data: [], source: 'Offline Profile' };
+      }
+
+      function computeRadarMetrics(history, profile) {
+        if (!history || history.length < 2) return null;
+        const n = history.length;
+        const lastBar = history[n - 1];
+        const prevBar = history[n - 2];
+        const last = lastBar.close;
+        const dayChangePct = prevBar.close > 0 ? ((last - prevBar.close) / prevBar.close) * 100 : 0;
+
+        // A. 12-Month Seasonality Heatmap (Upgraded: Median primary + Mean + WinRate)
+        const monthLastMap = new Map();
+        history.forEach((b) => {
+          const ym = `${b.year}-${String(b.month).padStart(2, '0')}`;
+          monthLastMap.set(ym, b);
+        });
+        const monthlyBars = [...monthLastMap.entries()].sort((a, b) => a[0].localeCompare(b[0])).map((e) => e[1]);
+        const returnsByMonth = Array.from({ length: 12 }, () => []);
+        for (let i = 1; i < monthlyBars.length; i++) {
+          const prevC = monthlyBars[i - 1].close;
+          if (prevC > 0) {
+            const ret = ((monthlyBars[i].close - prevC) / prevC) * 100;
+            returnsByMonth[monthlyBars[i].month - 1].push(ret);
+          }
+        }
+        const months = returnsByMonth.map((rets, idx) => {
+          const cnt = rets.length;
+          const avg = cnt ? rets.reduce((s, x) => s + x, 0) / cnt : null;
+          const med = cnt ? medianArr(rets) : null;
+          const wins = cnt ? rets.filter((x) => x > 0).length : 0;
+          const winRate = cnt ? (wins / cnt) * 100 : null;
+          return { month: idx + 1, medianReturn: med, avgReturn: avg, winRate, count: cnt };
+        });
+        const validMonths = months.filter((m) => m.medianReturn !== null);
+        const bestMonth = validMonths.length ? validMonths.reduce((a, b) => (b.medianReturn > a.medianReturn ? b : a)) : null;
+        const worstMonth = validMonths.length ? validMonths.reduce((a, b) => (b.medianReturn < a.medianReturn ? b : a)) : null;
+
+        // B. Trend, Momentum & Risk (Upgraded: Drawdown 52W + Annualized Volatility)
+        const sma = (len) => {
+          if (n < len) return null;
+          let s = 0;
+          for (let i = n - len; i < n; i++) s += history[i].close;
+          return s / len;
+        };
+        const ma20 = sma(20);
+        const ma50 = sma(50);
+        const ma200 = sma(200);
+        const slice52W = history.slice(Math.max(0, n - 252));
+        const high52W = Math.max(...slice52W.map((b) => b.high || b.close));
+        const low52W = Math.min(...slice52W.map((b) => b.low || b.close));
+        const drawdown52W = high52W > 0 ? ((last - high52W) / high52W) * 100 : 0;
+
+        const ret3M = n > 63 && history[n - 64].close > 0 ? ((last - history[n - 64].close) / history[n - 64].close) * 100 : null;
+        const ret1Y = n > 252 && history[n - 253].close > 0 ? ((last - history[n - 253].close) / history[n - 253].close) * 100 : null;
+
+        // Annualized Volatility (last 252 trading days)
+        const volSlice = history.slice(Math.max(0, n - 253));
+        const logRets = [];
+        for (let i = 1; i < volSlice.length; i++) {
+          if (volSlice[i - 1].close > 0 && volSlice[i].close > 0) {
+            logRets.push(Math.log(volSlice[i].close / volSlice[i - 1].close));
+          }
+        }
+        let volatilityAnn = null;
+        if (logRets.length > 20) {
+          const meanL = logRets.reduce((s, x) => s + x, 0) / logRets.length;
+          const variance = logRets.reduce((s, x) => s + (x - meanL) * (x - meanL), 0) / (logRets.length - 1);
+          volatilityAnn = Math.sqrt(variance * 252) * 100;
+        }
+
+        let trendKey = 'sideways';
+        if (ma50 && ma200) {
+          if (last > ma50 && ma50 > ma200) trendKey = 'strong_up';
+          else if (last > ma200 && last <= ma50) trendKey = 'pullback_up';
+          else if (last > ma50 && last <= ma200) trendKey = 'recovering';
+          else if (last < ma50 && ma50 < ma200) trendKey = 'downtrend';
+        } else if (ma50) {
+          trendKey = last > ma50 ? 'strong_up' : 'downtrend';
+        }
+
+        // C. Smart 5-Tier Price Level Ladder (Upgraded: Compounder Trend-MA200 vs Cyclical 5Y Percentiles)
+        let p10, p30, p50, p75, p95, levelPosPct, levelMethod = '5y-percentile', pctVsMA200 = null;
+        if (ma200 && ma200 > 0) pctVsMA200 = ((last - ma200) / ma200) * 100;
+
+        if (profile?.levelType === 'compounder' && ma200 && n >= 230) {
+          // Compute rolling Close / MA200 ratios over 5Y history so growth stocks aren't permanently stuck at P95
+          const ratios = [];
+          let rollSum = 0;
+          for (let i = 0; i < n; i++) {
+            rollSum += history[i].close;
+            if (i >= 200) rollSum -= history[i - 200].close;
+            if (i >= 199) {
+              const m200i = rollSum / 200;
+              if (m200i > 0) ratios.push(history[i].close / m200i);
+            }
+          }
+          ratios.sort((a, b) => a - b);
+          const r10 = percentileSorted(ratios, 10);
+          const r30 = percentileSorted(ratios, 30);
+          const r50 = percentileSorted(ratios, 50);
+          const r75 = percentileSorted(ratios, 75);
+          const r95 = percentileSorted(ratios, 95);
+          p10 = r10 * ma200;
+          p30 = r30 * ma200;
+          p50 = r50 * ma200;
+          p75 = r75 * ma200;
+          p95 = r95 * ma200;
+          const curRatio = last / ma200;
+          levelPosPct = r95 > r10 ? Math.max(0, Math.min(100, ((curRatio - r10) / (r95 - r10)) * 100)) : 50;
+          levelMethod = 'trend-ma200';
+        } else {
+          const sortedCloses = history.map((b) => b.close).sort((a, b) => a - b);
+          p10 = percentileSorted(sortedCloses, 10);
+          p30 = percentileSorted(sortedCloses, 30);
+          p50 = percentileSorted(sortedCloses, 50);
+          p75 = percentileSorted(sortedCloses, 75);
+          p95 = percentileSorted(sortedCloses, 95);
+          levelPosPct = p95 > p10 ? Math.max(0, Math.min(100, ((last - p10) / (p95 - p10)) * 100)) : 50;
+        }
+
+        let levelZoneKey = 'balanced';
+        if (levelPosPct <= 20) levelZoneKey = 'floor';
+        else if (levelPosPct <= 42) levelZoneKey = 'accum';
+        else if (levelPosPct <= 65) levelZoneKey = 'balanced';
+        else if (levelPosPct <= 85) levelZoneKey = 'resist';
+        else levelZoneKey = 'hot';
+
+        return {
+          last, lastDate: lastBar.date, dayChangePct, totalBars: n,
+          months, bestMonth, worstMonth,
+          ma20, ma50, ma200, high52W, low52W, drawdown52W, ret3M, ret1Y, volatilityAnn, trendKey,
+          p10, p30, p50, p75, p95, levelPosPct, levelZoneKey, levelMethod, pctVsMA200
+        };
+      }
+
+      function setMarketSubMode(mode) {
+        marketSubMode = mode === 'radar' ? 'radar' : 'chart';
+        const btnChart = document.getElementById('btn-mode-chart');
+        const btnRadar = document.getElementById('btn-mode-radar');
+        const chartDiv = document.getElementById('market-mode-chart');
+        const radarDiv = document.getElementById('market-mode-radar');
+        if (btnChart) btnChart.classList.toggle('active', marketSubMode === 'chart');
+        if (btnRadar) btnRadar.classList.toggle('active', marketSubMode === 'radar');
+        if (chartDiv) chartDiv.style.display = marketSubMode === 'chart' ? 'block' : 'none';
+        if (radarDiv) radarDiv.style.display = marketSubMode === 'radar' ? 'block' : 'none';
+        if (marketSubMode === 'radar') {
+          loadAndRenderRadar(radarSelectedSym, false);
+        } else {
+          renderMarketTab();
+        }
+      }
+
+      async function loadAndRenderRadar(sym, force = false) {
+        radarSelectedSym = String(sym || 'VN30').trim().toUpperCase().replace(/[^A-Z0-9]/g, '') || 'VN30';
+        radarLoading = true;
+        renderRadarView(null, 'Loading...');
+        const res = await fetchRadarHistory(radarSelectedSym, force);
+        radarLoading = false;
+        const prof = VN30_PROFILES[radarSelectedSym] || null;
+        const metrics = computeRadarMetrics(res.data, prof);
+        renderRadarView(metrics, res.source);
+      }
+
+      function renderRadarView(metrics, dataSource = 'VNDirect 5Y') {
+        const root = document.getElementById('radar-root');
+        if (!root) return;
+        const isEn = state.settings.lang === 'en';
+        const sym = radarSelectedSym;
+        const prof = VN30_PROFILES[sym] || null;
+        const curMonth = new Date().getMonth() + 1;
+        const ownedSet = new Set((state.lots || []).map((l) => l.symbol.toUpperCase()));
+
+        // Update 2-mode switcher button labels for VI / EN
+        const btnC = document.getElementById('btn-mode-chart');
+        const btnR = document.getElementById('btn-mode-radar');
+        if (btnC) btnC.textContent = isEn ? 'Chart & Forecast' : 'Biểu đồ & Dự báo';
+        if (btnR) btnR.textContent = isEn ? 'Seasonality Radar' : 'Radar Mùa vụ';
+
+        // Quick Strip: VN30 + Portfolio tickers + Featured tickers
+        const featured = ['HPG', 'BID', 'FPT', 'BSR', 'ACB', 'MCH', 'SSI'];
+        const quickSet = new Set(['VN30', ...ownedSet, ...featured]);
+        if (!quickSet.has(sym)) quickSet.add(sym);
+        const quickList = [...quickSet];
+
+        const isPeakNow = prof?.peakMonths?.includes(curMonth);
+        const isWeakNow = prof?.weakMonths?.includes(curMonth);
+
+        const trendLabels = {
+          strong_up: isEn ? 'Strong Uptrend' : 'Uptrend mạnh',
+          pullback_up: isEn ? 'Pullback in Uptrend' : 'Điều chỉnh trong Uptrend',
+          recovering: isEn ? 'Recovering' : 'Đang hồi phục',
+          downtrend: isEn ? 'Downtrend' : 'Downtrend',
+          sideways: isEn ? 'Sideways / Accum.' : 'Đi ngang tích lũy'
+        };
+        const zoneLabels = {
+          floor: isEn ? 'Floor (Cheap)' : 'Level Sàn (Giá rẻ)',
+          accum: isEn ? 'Accumulation' : 'Vùng Tích lũy',
+          balanced: isEn ? 'Balanced' : 'Vùng Cân bằng',
+          resist: isEn ? 'Resistance' : 'Vùng Kháng cự',
+          hot: isEn ? 'Peak (Hot Zone)' : 'Level Đỉnh (Vùng nóng)'
+        };
+
+        const displayPrice = metrics ? metrics.last : getMarketPrice(sym);
+        const displayChg = metrics ? metrics.dayChangePct : (vn30Quotes[sym]?.changePct || 0);
+
+        // 1) HERO CARD (#5154D6)
+        const heroHtml = `
+          <div class="bento-card bento-hero" style="margin-bottom:10px;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+              <div style="min-width:0;">
+                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:4px;">
+                  <span style="font-size:22px; font-weight:800; letter-spacing:-0.02em;">${sym}</span>
+                  ${prof ? `<span class="radar-badge-volt">${isEn ? prof.levelLabelEn : prof.levelLabel}</span>` : `<span class="radar-badge-glass">${isEn ? 'VN Stock' : 'Cổ phiếu VN'}</span>`}
+                </div>
+                <div style="font-size:12px; opacity:0.86; font-weight:600;">
+                  ${prof ? `${isEn ? prof.nameEn : prof.name} · ${isEn ? prof.sectorEn : prof.sector}` : (isEn ? 'Custom VN ticker (5Y VNDirect)' : 'Mã cổ phiếu VN (Dữ liệu 5Y VNDirect)')}
+                </div>
+              </div>
+              <div style="text-align:right; flex-shrink:0;">
+                <div class="num" style="font-size:21px; font-weight:800; line-height:1.1;">${displayPrice > 0 ? fmtMarketPrice(sym, displayPrice) : (radarLoading ? '...' : '—')}${displayPrice > 0 && !isIndexSym(sym) ? ' đ' : ''}</div>
+                <div class="num" style="font-size:12px; font-weight:700; opacity:0.92;">${displayPrice > 0 ? fmtPct(displayChg) : ''}</div>
+              </div>
+            </div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; margin-top:10px;">
+              <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                ${isPeakNow ? `<span class="radar-badge-volt">🔥 ${isEn ? `Peak Season M${curMonth}` : `Đang vào mùa mạnh T${curMonth}`}</span>` : ''}
+                ${isWeakNow ? `<span class="radar-badge-glass">❄ ${isEn ? `Soft Season M${curMonth}` : `Mùa trầm lắng T${curMonth}`}</span>` : ''}
+                <span class="radar-badge-glass">${dataSource}${metrics ? ` · ${metrics.totalBars}d` : ''}</span>
+              </div>
+              ${!isIndexSym(sym) ? `<button type="button" id="btn-radar-quick-buy" style="border:0; background:#E4FF2A; color:#0F1419; font-weight:800; font-size:11.5px; padding:6px 11px; border-radius:999px; cursor:pointer; font-family:inherit;">+ ${isEn ? `Log Buy ${sym}` : `Ghi lệnh mua ${sym}`}</button>` : ''}
+            </div>
+          </div>`;
+
+        // 2) BENTO 2 COLUMNS: TREND & RISK (#105E62) + LEVEL LADDER (#E4FF2A)
+        const twoColHtml = metrics ? `
+          <div class="radar-bento-2col">
+            <div class="bento-card bento-value" style="padding:13px;">
+              <span class="card-tag" style="margin-bottom:6px;">${isEn ? 'Trend & Risk' : 'Xu hướng & Rủi ro'}</span>
+              <div style="font-size:15px; font-weight:800; line-height:1.2; margin:4px 0 8px;">${trendLabels[metrics.trendKey]}</div>
+              <div class="kv-list" style="font-size:11.5px; gap:4px;">
+                <div class="kv-row"><span>3M / 1Y</span><strong class="num">${metrics.ret3M !== null ? fmtPct(metrics.ret3M) : '—'} / ${metrics.ret1Y !== null ? fmtPct(metrics.ret1Y) : '—'}</strong></div>
+                <div class="kv-row"><span>MA50</span><span class="num">${metrics.ma50 ? fmtMarketAxis(sym, metrics.ma50) : '—'}</span></div>
+                <div class="kv-row"><span>MA200</span><span class="num">${metrics.ma200 ? fmtMarketAxis(sym, metrics.ma200) : '—'}</span></div>
+                <div class="kv-row"><span>52W</span><span class="num">${fmtMarketAxis(sym, metrics.low52W)}–${fmtMarketAxis(sym, metrics.high52W)}</span></div>
+                <div class="kv-row"><span>${isEn ? 'DD 52W' : 'Cách đỉnh 52W'}</span><strong class="num">${fmtPct(metrics.drawdown52W)}</strong></div>
+                <div class="kv-row"><span>${isEn ? 'Vol (1Y)' : 'Biến động/năm'}</span><strong class="num">${metrics.volatilityAnn !== null ? `${metrics.volatilityAnn.toFixed(1)}%` : '—'}</strong></div>
+              </div>
+            </div>
+
+            <div class="bento-card bento-opp" style="padding:13px;">
+              <span class="card-tag" style="margin-bottom:6px;">${isEn ? 'Price Level' : 'Định vị Level giá'}</span>
+              <div style="font-size:15px; font-weight:800; line-height:1.2; margin:4px 0 2px;">${zoneLabels[metrics.levelZoneKey]}</div>
+              <div class="num" style="font-size:22px; font-weight:800; line-height:1.1;">${Math.round(metrics.levelPosPct)}%</div>
+              <div style="font-size:10px; font-weight:700; opacity:0.8; margin-top:2px;">
+                ${metrics.levelMethod === 'trend-ma200'
+                  ? (isEn ? `Trend-MA200 (${fmtPct(metrics.pctVsMA200)} vs MA200)` : `Thang Trend-MA200 (${fmtPct(metrics.pctVsMA200)} vs MA200)`)
+                  : (isEn ? '5Y Percentile Ladder (P10–P95)' : 'Thang phân vị 5Y (P10–P95)')}
+              </div>
+              <div class="level-bar-track">
+                <div class="level-bar-marker" style="left:${metrics.levelPosPct.toFixed(1)}%;"></div>
+              </div>
+              <div class="level-ticks-row num">
+                <div><div>${isEn ? 'Floor' : 'Sàn'}</div><div>${fmtMarketAxis(sym, metrics.p10)}</div></div>
+                <div style="text-align:center;"><div>${isEn ? 'Mid' : 'Cân bằng'}</div><div>${fmtMarketAxis(sym, metrics.p50)}</div></div>
+                <div style="text-align:right;"><div>${isEn ? 'Peak' : 'Đỉnh'}</div><div>${fmtMarketAxis(sym, metrics.p95)}</div></div>
+              </div>
+            </div>
+          </div>` : `
+          <div class="bento-card bento-surface" style="margin-bottom:10px; text-align:center; padding:18px; color:var(--text-muted); font-size:12.5px;">
+            ${radarLoading ? (isEn ? `Loading 5Y historical data for ${sym}...` : `Đang tải dữ liệu lịch sử 5 năm cho ${sym}...`) : (isEn ? 'Offline / insufficient price history — showing qualitative profile below.' : 'Chưa có đủ dữ liệu giá 5 năm — đang hiển thị hồ sơ mùa vụ định tính bên dưới.')}
+          </div>`;
+
+        // 3) 12-MONTH SEASONALITY HEATMAP (4x3, Median primary!)
+        const heatmapCellsHtml = Array.from({ length: 12 }, (_, idx) => {
+          const mNum = idx + 1;
+          const mObj = metrics?.months?.[idx];
+          const val = mObj?.medianReturn;
+          const win = mObj?.winRate;
+          let cls = 'neutral';
+          if (val !== null && val !== undefined) {
+            if (val >= 2.5) cls = 'pos-strong';
+            else if (val > 0) cls = 'pos-mild';
+            else if (val <= -2.5) cls = 'neg-strong';
+            else cls = 'neg-mild';
+          } else if (prof?.peakMonths?.includes(mNum)) cls = 'pos-mild';
+          else if (prof?.weakMonths?.includes(mNum)) cls = 'neg-mild';
+          const isCur = mNum === curMonth;
+          return `
+            <div class="season-cell ${cls} ${isCur ? 'cur-month' : ''}">
+              <div class="season-m">${isEn ? `M${mNum}` : `T${mNum}`}${isCur ? ' ★' : ''}</div>
+              <div class="season-ret num">${val !== null && val !== undefined ? `${val > 0 ? '+' : ''}${val.toFixed(1)}%` : (prof?.peakMonths?.includes(mNum) ? '▲' : prof?.weakMonths?.includes(mNum) ? '▼' : '—')}</div>
+              <div class="season-win num">${win !== null && win !== undefined ? `${Math.round(win)}% (${mObj.count}y)` : ''}</div>
+            </div>`;
+        }).join('');
+
+        const seasonSummary = metrics?.bestMonth && metrics?.worstMonth
+          ? (isEn
+            ? `Strongest: <strong>M${metrics.bestMonth.month} (${fmtPct(metrics.bestMonth.medianReturn)})</strong> · Weakest: <strong>M${metrics.worstMonth.month} (${fmtPct(metrics.worstMonth.medianReturn)})</strong>`
+            : `Mạnh nhất: <strong>T${metrics.bestMonth.month} (${fmtPct(metrics.bestMonth.medianReturn)})</strong> · Yếu nhất: <strong>T${metrics.worstMonth.month} (${fmtPct(metrics.worstMonth.medianReturn)})</strong>`)
+          : '';
+
+        const heatmapHtml = `
+          <div class="bento-card bento-surface" style="margin-bottom:10px;">
+            <div class="card-header-row" style="margin-bottom:4px;">
+              <strong style="font-size:14px;">${isEn ? '12-Month Seasonality (Median)' : 'Heatmap Mùa vụ 12 tháng (Trung vị)'}</strong>
+              <span style="font-size:10.5px; color:var(--text-muted); font-weight:700;">${isEn ? 'Adjusted close' : 'Giá điều chỉnh cổ tức'}</span>
+            </div>
+            <div class="season-grid">${heatmapCellsHtml}</div>
+            ${seasonSummary ? `<div class="num" style="font-size:11.5px; margin-bottom:5px;">${seasonSummary}</div>` : ''}
+            ${prof ? `<div style="font-size:12px; color:var(--text-muted); line-height:1.42;">${isEn ? prof.seasonNoteEn : prof.seasonNote}</div>` : ''}
+          </div>`;
+
+        // 4) SKY CARD (#A2C3FF): MACRO EVENTS, MARKET LAG vs EARNINGS LAG, STRATEGY
+        const skyHtml = prof ? `
+          <div class="radar-sky-card">
+            <div class="card-header-row" style="margin-bottom:6px;">
+              <strong style="font-size:14px;">${isEn ? 'Macro Catalysts & Lag Matrix' : 'Trend Sự kiện & Độ trễ phản ứng'}</strong>
+              <span style="font-size:10.5px; font-weight:800; opacity:0.78;">${isEn ? 'Updated Jul 2026' : 'Cập nhật T7/2026'}</span>
+            </div>
+            <ul style="margin:0 0 8px; padding-left:18px; font-size:12.5px; line-height:1.45;">
+              ${prof.events.map((ev) => `<li style="margin-bottom:3px;">${ev}</li>`).join('')}
+            </ul>
+            <div class="radar-lag-grid">
+              <div class="radar-lag-box">
+                <div style="font-size:10.5px; font-weight:800; opacity:0.75;">⚡ ${isEn ? 'Market Board Lag' : 'Độ trễ bảng điện'}</div>
+                <div style="font-size:14px; font-weight:800; margin:2px 0;">${prof.marketLag}</div>
+                <div style="font-size:11px; line-height:1.35; opacity:0.86;">${prof.marketLagNote}</div>
+              </div>
+              <div class="radar-lag-box">
+                <div style="font-size:10.5px; font-weight:800; opacity:0.75;">📊 ${isEn ? 'Earnings (BCTC) Lag' : 'Độ trễ lên BCTC'}</div>
+                <div style="font-size:14px; font-weight:800; margin:2px 0;">${prof.earningsLag}</div>
+                <div style="font-size:11px; line-height:1.35; opacity:0.86;">${prof.earningsLagNote}</div>
+              </div>
+            </div>
+            <div style="font-size:12px; line-height:1.42; padding-top:6px; border-top:1px solid rgba(15,20,25,0.14);">
+              <strong>🎯 ${isEn ? 'Long-term Strategy:' : 'Chiến lược dài hạn:'}</strong> ${prof.strategy}
+            </div>
+          </div>` : '';
+
+        // 5) VN30 MATRIX FILTER (30 STOCKS)
+        const matrixFilters = [
+          { id: 'ALL', lbl: isEn ? 'All (30)' : 'Tất cả (30)' },
+          { id: 'PEAK', lbl: isEn ? `🔥 Peak M${curMonth}` : `🔥 Vào mùa T${curMonth}` },
+          { id: 'compounder', lbl: isEn ? '📈 Compounder' : '📈 Nâng Level' },
+          { id: 'cyclical', lbl: isEn ? '🔄 Cyclical' : '🔄 Chu kỳ' },
+          { id: 'oil', lbl: isEn ? '🛢️ Oil Sensitive' : '🛢️ Nhạy Xăng dầu' },
+          { id: 'commodity', lbl: isEn ? '⚙️ Commodity' : '⚙️ Hàng hóa' },
+          { id: 'rate', lbl: isEn ? '🏦 Rates / FX' : '🏦 Lãi suất / Tỷ giá' },
+          { id: 'event', lbl: isEn ? '⚡ Event' : '⚡ Sự kiện' },
+          { id: 'defensive', lbl: isEn ? '🛡️ Defensive' : '🛡️ Phòng thủ' },
+          { id: 'OWNED', lbl: isEn ? '💼 In Portfolio' : '💼 Trong danh mục' }
+        ];
+
+        const filteredMatrix = VN30_SYMBOLS.filter((s) => {
+          const p = VN30_PROFILES[s];
+          if (!p) return false;
+          if (radarMatrixFilter === 'ALL') return true;
+          if (radarMatrixFilter === 'PEAK') return p.peakMonths.includes(curMonth);
+          if (radarMatrixFilter === 'OWNED') return ownedSet.has(s);
+          if (['compounder', 'cyclical', 'event', 'defensive'].includes(radarMatrixFilter)) return p.levelType === radarMatrixFilter;
+          return (p.tags || []).includes(radarMatrixFilter);
+        });
+
+        const matrixHtml = `
+          <div class="bento-card bento-surface">
+            <div class="card-header-row" style="margin-bottom:8px;">
+              <strong style="font-size:14.5px;">${isEn ? 'VN30 Seasonality Matrix' : 'Ma trận VN30 (30 cổ phiếu)'}</strong>
+              <span class="num" style="font-size:12px; font-weight:800; color:#5154D6;">${filteredMatrix.length}/30</span>
+            </div>
+            <div class="radar-chip-strip">
+              ${matrixFilters.map((f) => `<button type="button" class="pill-chip ${radarMatrixFilter === f.id ? 'active' : ''}" data-rmflt="${f.id}">${f.lbl}</button>`).join('')}
+            </div>
+            <div>
+              ${filteredMatrix.length ? filteredMatrix.map((s) => {
+                const p = VN30_PROFILES[s];
+                const inPeak = p.peakMonths.includes(curMonth);
+                const isOwn = ownedSet.has(s);
+                return `
+                  <div class="radar-matrix-row ${sym === s ? 'selected-row' : ''}" data-rmsym="${s}">
+                    <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+                      <span class="vn30-sym-badge" style="${getSymbolColor(s)}">${s}</span>
+                      <div style="min-width:0;">
+                        <div style="font-size:12.5px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                          ${isOwn ? '<span class="radar-own-dot"></span>' : ''}${isEn ? p.nameEn : p.name}
+                        </div>
+                        <div style="font-size:11px; color:var(--text-muted);">${isEn ? p.sectorEn : p.sector} · ${isEn ? p.levelLabelEn : p.levelLabel}</div>
+                      </div>
+                    </div>
+                    <div style="text-align:right; flex-shrink:0;">
+                      <div style="font-size:11px; font-weight:800; color:${inPeak ? 'var(--pos)' : 'var(--text-muted)'};">${inPeak ? `🔥 T${curMonth}` : p.peakMonths.map((m) => `T${m}`).join(',')}</div>
+                      <div style="font-size:10px; color:var(--text-muted);">${p.marketLag}</div>
+                    </div>
+                  </div>`;
+              }).join('') : `<div style="text-align:center; padding:18px; font-size:12.5px; color:var(--text-muted);">${isEn ? 'No matching VN30 stocks' : 'Không có mã VN30 nào khớp bộ lọc'}</div>`}
+            </div>
+          </div>`;
+
+        root.innerHTML = `
+          <form class="radar-search-row" id="radar-search-form">
+            <input id="radar-sym-inp" class="form-input" type="text" value="${sym}" placeholder="${isEn ? 'Ticker (HPG, VN30, DGC...)' : 'Nhập mã (HPG, VN30, DGC...)'}" />
+            <button type="submit" class="btn-primary">${isEn ? 'Analyze' : 'Phân tích'}</button>
+            <button type="button" class="btn-secondary" id="btn-radar-reload">${isEn ? '5Y' : 'Tải lại 5Y'}</button>
+          </form>
+          <div class="radar-chip-strip">
+            ${quickList.map((s) => `<button type="button" class="pill-chip ${sym === s ? 'active' : ''}" data-rquick="${s}">${ownedSet.has(s) ? '<span class="radar-own-dot"></span>' : ''}${s}</button>`).join('')}
+          </div>
+          ${heroHtml}
+          ${twoColHtml}
+          ${heatmapHtml}
+          ${skyHtml}
+          ${matrixHtml}
+        `;
+
+        // Bind Radar events
+        const form = document.getElementById('radar-search-form');
+        if (form) {
+          form.onsubmit = (e) => {
+            e.preventDefault();
+            const v = document.getElementById('radar-sym-inp').value.trim().toUpperCase();
+            if (v) loadAndRenderRadar(v, false);
+          };
+        }
+        const reloadBtn = document.getElementById('btn-radar-reload');
+        if (reloadBtn) reloadBtn.onclick = () => loadAndRenderRadar(radarSelectedSym, true);
+        const quickBuyBtn = document.getElementById('btn-radar-quick-buy');
+        if (quickBuyBtn) {
+          quickBuyBtn.onclick = () => {
+            switchTab('add');
+            switchAddSubTab('buy');
+            const symInp = document.getElementById('inp-symbol');
+            if (symInp) { symInp.value = sym; document.getElementById('btn-fetch-one')?.click(); }
+          };
+        }
+        root.querySelectorAll('[data-rquick]').forEach((btn) => {
+          btn.onclick = () => loadAndRenderRadar(btn.getAttribute('data-rquick'), false);
+        });
+        root.querySelectorAll('[data-rmflt]').forEach((btn) => {
+          btn.onclick = () => { radarMatrixFilter = btn.getAttribute('data-rmflt'); renderRadarView(metrics, dataSource); };
+        });
+        root.querySelectorAll('[data-rmsym]').forEach((row) => {
+          row.onclick = () => {
+            loadAndRenderRadar(row.getAttribute('data-rmsym'), false);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          };
+        });
+      }
+
       const TABS = ['dashboard', 'portfolio', 'add', 'settings', 'market'];
       const NAV_STEP_PX = 54; // 46px button + 8px gap
 
@@ -5001,7 +6137,7 @@
         if (tab === 'add') populateSellForm();
         if (tab === 'settings') renderSettings();
         if (tab === 'market') {
-          renderMarketTab();
+          setMarketSubMode(marketSubMode);
           fetchVN30MarketData(false);
           if (!marketPollTimer) {
             marketPollTimer = setInterval(() => {
@@ -5077,6 +6213,7 @@
           const target = e.target;
           if (
             target.closest('.scope-strip') ||
+            target.closest('.radar-chip-strip') ||
             target.closest('.draw-toolbar') ||
             target.closest('#stock-chart-box') ||
             target.closest('#market-chart-box') ||
@@ -5120,7 +6257,20 @@
         renderDashboard();
         renderPortfolio();
         renderSettings();
-        if (currentTab === 'market') renderMarketTab();
+        const isEn = state.settings.lang === 'en';
+        const btnC = document.getElementById('btn-mode-chart');
+        const btnR = document.getElementById('btn-mode-radar');
+        if (btnC) btnC.textContent = isEn ? 'Chart & Forecast' : 'Biểu đồ & Dự báo';
+        if (btnR) btnR.textContent = isEn ? 'Seasonality Radar' : 'Radar Mùa vụ';
+        if (currentTab === 'market') {
+          if (marketSubMode === 'radar') {
+            const cached = radarHistoryCache[radarSelectedSym];
+            if (cached) renderRadarView(computeRadarMetrics(cached, VN30_PROFILES[radarSelectedSym] || null), 'VNDirect 5Y');
+            else loadAndRenderRadar(radarSelectedSym, false);
+          } else {
+            renderMarketTab();
+          }
+        }
         updateMarketAlertBadge(false);
         syncDateDisplays();
         setNavIndicator(TABS.indexOf(currentTab), true);
@@ -5137,6 +6287,9 @@
 
       function initEvents() {
         initSwipeNavigation();
+        document.querySelectorAll('[data-mmode]').forEach((btn) => {
+          btn.onclick = () => setMarketSubMode(btn.getAttribute('data-mmode'));
+        });
         // Global beginner glossary (?) tooltip handler
         document.addEventListener('click', (e) => {
           const tipBtn = e.target.closest('.help-tip');
