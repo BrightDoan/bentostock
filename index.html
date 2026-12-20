@@ -2,7 +2,7 @@
 <html lang="vi" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#FFFFFF" id="meta-theme-color" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -2317,6 +2317,11 @@
         height: 228px;
       }
     }
+  
+    /* Lock zoom: no pinch / double-tap zoom, no iOS auto-zoom on input focus */
+    html, body { touch-action: pan-x pan-y; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    button, a, .pill-chip, .bento-card { touch-action: manipulation; }
+    input, select, textarea { font-size: 16px !important; }
   </style>
 </head>
 <body>
@@ -8037,6 +8042,11 @@
         fetchVN30MarketData(false);
       }
     })();
+  </script>
+<script>
+    // Block pinch-zoom & double-tap zoom (iOS ignores user-scalable=no in Safari)
+    ["gesturestart","gesturechange","gestureend"].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault(),{passive:false}));
+    document.addEventListener("touchmove",e=>{if(e.touches&&e.touches.length>1)e.preventDefault();},{passive:false});
   </script>
 </body>
 </html>
