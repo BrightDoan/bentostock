@@ -16,116 +16,116 @@
   <style>
     :root {
       --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      --radius-xl: 26px;
-      --radius-lg: 20px;
-      --radius-md: 14px;
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
       --radius-pill: 999px;
       --transition: 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-      --ink: #0A1219;
-      --lime: #C9FF29;
-      --sky: #5EB1EA;
-      --mint: #B6F5E3;
-      --pink: #FCD8F4;
+      --ink: #0C141A;
+      --lime: #CCFF29;
+      --sky: #55ACEE;
+      --mint: #BDF7E6;
+      --pink: #FCD9F5;
     }
 
-    /* ===== DARK MODE (Signature Obsidian + Acid Lime · Sky Blue · Mint · Blossom Pink) ===== */
+    /* ===== DARK MODE (Exact Reference Palette: Deep Obsidian + Chartreuse · Sky · Mint · Pink) ===== */
     html[data-theme="dark"] {
-      --bg: #091118;
-      --surface: #121D27;
-      --surface-2: #1A2835;
-      --border: rgba(182, 245, 227, 0.14);
-      --text: #F2F8FA;
-      --text-muted: #93AABB;
+      --bg: #0A1117;
+      --surface: #121C24;
+      --surface-2: #1A2631;
+      --border: rgba(189, 247, 230, 0.14);
+      --text: #F4F9FB;
+      --text-muted: #94ABB9;
 
-      --card-hero-bg: #C9FF29;
-      --card-hero-fg: #0A1219;
+      --card-hero-bg: #CCFF29;
+      --card-hero-fg: #0C141A;
 
-      --card-value-bg: #5EB1EA;
-      --card-value-fg: #0A1219;
+      --card-value-bg: #55ACEE;
+      --card-value-fg: #0C141A;
 
-      --card-opp-bg: #B6F5E3;
-      --card-opp-fg: #0A1219;
+      --card-opp-bg: #BDF7E6;
+      --card-opp-fg: #0C141A;
 
-      --card-alert-bg: #FCD8F4;
-      --card-alert-fg: #0A1219;
+      --card-alert-bg: #FCD9F5;
+      --card-alert-fg: #0C141A;
 
-      --pill-bg: #121D27;
-      --pill-border: rgba(182, 245, 227, 0.20);
-      --pill-active-bg: #C9FF29;
-      --pill-active-fg: #0A1219;
+      --pill-bg: #14202A;
+      --pill-border: rgba(189, 247, 230, 0.22);
+      --pill-active-bg: #CCFF29;
+      --pill-active-fg: #0C141A;
 
-      --nav-bg: #5EB1EA;
-      --nav-border: #091118;
-      --nav-active-bg: #0A1219;
-      --nav-active-fg: #C9FF29;
-      --nav-fg: #0A1219;
+      --nav-bg: #55ACEE;
+      --nav-border: #0A1117;
+      --nav-active-bg: #0C141A;
+      --nav-active-fg: #CCFF29;
+      --nav-fg: #0C141A;
 
       --pos: #34D399;
       --neg: #FB7185;
-      --line-pos: #C9FF29;
+      --line-pos: #CCFF29;
       --line-neg: #FB7185;
-      --line-accent: #5EB1EA;
-      --grid-line: rgba(182, 245, 227, 0.10);
-      --cost-line: rgba(252, 216, 244, 0.55);
+      --line-accent: #55ACEE;
+      --grid-line: rgba(189, 247, 230, 0.10);
+      --cost-line: rgba(252, 217, 245, 0.55);
 
-      --seg-1: #C9FF29;
-      --seg-2: #5EB1EA;
-      --seg-3: #0A1219;
-      --seg-4: #FCD8F4;
-      --seg-5: #C9FF29;
-      --seg-6: #5EB1EA;
+      --seg-1: #CCFF29;
+      --seg-2: #55ACEE;
+      --seg-3: #0C141A;
+      --seg-4: #FCD9F5;
+      --seg-5: #CCFF29;
+      --seg-6: #55ACEE;
 
       --shadow-card: none;
     }
 
-    /* ===== LIGHT MODE (Crisp Alabaster + Exact Acid Lime · Sky Blue · Mint · Blossom Pink) ===== */
+    /* ===== LIGHT MODE (Crisp Alabaster + Exact Chartreuse · Sky · Mint · Pink) ===== */
     html[data-theme="light"] {
-      --bg: #ECF3F6;
+      --bg: #EEF4F7;
       --surface: #FFFFFF;
-      --surface-2: #F2F7F9;
+      --surface-2: #F3F8FA;
       --border: #D5E2E8;
-      --text: #0A1219;
-      --text-muted: #526776;
+      --text: #0C141A;
+      --text-muted: #556B7A;
 
-      --card-hero-bg: #C9FF29;
-      --card-hero-fg: #0A1219;
+      --card-hero-bg: #CCFF29;
+      --card-hero-fg: #0C141A;
 
-      --card-value-bg: #5EB1EA;
-      --card-value-fg: #0A1219;
+      --card-value-bg: #55ACEE;
+      --card-value-fg: #0C141A;
 
-      --card-opp-bg: #B6F5E3;
-      --card-opp-fg: #0A1219;
+      --card-opp-bg: #BDF7E6;
+      --card-opp-fg: #0C141A;
 
-      --card-alert-bg: #FCD8F4;
-      --card-alert-fg: #0A1219;
+      --card-alert-bg: #FCD9F5;
+      --card-alert-fg: #0C141A;
 
       --pill-bg: #FFFFFF;
       --pill-border: #C9D8E0;
-      --pill-active-bg: #0A1219;
-      --pill-active-fg: #C9FF29;
+      --pill-active-bg: #0C141A;
+      --pill-active-fg: #CCFF29;
 
-      --nav-bg: #5EB1EA;
-      --nav-border: rgba(10, 18, 25, 0.14);
-      --nav-active-bg: #0A1219;
-      --nav-active-fg: #C9FF29;
-      --nav-fg: #0A1219;
+      --nav-bg: #55ACEE;
+      --nav-border: rgba(12, 20, 26, 0.14);
+      --nav-active-bg: #0C141A;
+      --nav-active-fg: #CCFF29;
+      --nav-fg: #0C141A;
 
       --pos: #0D7A5F;
       --neg: #E11D48;
       --line-pos: #0D7A5F;
       --line-neg: #E11D48;
       --line-accent: #1B75B8;
-      --grid-line: rgba(10, 18, 25, 0.08);
-      --cost-line: rgba(94, 177, 234, 0.55);
+      --grid-line: rgba(12, 20, 26, 0.08);
+      --cost-line: rgba(85, 172, 238, 0.55);
 
-      --seg-1: #C9FF29;
-      --seg-2: #5EB1EA;
-      --seg-3: #0A1219;
-      --seg-4: #FCD8F4;
-      --seg-5: #C9FF29;
-      --seg-6: #5EB1EA;
+      --seg-1: #CCFF29;
+      --seg-2: #55ACEE;
+      --seg-3: #0C141A;
+      --seg-4: #FCD9F5;
+      --seg-5: #CCFF29;
+      --seg-6: #55ACEE;
 
-      --shadow-card: 0 2px 10px rgba(10, 18, 25, 0.04);
+      --shadow-card: 0 2px 10px rgba(12, 20, 26, 0.04);
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -136,7 +136,8 @@
       color: var(--text);
       font-family: var(--font-sans);
       font-size: 14px;
-      line-height: 1.42;
+      line-height: 1.48;
+      letter-spacing: 0;
       min-height: 100%;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
@@ -178,29 +179,29 @@
 
     .num {
       font-variant-numeric: tabular-nums;
-      letter-spacing: -0.03em;
+      letter-spacing: -0.01em;
     }
 
-    /* ===== TOP HEADER (Signature Acid-Lime Modular Header Block) ===== */
+    /* ===== TOP HEADER (Airy Chartreuse Modular Cap) ===== */
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 6px;
+      gap: 10px;
+      margin-bottom: 4px;
       background: var(--lime);
       color: var(--ink);
       border-radius: var(--radius-xl);
-      padding: 13px 15px;
+      padding: 15px 18px;
     }
 
     .topbar-left { min-width: 0; }
     .topbar-left h1 {
       margin: 0;
-      font-size: 24px;
-      font-weight: 800;
-      letter-spacing: -0.04em;
-      line-height: 1.05;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.15;
       color: var(--ink);
       white-space: nowrap;
       overflow: hidden;
@@ -209,8 +210,8 @@
 
     .topbar-sub {
       font-size: 11.5px;
-      font-weight: 600;
-      color: rgba(10, 18, 25, 0.76);
+      font-weight: 500;
+      color: rgba(12, 20, 26, 0.72);
       margin-top: 3px;
       display: flex;
       align-items: center;
@@ -426,7 +427,7 @@
 
     .bento-card {
       border-radius: 28px;
-      padding: 16px;
+      padding: 19px 18px;
       position: relative;
       overflow: hidden;
       box-shadow: none;
@@ -708,24 +709,24 @@
     }
 
     .hero-metric {
-      font-size: 44px;
-      font-weight: 800;
-      letter-spacing: -0.045em;
-      line-height: 1.0;
-      margin: 4px 0 3px;
+      font-size: 50px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.04;
+      margin: 10px 0 6px;
     }
-    .hero-unit { font-size: 15px; font-weight: 700; opacity: 0.76; margin-left: 4px; }
-    .hero-sub { font-size: 12.5px; font-weight: 600; opacity: 0.84; margin-bottom: 12px; }
+    .hero-unit { font-size: 15px; font-weight: 600; opacity: 0.65; margin-left: 5px; letter-spacing: 0; }
+    .hero-sub { font-size: 12.5px; font-weight: 500; opacity: 0.78; margin-bottom: 14px; }
 
     .hero-compare-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 34px;
+      height: 32px;
       border-radius: 999px;
       overflow: hidden;
-      background: rgba(10, 18, 25, 0.12);
-      margin-bottom: 10px;
+      background: rgba(12, 20, 26, 0.10);
+      margin-bottom: 14px;
     }
     .hero-compare-fill {
       background: var(--ink);
@@ -733,10 +734,10 @@
       display: flex;
       align-items: center;
       height: 100%;
-      padding: 0 12px;
+      padding: 0 13px;
       border-radius: 999px;
       font-size: 11.5px;
-      font-weight: 800;
+      font-weight: 700;
       min-width: fit-content;
       white-space: nowrap;
       transition: width 0.4s ease;
@@ -752,31 +753,31 @@
       display: flex;
       align-items: center;
       justify-content: flex-end;
-      padding: 0 12px;
+      padding: 0 13px;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 600;
       color: var(--ink);
-      opacity: 0.85;
+      opacity: 0.78;
       white-space: nowrap;
     }
 
     .mini-stats-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      padding-top: 10px;
-      border-top: 1px solid rgba(10, 18, 25, 0.16);
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(12, 20, 26, 0.12);
     }
-    .mini-stat-label { font-size: 11px; font-weight: 600; opacity: 0.72; }
-    .mini-stat-val { font-size: 14px; font-weight: 800; margin-top: 2px; }
+    .mini-stat-label { font-size: 11px; font-weight: 500; opacity: 0.66; letter-spacing: 0; }
+    .mini-stat-val { font-size: 16px; font-weight: 700; margin-top: 3px; letter-spacing: -0.01em; }
 
-    .big-num { font-size: 26px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.08; margin: 3px 0; }
-    .med-num { font-size: 17px; font-weight: 800; line-height: 1.2; }
+    .big-num { font-size: 32px; font-weight: 700; letter-spacing: -0.015em; line-height: 1.1; margin: 6px 0 4px; }
+    .med-num { font-size: 16px; font-weight: 700; line-height: 1.25; }
 
-    .kv-list { display: flex; flex-direction: column; gap: 5px; margin-top: 8px; font-size: 12px; }
-    .kv-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .kv-row span:first-child { opacity: 0.78; font-weight: 600; }
-    .kv-row span:last-child { font-weight: 800; }
+    .kv-list { display: flex; flex-direction: column; gap: 7px; margin-top: 10px; font-size: 12.5px; }
+    .kv-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .kv-row span:first-child { opacity: 0.72; font-weight: 500; }
+    .kv-row span:last-child { font-weight: 700; }
 
     /* ===== STOCK-STYLE LINE CHART (RIGHT-SIDE PRICE AXIS) ===== */
     .chart-header {
@@ -2560,21 +2561,21 @@
           offlineStatus: 'Dùng giá đã lưu (Offline)',
           fetchingPrices: (n) => `Đang kéo giá ${n} mã...`,
           noTickerStatus: 'Chưa có mã cổ phiếu',
-          demoText: 'Đang hiển thị <strong>danh mục mẫu</strong> để bạn trải nghiệm.',
-          clearDemo: 'Xoá mẫu & nhập thật',
+          demoText: 'Đang xem <strong>danh mục mẫu</strong>',
+          clearDemo: 'Nhập thật',
           allScope: 'Tất cả',
           multiScope: 'Chọn nhiều mã',
           allPortfolio: 'Toàn bộ Portfolio',
           singleScope: (s) => `Mã ${s}`,
           basketScope: (s) => `Cụm ${s}`,
-          xirrTag: 'Lãi suất thực tế (XIRR)',
-          shortTag: 'Lãi ròng tạm tính',
+          xirrTag: 'XIRR thực tế',
+          shortTag: 'Lãi tạm tính',
           perYear: '/năm',
           shortUnit: 'tạm tính',
-          beatBench: (name, pct) => `Vượt ${name} ${pct}/năm`,
-          lagBench: (name, pct) => `Thấp hơn ${name} ${pct}/năm`,
-          avgHoldNote: (d) => `Nắm giữ TB ${d} ngày`,
-          shortTermNote: (d) => `Nắm giữ TB ${d} ngày (< 30 ngày — chưa quy năm XIRR)`,
+          beatBench: (name, pct) => `Hơn ${name} ${pct}/năm`,
+          lagBench: (name, pct) => `Kém ${name} ${pct}/năm`,
+          avgHoldNote: (d) => `Giữ TB ${d} ngày`,
+          shortTermNote: (d) => `Mới giữ ${d} ngày (< 30 ngày)`,
           toastSaveError: 'Lỗi lưu localStorage (có thể đầy bộ nhớ / ẩn danh)! Hãy Xuất JSON ngay.',
           toastRestoredIDB: 'Đã tự động khôi phục dữ liệu từ bản sao lưu IndexedDB!',
           stalePriceBanner: (d) => d ? `Không thể kết nối API giá thị trường (VPS/VNDirect). Đang dùng giá cũ từ ${d}.` : 'Không thể kết nối API giá thị trường (VPS/VNDirect). Đang dùng giá lưu tạm.',
@@ -2609,22 +2610,22 @@
           helpRadarLevel: 'Định vị giá hiện tại từ 0% (Sàn/Rẻ) đến 100% (Đỉnh/Nóng). Cổ phiếu chu kỳ (HPG, BSR...) dùng phân vị 5 năm; cổ phiếu tăng trưởng (FPT, ACB...) dùng thang Trend-MA200 để tránh báo nóng ảo.',
           helpRadarSeason: 'Mỗi ô là lợi suất Trung vị (Median) và tỷ lệ tháng tăng (%) trong 5 năm gần nhất. Dùng Trung vị để tránh 1 năm sập mạnh làm méo số; ô có ★ là tháng hiện tại.',
           portfolioShort: 'Danh mục',
-          totalRetAfterFee: 'Lãi tổng (sau phí)',
-          avgHeld: 'Nắm giữ TB',
+          totalRetAfterFee: 'Lãi tổng',
+          avgHeld: 'Nắm giữ',
           daysUnit: 'ngày',
-          buyLotsCount: 'Số lô mua',
+          buyLotsCount: 'Số lô',
           lotUnit: 'lô',
-          sellAllToday: 'Bán toàn bộ hôm nay',
-          netTakeHome: (tax) => `Thực nhận về túi (đã trừ phí${tax ? ' & thuế' : ''})`,
-          totalCostLabel: 'Tổng vốn thực bỏ (gồm phí mua)',
-          estSellCost: 'Phí bán + Thuế dự kiến',
-          cashDivsLabel: 'Cổ tức tiền mặt đã nhận',
-          oppTag: 'Chi phí cơ hội',
-          ifBankSub: (name) => `Nếu gửi <strong>${name}</strong> đúng các ngày mua:`,
-          aheadBank: 'Đang lời hơn gửi NH:',
-          behindBank: 'Đang kém gửi NH:',
-          chartPriceTitle: (sym) => `Biểu đồ giá ${sym}`,
-          chartValTitle: 'Biểu đồ giá trị danh mục',
+          sellAllToday: 'Bán hết hôm nay',
+          netTakeHome: (tax) => `Sau phí${tax ? ' & thuế' : ''}`,
+          totalCostLabel: 'Vốn bỏ ra',
+          estSellCost: 'Phí & thuế bán',
+          cashDivsLabel: 'Cổ tức',
+          oppTag: 'So với Tiết kiệm',
+          ifBankSub: (name) => `Gửi <strong>${name}</strong> cùng ngày mua:`,
+          aheadBank: 'Hơn gửi NH',
+          behindBank: 'Kém gửi NH',
+          chartPriceTitle: (sym) => `Giá ${sym}`,
+          chartValTitle: 'Giá trị danh mục',
           chartLineLabel: 'Giá trị ròng',
           chartPriceLabel: 'Giá đóng cửa',
           chartCostLabel: 'Vốn đã bỏ',
@@ -2682,13 +2683,13 @@
           sellNetProceedsRow: 'Tiền thực nhận về túi',
           sellRealizedPnLRow: 'Lãi/Lỗ đã chốt (FIFO)',
           submitSellBtn: 'Lưu lệnh bán (trừ vào danh mục)',
-          realizedPnLLabel: 'Lãi/Lỗ đã chốt (bán 1 phần)',
+          realizedPnLLabel: 'Lãi đã chốt',
           sellMoreBtn: (s) => `- Bán bớt ${s}`,
           sellHistoryTitle: (n) => `Lịch sử đã bán (${n})`,
           sellAt: 'Bán @',
           tagBuy: 'MUA',
           tagSell: 'BÁN',
-          txLogTitle: 'Lịch sử giao dịch Mua / Bán',
+          txLogTitle: 'Giao dịch gần đây',
           txLogSub: (b, s) => s > 0 ? `${b} mua · ${s} bán` : `${b} lệnh mua`,
           chartSellMarker: 'Điểm bán',
           toastSold: (q, s) => `Đã ghi lệnh bán ${q} CP ${s}`,
@@ -4378,9 +4379,9 @@
                   <div style="font-size:11px; opacity:0.76; font-weight:600;">${t('netTakeHome', state.settings.includeSellTax)}${state.settings.includeSellTax ? helpTipHtml('helpTax') : ''}</div>
                 </div>
               </div>
-              <div class="big-num num" id="hero-netsell-num" style="font-size:29px;">${fmtVND(a.totalNetSell)}</div>
-              <div class="med-num num" style="margin-bottom:8px;">${fmtSignedVND(a.netPnL)}</div>
-              <div class="kv-list" style="border-top:1px solid rgba(10,18,25,0.16); padding-top:8px;">
+              <div class="big-num num" id="hero-netsell-num" style="font-size:32px; color:#FFFFFF; letter-spacing:-0.015em;">${fmtVND(a.totalNetSell)}</div>
+              <div class="med-num num" style="margin-bottom:10px; color:rgba(12,20,26,0.85);">${fmtSignedVND(a.netPnL)}</div>
+              <div class="kv-list" style="border-top:1px solid rgba(12,20,26,0.14); padding-top:10px;">
                 <div class="kv-row"><span>${t('totalCostLabel')}</span><span class="num">${fmtVND(a.totalCost, true)}</span></div>
                 <div class="kv-row"><span>${t('estSellCost')}</span><span class="num">-${fmtVND(a.totalSellFees + a.totalSellTax, true)}</span></div>
                 ${a.sellCount > 0 ? `<div class="kv-row"><span>${t('realizedPnLLabel')}</span><span class="num">${fmtSignedVND(a.totalRealizedPnL, true)}</span></div>` : ''}
