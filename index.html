@@ -2109,6 +2109,11 @@
           helpDistBE: 'Khoảng cách giữa giá hiện tại và giá hoà vốn thực (cho biết cổ phiếu đang lãi trên hoà vốn hay cần tăng thêm bao nhiêu % để hoà vốn).',
           helpTax: 'Thuế TNCN chứng khoán tại Việt Nam hiện là 0,1% trên tổng giá trị bán, bị khấu trừ tự động khi bạn đặt lệnh bán.',
           helpLot: 'Mỗi lần bạn mua thêm cổ phiếu (dù cùng mã nhưng khác ngày/giá) được tính là 1 lô mua riêng để tính XIRR và FIFO chính xác.',
+          helpRadarTrend: 'Uptrend mạnh: Giá > MA50 > MA200. Điều chỉnh trong Uptrend: Giá > MA200 nhưng dưới MA50 (nhịp nghỉ dễ canh mua). Downtrend: Giá < MA50 < MA200 (ưu tiên quan sát hoặc chia nhỏ lô khi về vùng Sàn).',
+          helpRadar3m1y: '3M / 1Y là % tăng/giảm giá so với 3 tháng (63 phiên) và 1 năm (252 phiên) trước. Nếu 1Y dương & 3M âm nhẹ thường là nhịp chỉnh lành mạnh; cả 2 cùng âm là pha yếu, nên đợi vượt MA50 hoặc chia lô vùng Sàn.',
+          helpRadarRisk: 'Cách đỉnh 52W cho biết giá đang giảm bao nhiêu % từ đỉnh 1 năm. Biến động/năm (Volatility) càng cao (>30%) thì giá rung lắc càng mạnh, nên đi tỷ trọng vốn nhỏ hơn.',
+          helpRadarLevel: 'Định vị giá hiện tại từ 0% (Sàn/Rẻ) đến 100% (Đỉnh/Nóng). Cổ phiếu chu kỳ (HPG, BSR...) dùng phân vị 5 năm; cổ phiếu tăng trưởng (FPT, ACB...) dùng thang Trend-MA200 để tránh báo nóng ảo.',
+          helpRadarSeason: 'Mỗi ô là lợi suất Trung vị (Median) và tỷ lệ tháng tăng (%) trong 5 năm gần nhất. Dùng Trung vị để tránh 1 năm sập mạnh làm méo số; ô có ★ là tháng hiện tại.',
           portfolioShort: 'Danh mục',
           totalRetAfterFee: 'Lãi tổng (sau phí)',
           avgHeld: 'Nắm giữ TB',
@@ -2328,6 +2333,11 @@
           helpDistBE: 'How far the current price is from your True Break-Even (either above break-even or how much % gain is needed to break even).',
           helpTax: 'Vietnam stock personal income tax (PIT) is 0.1% on gross sell value, withheld automatically when selling.',
           helpLot: 'Each stock purchase (even of the same ticker on a different date/price) is tracked as a separate buy lot for accurate XIRR & FIFO.',
+          helpRadarTrend: 'Strong Uptrend: Price > MA50 > MA200. Pullback in Uptrend: Price > MA200 but below MA50 (often healthier dip). Downtrend: Price < MA50 < MA200 (stay patient or scale in near Floor).',
+          helpRadar3m1y: '3M / 1Y shows % price change vs 3 months (63d) and 1 year (252d) ago. Positive 1Y with mild negative 3M is often a normal pullback; both negative signals weakness—wait for MA50 reclaim or scale in near Floor.',
+          helpRadarRisk: 'DD 52W is how far price has fallen from its 1-year high. Higher annualized Volatility (>30%) means wider swings—size your position smaller.',
+          helpRadarLevel: 'Positions price from 0% (Floor/Cheap) to 100% (Peak/Hot). Cyclicals use 5Y percentiles; Compounders use Trend-MA200 bands so steady growth stocks do not stay falsely stuck at Peak.',
+          helpRadarSeason: 'Each cell shows 5-year Median monthly return & % of up-months. Median prevents one extreme crash year from skewing averages; ★ marks the current month.',
           portfolioShort: 'Portfolio',
           totalRetAfterFee: 'Total Net Return',
           avgHeld: 'Avg Holding',
@@ -5970,20 +5980,20 @@
         const twoColHtml = metrics ? `
           <div class="radar-bento-2col">
             <div class="bento-card bento-value" style="padding:13px;">
-              <span class="card-tag" style="margin-bottom:6px;">${isEn ? 'Trend & Risk' : 'Xu hướng & Rủi ro'}</span>
+              <span class="card-tag" style="margin-bottom:6px;">${isEn ? 'Trend & Risk' : 'Xu hướng & Rủi ro'}${helpTipHtml('helpRadarTrend')}</span>
               <div style="font-size:15px; font-weight:800; line-height:1.2; margin:4px 0 8px;">${trendLabels[metrics.trendKey]}</div>
               <div class="kv-list" style="font-size:11.5px; gap:4px;">
-                <div class="kv-row"><span>3M / 1Y</span><strong class="num">${metrics.ret3M !== null ? fmtPct(metrics.ret3M) : '—'} / ${metrics.ret1Y !== null ? fmtPct(metrics.ret1Y) : '—'}</strong></div>
+                <div class="kv-row"><span>3M / 1Y${helpTipHtml('helpRadar3m1y')}</span><strong class="num">${metrics.ret3M !== null ? fmtPct(metrics.ret3M) : '—'} / ${metrics.ret1Y !== null ? fmtPct(metrics.ret1Y) : '—'}</strong></div>
                 <div class="kv-row"><span>MA50</span><span class="num">${metrics.ma50 ? fmtMarketAxis(sym, metrics.ma50) : '—'}</span></div>
                 <div class="kv-row"><span>MA200</span><span class="num">${metrics.ma200 ? fmtMarketAxis(sym, metrics.ma200) : '—'}</span></div>
                 <div class="kv-row"><span>52W</span><span class="num">${fmtMarketAxis(sym, metrics.low52W)}–${fmtMarketAxis(sym, metrics.high52W)}</span></div>
                 <div class="kv-row"><span>${isEn ? 'DD 52W' : 'Cách đỉnh 52W'}</span><strong class="num">${fmtPct(metrics.drawdown52W)}</strong></div>
-                <div class="kv-row"><span>${isEn ? 'Vol (1Y)' : 'Biến động/năm'}</span><strong class="num">${metrics.volatilityAnn !== null ? `${metrics.volatilityAnn.toFixed(1)}%` : '—'}</strong></div>
+                <div class="kv-row"><span>${isEn ? 'Vol (1Y)' : 'Biến động/năm'}${helpTipHtml('helpRadarRisk')}</span><strong class="num">${metrics.volatilityAnn !== null ? `${metrics.volatilityAnn.toFixed(1)}%` : '—'}</strong></div>
               </div>
             </div>
 
             <div class="bento-card bento-opp" style="padding:13px;">
-              <span class="card-tag" style="margin-bottom:6px;">${isEn ? 'Price Level' : 'Định vị Level giá'}</span>
+              <span class="card-tag" style="margin-bottom:6px;">${isEn ? 'Price Level' : 'Định vị Level giá'}${helpTipHtml('helpRadarLevel')}</span>
               <div style="font-size:15px; font-weight:800; line-height:1.2; margin:4px 0 2px;">${zoneLabels[metrics.levelZoneKey]}</div>
               <div class="num" style="font-size:22px; font-weight:800; line-height:1.1;">${Math.round(metrics.levelPosPct)}%</div>
               <div style="font-size:10px; font-weight:700; opacity:0.8; margin-top:2px;">
@@ -6037,7 +6047,7 @@
         const heatmapHtml = `
           <div class="bento-card bento-surface" style="margin-bottom:10px;">
             <div class="card-header-row" style="margin-bottom:4px;">
-              <strong style="font-size:14px;">${isEn ? '12-Month Seasonality (Median)' : 'Heatmap Mùa vụ 12 tháng (Trung vị)'}</strong>
+              <strong style="font-size:14px;">${isEn ? '12-Month Seasonality (Median)' : 'Heatmap Mùa vụ 12 tháng (Trung vị)'}${helpTipHtml('helpRadarSeason')}</strong>
               <span style="font-size:10.5px; color:var(--text-muted); font-weight:700;">${isEn ? 'Adjusted close' : 'Giá điều chỉnh cổ tức'}</span>
             </div>
             <div class="season-grid">${heatmapCellsHtml}</div>
