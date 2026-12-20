@@ -1619,6 +1619,74 @@
     }
     .radar-matrix-row:last-child { border-bottom: none; }
     .radar-matrix-row:active { background: var(--surface-2); border-radius: 10px; }
+
+    /* ===== LANDSCAPE & WIDE-SCREEN UX/UI OPTIMIZATION (iPhone 12 844x390 & Tablet/Desktop) ===== */
+    .app-shell {
+      padding-left: max(14px, env(safe-area-inset-left));
+      padding-right: max(14px, env(safe-area-inset-right));
+    }
+
+    @media (min-width: 600px) {
+      .app-shell {
+        max-width: 920px;
+        padding-left: max(20px, env(safe-area-inset-left));
+        padding-right: max(20px, env(safe-area-inset-right));
+      }
+      .bento-grid {
+        grid-template-columns: repeat(12, 1fr);
+      }
+      .span-hero { grid-column: span 7; }
+      .span-side { grid-column: span 5; }
+      .span-half { grid-column: span 6; }
+      .span-full { grid-column: span 12; }
+      .stock-list {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+      .stock-card { margin-bottom: 0; }
+      .season-grid {
+        grid-template-columns: repeat(6, 1fr);
+      }
+      .forecast-panel .form-grid {
+        grid-template-columns: 1fr 1fr 1.25fr;
+        align-items: end;
+      }
+      .forecast-panel .form-group.full {
+        grid-column: span 1;
+      }
+      .modal-sheet {
+        max-width: 640px;
+        margin: 0 auto;
+      }
+    }
+
+    @media (orientation: landscape) and (max-height: 520px) {
+      .app-shell {
+        padding-top: max(10px, env(safe-area-inset-top));
+        padding-bottom: calc(92px + env(safe-area-inset-bottom));
+      }
+      .topbar {
+        margin-bottom: 8px;
+      }
+      .topbar-left h1 {
+        font-size: 20px;
+      }
+      .topbar-sub {
+        margin-top: 1px;
+        font-size: 11.5px;
+      }
+      .bottom-nav-wrap {
+        bottom: max(6px, env(safe-area-inset-bottom));
+      }
+      .modal-sheet {
+        max-height: 92vh;
+        padding-top: 10px;
+      }
+      .market-chart-box {
+        height: 228px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -3284,11 +3352,19 @@
         };
       }
 
+      function getChartSvgWidth() {
+        const shell = document.querySelector('.app-shell');
+        const shellW = shell ? shell.clientWidth : window.innerWidth;
+        const cs = shell ? getComputedStyle(shell) : null;
+        const padX = cs ? (parseFloat(cs.paddingLeft) || 14) + (parseFloat(cs.paddingRight) || 14) : 28;
+        return Math.max(310, Math.min(860, Math.round(shellW - padX - 32)));
+      }
+
       function renderStockLineChartHTML(chartData) {
         const pts = chartData.points;
         if (!pts.length) return '';
 
-        const W = 360;
+        const W = getChartSvgWidth();
         const H = 205;
         const padL = 6;
         const padR = 58; // RIGHT-SIDE PRICE AXIS SPACE!
@@ -3410,7 +3486,7 @@
 
             ${hasEnoughDays ? `
             <div class="stock-chart-box" id="stock-chart-box">
-              <svg class="stock-chart-svg" id="stock-chart-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+              <svg class="stock-chart-svg" id="stock-chart-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">
                 <defs>
                   <linearGradient id="stockAreaGrad" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0%" stop-color="${strokeColor}" stop-opacity="0.28" />
@@ -3467,7 +3543,7 @@
         if (!box || !svg || !chartData.points.length) return;
 
         const pts = chartData.points;
-        const W = 360, H = 205, padL = 6, padR = 58, padT = 14, padB = 24;
+        const W = getChartSvgWidth(), H = 205, padL = 6, padR = 58, padT = 14, padB = 24;
         const plotW = W - padL - padR, plotH = H - padT - padB;
         const allVals = pts.map((p) => p.value);
         if (chartData.mode === 'PRICE' && chartData.referenceLine > 0) allVals.push(chartData.referenceLine);
@@ -4605,7 +4681,7 @@
         const fc = state.marketForecasts?.[sym] || null;
         const ev = evaluateForecast(sym);
 
-        const W = 360, H = 228;
+        const W = getChartSvgWidth(), H = 228;
         const padL = 6, padR = 56, padT = 14, padB = 22;
         const plotW = W - padL - padR;
         const plotH = H - padT - padB;
@@ -4778,7 +4854,7 @@
             </div>
 
             <div class="market-chart-box ${marketDrawTool !== 'inspect' ? 'drawing-active' : ''}" id="market-chart-box">
-              <svg class="market-chart-svg" id="market-chart-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+              <svg class="market-chart-svg" id="market-chart-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">
                 <defs>
                   <linearGradient id="mktAreaGrad" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0%" stop-color="${strokeColor}" stop-opacity="0.24" />
@@ -6287,6 +6363,20 @@
 
       function initEvents() {
         initSwipeNavigation();
+        let lastViewportW = window.innerWidth;
+        let resizeTimer = null;
+        const onViewportChange = () => {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(() => {
+            if (Math.abs(window.innerWidth - lastViewportW) > 16) {
+              lastViewportW = window.innerWidth;
+              if (currentTab === 'dashboard') renderDashboard();
+              else if (currentTab === 'market' && marketSubMode === 'chart') renderMarketTab();
+            }
+          }, 120);
+        };
+        window.addEventListener('resize', onViewportChange);
+        window.addEventListener('orientationchange', onViewportChange);
         document.querySelectorAll('[data-mmode]').forEach((btn) => {
           btn.onclick = () => setMarketSubMode(btn.getAttribute('data-mmode'));
         });
