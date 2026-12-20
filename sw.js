@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bentostock-shell-v29';
+const CACHE_NAME = 'bentostock-shell-v30';
 const SHELL_ASSETS = [
   './',
   './index.html',
