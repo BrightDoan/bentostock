@@ -2264,6 +2264,7 @@
           },
           marketDrawings: {},
           marketForecasts: {},
+          marketWatchlist: [],
           lastSyncDate: null,
           settings: {
             lang: 'vi',
@@ -2296,6 +2297,7 @@
         parsed.prices = parsed.prices || {};
         parsed.marketDrawings = parsed.marketDrawings || {};
         parsed.marketForecasts = parsed.marketForecasts || {};
+        parsed.marketWatchlist = Array.isArray(parsed.marketWatchlist) ? parsed.marketWatchlist : [];
         return parsed;
       }
 
@@ -4164,10 +4166,42 @@
         return vn30Histories[sym] || [];
       }
 
+      function getTrackedMarketSymbols() {
+        const set = new Set(VN30_SYMBOLS);
+        (state.marketWatchlist || []).forEach((s) => { if (s && s !== 'VN30') set.add(s.toUpperCase()); });
+        (state.lots || []).forEach((l) => { if (l.symbol && l.symbol !== 'VN30') set.add(l.symbol.toUpperCase()); });
+        Object.keys(state.marketForecasts || {}).forEach((s) => { if (s && s !== 'VN30') set.add(s.toUpperCase()); });
+        return [...set];
+      }
+
+      async function addCustomMarketSymbol(rawSym) {
+        const isEn = state.settings.lang === 'en';
+        const sym = String(rawSym || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+        if (!sym || sym.length < 2 || sym.length > 6) {
+          showToast(isEn ? 'Enter a valid ticker (e.g. DGC, PNJ, VCI)' : 'Nhập mã cổ phiếu hợp lệ (VD: DGC, PNJ, VCI)');
+          return;
+        }
+        if (sym !== 'VN30' && !VN30_SYMBOLS.includes(sym)) {
+          if (!Array.isArray(state.marketWatchlist)) state.marketWatchlist = [];
+          if (!state.marketWatchlist.includes(sym)) {
+            state.marketWatchlist.unshift(sym);
+            saveState();
+          }
+        }
+        marketSearchQuery = '';
+        marketSelectedSym = sym;
+        renderMarketTab();
+        await fetchVN30MarketData(true);
+        const el = document.getElementById('market-chart-card-wrap');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        showToast(isEn ? `Loaded ${sym} for analysis & forecast` : `Đã mở ${sym} để vẽ phân tích & dự báo`);
+      }
+
       async function fetchVN30MarketData(force = false) {
         if (vn30Loading) return;
         const now = Date.now();
-        if (!force && vn30LastFetchMs && (now - vn30LastFetchMs) < 25000 && Object.keys(vn30Quotes).length >= 25) {
+        const allSyms = getTrackedMarketSymbols();
+        if (!force && vn30LastFetchMs && (now - vn30LastFetchMs) < 25000 && Object.keys(vn30Quotes).length >= allSyms.length) {
           await fetchMarketSymbolHistory(marketSelectedSym, false);
           updateMarketAlertBadge(false);
           if (currentTab === 'market') renderMarketTab();
@@ -4175,9 +4209,9 @@
         }
         vn30Loading = true;
         try {
-          // 1) Batch fetch all 30 VN30 live/last quotes from VPS in 1 single request
+          // 1) Batch fetch all 30 VN30 + custom watchlist + portfolio quotes from VPS in 1 request
           try {
-            const r = await fetch(`https://bgapidatafeed.vps.com.vn/getliststockdata/${VN30_SYMBOLS.join(',')}`, { cache: 'no-store' });
+            const r = await fetch(`https://bgapidatafeed.vps.com.vn/getliststockdata/${allSyms.join(',')}`, { cache: 'no-store' });
             if (r.ok) {
               const arr = await r.json();
               if (Array.isArray(arr)) {
@@ -4464,8 +4498,17 @@
           forecast: isEn ? 'Tap or drag target price on chart to draw forecast arrow' : 'Chạm hoặc kéo đến giá mục tiêu để vẽ mũi tên dự báo'
         }[marketDrawTool];
 
+        const quickStripSyms = ['VN30', ...getTrackedMarketSymbols()];
         wrap.innerHTML = `
           <div class="bento-card bento-surface" style="margin-bottom:10px;">
+            <div class="scope-strip" style="margin-bottom:9px; padding-bottom:2px;">
+              <button class="pill-chip" id="btn-add-custom-sym" style="border-style:dashed; color:#5154D6; border-color:#5154D6;">+ ${isEn ? 'Any Stock' : 'Mã khác'}</button>
+              ${quickStripSyms.map((s) => {
+                const sEv = evaluateForecast(s);
+                const dot = sEv?.status === 'DEVIATED' ? ' ⚠' : (sEv ? (sEv.fc.direction === 'UP' ? ' ↗' : ' ↘') : '');
+                return `<button class="pill-chip ${sym === s ? 'active' : ''}" data-qpick="${s}">${s}${dot}</button>`;
+              }).join('')}
+            </div>
             <div class="chart-top-row" style="margin-bottom:4px;">
               <div style="display:flex; align-items:center; gap:7px; min-width:0;">
                 <span class="vn30-sym-badge" style="${getSymbolColor(sym)}">${sym}</span>
@@ -4559,7 +4602,17 @@
             </div>
           </div>`;
 
-        // Bind timeframe & tool buttons
+        // Bind quick ticker strip, timeframe & tool buttons
+        wrap.querySelectorAll('[data-qpick]').forEach((btn) => {
+          btn.onclick = () => selectMarketSymbol(btn.getAttribute('data-qpick'), false);
+        });
+        const addCustomBtn = document.getElementById('btn-add-custom-sym');
+        if (addCustomBtn) {
+          addCustomBtn.onclick = () => {
+            const val = prompt(isEn ? 'Enter any VN stock ticker (HOSE/HNX/UPCOM), e.g. DGC, PNJ, VCI:' : 'Nhập mã cổ phiếu bất kỳ (HOSE/HNX/UPCOM), VD: DGC, PNJ, VCI:');
+            if (val) addCustomMarketSymbol(val);
+          };
+        }
         wrap.querySelectorAll('[data-mtf]').forEach((btn) => {
           btn.onclick = () => { marketTimeframe = btn.getAttribute('data-mtf'); renderMarketChartCard(wrap); };
         });
@@ -4756,12 +4809,14 @@
 
       function renderVN30Board(wrap) {
         const isEn = state.settings.lang === 'en';
-        const qStr = marketSearchQuery.trim().toUpperCase();
-        const rows = VN30_SYMBOLS.map((sym) => {
+        const qStr = marketSearchQuery.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+        const allSyms = getTrackedMarketSymbols();
+        const rows = allSyms.map((sym) => {
           const q = vn30Quotes[sym] || { price: 0, changePct: 0, vol: 0 };
           const ev = evaluateForecast(sym);
           const hasDraw = (state.marketDrawings?.[sym]?.length || 0) > 0;
-          return { sym, q, ev, hasDraw };
+          const isExtra = !VN30_SYMBOLS.includes(sym);
+          return { sym, q, ev, hasDraw, isExtra };
         }).filter((r) => {
           if (qStr && !r.sym.includes(qStr)) return false;
           if (marketBoardFilter === 'FORECAST') return !!r.ev || r.hasDraw;
@@ -4776,20 +4831,25 @@
 
         const fcCount = Object.keys(state.marketForecasts || {}).length;
         const devCount = getAllDeviatedForecasts().length;
+        const canAddSearched = qStr.length >= 2 && qStr.length <= 6 && !allSyms.includes(qStr) && qStr !== 'VN30';
 
         wrap.innerHTML = `
           <div class="bento-card bento-surface">
             <div class="vn30-board-header">
-              <strong style="font-size:14.5px;">${isEn ? 'VN30 Price Board' : 'Bảng giá VN30 (30 mã)'}</strong>
-              <input id="vn30-search-inp" class="vn30-search" type="search" value="${escapeHTML(marketSearchQuery)}" placeholder="${isEn ? 'Search...' : 'Tìm mã...'}" />
+              <strong style="font-size:14.5px;">${isEn ? `VN30 & Watchlist (${allSyms.length})` : `Bảng giá VN30 & Mã lẻ (${allSyms.length})`}</strong>
+              <input id="vn30-search-inp" class="vn30-search" type="search" value="${escapeHTML(marketSearchQuery)}" placeholder="${isEn ? 'Find / add...' : 'Tìm / thêm mã...'}" />
             </div>
             <div class="scope-strip" style="margin-bottom:8px;">
-              <button class="pill-chip ${marketBoardFilter === 'ALL' ? 'active' : ''}" data-mflt="ALL">${isEn ? 'All (30)' : 'Tất cả (30)'}</button>
+              <button class="pill-chip ${marketBoardFilter === 'ALL' ? 'active' : ''}" data-mflt="ALL">${isEn ? `All (${allSyms.length})` : `Tất cả (${allSyms.length})`}</button>
               <button class="pill-chip ${marketBoardFilter === 'FORECAST' ? 'active' : ''}" data-mflt="FORECAST">${isEn ? `Watched (${fcCount})` : `Dự báo (${fcCount})`}</button>
               ${devCount > 0 ? `<button class="pill-chip ${marketBoardFilter === 'DEVIATED' ? 'active' : ''}" data-mflt="DEVIATED" style="color:var(--neg); border-color:var(--neg);">⚠ ${isEn ? `Off-track (${devCount})` : `Lệch (${devCount})`}</button>` : ''}
               <button class="pill-chip ${marketBoardFilter === 'GAIN' ? 'active' : ''}" data-mflt="GAIN">${isEn ? 'Gainers' : 'Tăng mạnh'}</button>
               <button class="pill-chip ${marketBoardFilter === 'LOSS' ? 'active' : ''}" data-mflt="LOSS">${isEn ? 'Losers' : 'Giảm mạnh'}</button>
             </div>
+            ${canAddSearched ? `
+              <button type="button" class="btn-secondary" id="btn-add-searched-sym" style="width:100%; margin-bottom:8px; color:#5154D6; border-color:#5154D6;">
+                + ${isEn ? `Add & chart ${qStr} (HOSE/HNX/UPCOM)` : `Thêm & vẽ phân tích mã ${qStr}`}
+              </button>` : ''}
             <div class="vn30-table-head">
               <span>${isEn ? 'Ticker' : 'Mã CP'}</span>
               <span style="text-align:right;">${isEn ? 'Price' : 'Giá khớp'}</span>
@@ -4808,12 +4868,13 @@
                     <div class="vn30-sym-cell">
                       <span class="vn30-sym-badge" style="${getSymbolColor(r.sym)}">${r.sym}</span>
                       ${r.hasDraw ? '<span style="font-size:10px; color:#5154D6;">✎</span>' : ''}
+                      ${r.isExtra ? '<span style="font-size:9.5px; color:var(--text-muted); font-weight:700;">+</span>' : ''}
                     </div>
                     <div class="num" style="text-align:right; font-weight:700; font-size:13px;">${r.q.price > 0 ? fmtMarketPrice(r.sym, r.q.price) : '—'}</div>
                     <div style="text-align:right;"><span class="vn30-chg-pill ${chgCls} num">${r.q.price > 0 ? fmtPct(r.q.changePct) : '—'}</span></div>
                     <div class="vn30-fc-mini">${rightMeta}</div>
                   </div>`;
-              }).join('') : `<div style="text-align:center; padding:18px; font-size:12.5px; color:var(--text-muted);">${isEn ? 'No matching VN30 tickers' : 'Không có mã VN30 phù hợp'}</div>`}
+              }).join('') : `<div style="text-align:center; padding:18px; font-size:12.5px; color:var(--text-muted);">${isEn ? 'No matching tickers — tap above to add' : 'Chưa có mã này — bấm nút trên để thêm & vẽ phân tích'}</div>`}
             </div>
           </div>`;
 
@@ -4827,6 +4888,8 @@
             if (nextInp) { nextInp.focus(); try { nextInp.setSelectionRange(pos, pos); } catch (err) {} }
           };
         }
+        const addSearchedBtn = document.getElementById('btn-add-searched-sym');
+        if (addSearchedBtn) addSearchedBtn.onclick = () => addCustomMarketSymbol(qStr);
         wrap.querySelectorAll('[data-mflt]').forEach((btn) => {
           btn.onclick = () => { marketBoardFilter = btn.getAttribute('data-mflt'); renderVN30Board(wrap); };
         });
