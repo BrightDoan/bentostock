@@ -1156,6 +1156,270 @@
       font-weight: 700;
       cursor: pointer;
     }
+
+    /* ===== TAB 5: VN30 MARKET & FORECAST DRAWING STUDIO ===== */
+    .nav-btn .nav-alert-dot {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--neg);
+      border: 1.5px solid var(--nav-bg);
+      display: none;
+      animation: pulse 1.1s infinite;
+    }
+    .nav-btn .nav-alert-dot.show { display: block; }
+
+    .deviation-alert-card {
+      background: rgba(239, 68, 68, 0.11);
+      border: 1.5px solid rgba(239, 68, 68, 0.42);
+      border-radius: var(--radius-lg);
+      padding: 11px 13px;
+      margin-bottom: 10px;
+    }
+    .deviation-alert-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--neg);
+      margin-bottom: 7px;
+    }
+    .deviation-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .deviation-chip {
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: var(--radius-pill);
+      padding: 5px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: inherit;
+    }
+    .deviation-chip:active { transform: scale(0.94); }
+
+    .vn30-hero-card {
+      background: var(--card-hero-bg);
+      color: var(--card-hero-fg);
+      border-radius: var(--radius-xl);
+      padding: 15px 16px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow-card);
+    }
+    .vn30-hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .vn30-index-val {
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.05;
+      margin: 4px 0 2px;
+    }
+    .vn30-breadth-bar {
+      display: flex;
+      height: 7px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.16);
+      margin: 10px 0 6px;
+      gap: 2px;
+    }
+    .vn30-breadth-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      opacity: 0.9;
+    }
+
+    .draw-toolbar {
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 2px 0 8px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .draw-toolbar::-webkit-scrollbar { display: none; }
+    .draw-tool-btn {
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: var(--radius-pill);
+      padding: 6px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: inherit;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+    .draw-tool-btn.active {
+      background: #5154D6;
+      color: #FFFFFF;
+      border-color: #5154D6;
+    }
+    .draw-tool-btn.danger { color: var(--neg); }
+    .draw-tool-btn:active { transform: scale(0.93); }
+
+    .market-chart-box {
+      position: relative;
+      width: 100%;
+      height: 228px;
+      border-radius: var(--radius-md);
+      background: var(--surface-2);
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .market-chart-box.drawing-active {
+      touch-action: none;
+      cursor: crosshair;
+      box-shadow: inset 0 0 0 1.5px #5154D6;
+    }
+    .market-chart-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .forecast-panel {
+      margin-top: 10px;
+      padding: 11px 12px;
+      border-radius: var(--radius-md);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .forecast-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .forecast-status-pill.on-track { background: rgba(16, 94, 98, 0.16); color: var(--pos); }
+    .forecast-status-pill.hit { background: rgba(228, 255, 42, 0.32); color: #0F1419; }
+    [data-theme="dark"] .forecast-status-pill.hit { background: rgba(228, 255, 42, 0.22); color: #E4FF2A; }
+    .forecast-status-pill.deviated { background: rgba(239, 68, 68, 0.16); color: var(--neg); }
+
+    .forecast-dir-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin: 8px 0;
+    }
+    .forecast-dir-btn {
+      height: 36px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .forecast-dir-btn.active-up { background: var(--pos); color: #FFFFFF; border-color: var(--pos); }
+    .forecast-dir-btn.active-down { background: var(--neg); color: #FFFFFF; border-color: var(--neg); }
+
+    .vn30-board-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .vn30-search {
+      width: 126px;
+      height: 32px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 0 11px;
+      font-size: 12.5px;
+      font-family: inherit;
+      outline: none;
+    }
+    .vn30-search:focus { border-color: #5154D6; }
+
+    .vn30-table-head {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr 0.78fr 0.82fr;
+      padding: 6px 8px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+    }
+    .vn30-row {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr 0.78fr 0.82fr;
+      align-items: center;
+      padding: 9px 8px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 0.14s ease;
+    }
+    .vn30-row:last-child { border-bottom: none; }
+    .vn30-row:active { background: var(--surface-2); }
+    .vn30-row.selected-row {
+      background: rgba(81, 84, 214, 0.10);
+      border-radius: 10px;
+    }
+    .vn30-sym-cell {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+    .vn30-sym-badge {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+    .vn30-chg-pill {
+      display: inline-block;
+      padding: 3px 6px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 800;
+      text-align: right;
+    }
+    .vn30-chg-pill.pos { background: rgba(16, 94, 98, 0.14); color: var(--pos); }
+    .vn30-chg-pill.neg { background: rgba(239, 68, 68, 0.13); color: var(--neg); }
+    .vn30-chg-pill.flat { background: var(--surface-2); color: var(--text-muted); }
+    .vn30-fc-mini {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-align: right;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
   </style>
 </head>
 <body>
@@ -1453,6 +1717,14 @@
         </div>
       </div>
     </section>
+
+    <!-- TAB 5: VN30 MARKET WATCH, DRAWING & REAL-TIME FORECAST ALERTS -->
+    <section id="view-market" class="view-section">
+      <div id="market-alerts-wrap"></div>
+      <div id="vn30-hero-wrap"></div>
+      <div id="market-chart-card-wrap"></div>
+      <div id="vn30-board-wrap"></div>
+    </section>
   </div>
 
   <!-- STOCK DETAIL MODAL -->
@@ -1478,6 +1750,10 @@
       </button>
       <button class="nav-btn" data-tab="settings" aria-label="Settings">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+      </button>
+      <button class="nav-btn" data-tab="market" aria-label="VN30 Market">
+        <svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 7-7"/><path d="M14 8h6v6"/></svg>
+        <span class="nav-alert-dot" id="nav-market-alert-dot"></span>
       </button>
     </div>
   </nav>
@@ -1986,6 +2262,8 @@
             VCB: { price: 46700, refPrice: 47000, changePct: -0.64, updatedAt: new Date().toISOString(), source: 'Sample', history: [] },
             MWG: { price: 69300, refPrice: 68800, changePct: 0.73, updatedAt: new Date().toISOString(), source: 'Sample', history: [] }
           },
+          marketDrawings: {},
+          marketForecasts: {},
           lastSyncDate: null,
           settings: {
             lang: 'vi',
@@ -2016,6 +2294,8 @@
         parsed.sells = Array.isArray(parsed.sells) ? parsed.sells : [];
         parsed.dividends = Array.isArray(parsed.dividends) ? parsed.dividends : [];
         parsed.prices = parsed.prices || {};
+        parsed.marketDrawings = parsed.marketDrawings || {};
+        parsed.marketForecasts = parsed.marketForecasts || {};
         return parsed;
       }
 
@@ -3745,7 +4025,817 @@
         document.getElementById('meta-theme-color').setAttribute('content', theme === 'dark' ? '#0A0B0E' : '#FFFFFF');
       }
 
-      const TABS = ['dashboard', 'portfolio', 'add', 'settings'];
+      // ===== TAB 5: VN30 MARKET WATCH, DRAWING STUDIO & REAL-TIME FORECAST ALERTS =====
+      const VN30_SYMBOLS = [
+        'ACB','BCM','BID','BVH','CTG','FPT','GAS','GVR','HDB','HPG',
+        'LPB','MBB','MSN','MWG','PLX','SAB','SHB','SSB','SSI','STB',
+        'TCB','TPB','VCB','VHM','VIB','VIC','VJC','VNM','VPB','VRE'
+      ];
+      let vn30Quotes = {};       // { sym: { price, refPrice, changePct, high, low, vol, source } }
+      let vn30Histories = {};    // { sym: [{ date, close }] }
+      let vn30LastFetchMs = 0;
+      let vn30Loading = false;
+      let marketSelectedSym = 'VN30';
+      let marketTimeframe = '3M'; // '1M' | '3M' | '6M' | '1Y'
+      let marketDrawTool = 'inspect'; // 'inspect' | 'trend' | 'hline' | 'forecast'
+      let marketShowMA20 = true;
+      let marketBoardFilter = 'ALL'; // 'ALL' | 'FORECAST' | 'DEVIATED' | 'GAIN' | 'LOSS'
+      let marketSearchQuery = '';
+      let alertedDeviationKeys = new Set();
+      let marketPollTimer = null;
+
+      function isIndexSym(sym) { return sym === 'VN30'; }
+      function fmtMarketPrice(sym, val) {
+        if (val === null || val === undefined || !isFinite(val) || val <= 0) return '—';
+        if (isIndexSym(sym)) return Number(val).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        return Math.round(val).toLocaleString('vi-VN');
+      }
+      function fmtMarketAxis(sym, val) {
+        if (!isFinite(val)) return '';
+        if (isIndexSym(sym)) return Math.round(val).toString();
+        return `${(val / 1000).toFixed(1)}k`;
+      }
+      function fmtVolCompact(vol) {
+        if (!vol || !isFinite(vol)) return '—';
+        if (vol >= 1e6) return `${(vol / 1e6).toFixed(1)}M`;
+        if (vol >= 1e3) return `${(vol / 1e3).toFixed(0)}k`;
+        return String(Math.round(vol));
+      }
+      function parseMarketInputPrice(sym, raw) {
+        const n = parseFloat(raw);
+        if (!isFinite(n) || n <= 0) return 0;
+        if (isIndexSym(sym)) return Number(n.toFixed(2));
+        return n < 1000 ? Math.round(n * 1000) : Math.round(n);
+      }
+
+      function getMarketPrice(sym) {
+        if (vn30Quotes[sym]?.price > 0) return vn30Quotes[sym].price;
+        if (state.prices[sym]?.price > 0) return state.prices[sym].price;
+        const h = vn30Histories[sym];
+        if (h && h.length) return h[h.length - 1].close;
+        return 0;
+      }
+
+      function evaluateForecast(sym) {
+        const fc = state.marketForecasts?.[sym];
+        if (!fc) return null;
+        const cur = getMarketPrice(sym);
+        if (!cur || !fc.entryPrice) return null;
+        const movePct = ((cur - fc.entryPrice) / fc.entryPrice) * 100;
+        let status = 'ON_TRACK';
+        let deviationPct = 0;
+        if (fc.direction === 'UP') {
+          if (fc.targetPrice > 0 && cur >= fc.targetPrice) status = 'TARGET_HIT';
+          else if (fc.invalidationPrice > 0 && cur <= fc.invalidationPrice) {
+            status = 'DEVIATED';
+            deviationPct = ((cur - fc.entryPrice) / fc.entryPrice) * 100;
+          }
+        } else {
+          if (fc.targetPrice > 0 && cur <= fc.targetPrice) status = 'TARGET_HIT';
+          else if (fc.invalidationPrice > 0 && cur >= fc.invalidationPrice) {
+            status = 'DEVIATED';
+            deviationPct = ((cur - fc.entryPrice) / fc.entryPrice) * 100;
+          }
+        }
+        return { sym, fc, cur, movePct, status, deviationPct };
+      }
+
+      function getAllDeviatedForecasts() {
+        const list = [];
+        Object.keys(state.marketForecasts || {}).forEach((sym) => {
+          const ev = evaluateForecast(sym);
+          if (ev && ev.status === 'DEVIATED') list.push(ev);
+        });
+        return list;
+      }
+
+      function updateMarketAlertBadge(notifyNew = false) {
+        const deviated = getAllDeviatedForecasts();
+        const dot = document.getElementById('nav-market-alert-dot');
+        if (dot) dot.classList.toggle('show', deviated.length > 0);
+        if (notifyNew && deviated.length > 0) {
+          const isEn = state.settings.lang === 'en';
+          const fresh = deviated.filter((d) => !alertedDeviationKeys.has(`${d.sym}:${d.fc.createdAt}`));
+          if (fresh.length > 0) {
+            fresh.forEach((d) => alertedDeviationKeys.add(`${d.sym}:${d.fc.createdAt}`));
+            const first = fresh[0];
+            const dirTxt = first.fc.direction === 'UP' ? (isEn ? 'Bullish' : 'Tăng') : (isEn ? 'Bearish' : 'Giảm');
+            const msg = isEn
+              ? `⚠ Forecast Alert: ${first.sym} moved off-track vs ${dirTxt} forecast (${fmtPct(first.movePct)})!`
+              : `⚠ Cảnh báo lệch hướng: ${first.sym} đang đi ngược dự báo ${dirTxt} (${fmtPct(first.movePct)})!`;
+            showToast(msg, 4800);
+          }
+        }
+      }
+
+      async function fetchMarketSymbolHistory(sym, force = false) {
+        if (!force && vn30Histories[sym] && vn30Histories[sym].length > 10) return vn30Histories[sym];
+        const nowSec = Math.floor(Date.now() / 1000);
+        const fromSec = nowSec - 375 * 86400;
+        try {
+          const r = await fetch(`https://dchart-api.vndirect.com.vn/dchart/history?resolution=D&symbol=${encodeURIComponent(sym)}&from=${fromSec}&to=${nowSec}`, { cache: 'no-store' });
+          if (!r.ok) return vn30Histories[sym] || [];
+          const data = await r.json();
+          if (Array.isArray(data.t) && Array.isArray(data.c) && data.c.length > 0) {
+            const mult = isIndexSym(sym) ? 1 : 1000;
+            const hist = data.t.map((ts, idx) => {
+              const d = new Date(ts * 1000);
+              const rawC = Number(data.c[idx]);
+              return {
+                date: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`,
+                close: isIndexSym(sym) ? Number(rawC.toFixed(2)) : Math.round(rawC * mult)
+              };
+            });
+            vn30Histories[sym] = hist;
+            if (isIndexSym(sym)) {
+              const last = hist[hist.length - 1].close;
+              const prev = hist.length > 1 ? hist[hist.length - 2].close : last;
+              vn30Quotes.VN30 = {
+                price: last,
+                refPrice: prev,
+                changePct: prev > 0 ? ((last - prev) / prev) * 100 : 0,
+                changePts: Number((last - prev).toFixed(2)),
+                source: 'VNDirect'
+              };
+            }
+            return hist;
+          }
+        } catch (e) {}
+        return vn30Histories[sym] || [];
+      }
+
+      async function fetchVN30MarketData(force = false) {
+        if (vn30Loading) return;
+        const now = Date.now();
+        if (!force && vn30LastFetchMs && (now - vn30LastFetchMs) < 25000 && Object.keys(vn30Quotes).length >= 25) {
+          await fetchMarketSymbolHistory(marketSelectedSym, false);
+          updateMarketAlertBadge(false);
+          if (currentTab === 'market') renderMarketTab();
+          return;
+        }
+        vn30Loading = true;
+        try {
+          // 1) Batch fetch all 30 VN30 live/last quotes from VPS in 1 single request
+          try {
+            const r = await fetch(`https://bgapidatafeed.vps.com.vn/getliststockdata/${VN30_SYMBOLS.join(',')}`, { cache: 'no-store' });
+            if (r.ok) {
+              const arr = await r.json();
+              if (Array.isArray(arr)) {
+                arr.forEach((item) => {
+                  const sym = (item.sym || '').toUpperCase();
+                  if (!sym) return;
+                  const last = Math.round(Number(item.lastPrice || item.r || 0) * 1000);
+                  const ref = Math.round(Number(item.r || last / 1000) * 1000);
+                  const high = Math.round(Number(item.highPrice || 0) * 1000);
+                  const low = Math.round(Number(item.lowPrice || 0) * 1000);
+                  const vol = Number(item.lot || 0) * 10;
+                  if (last > 0) {
+                    vn30Quotes[sym] = {
+                      price: last,
+                      refPrice: ref,
+                      changePct: ref > 0 ? ((last - ref) / ref) * 100 : 0,
+                      high,
+                      low,
+                      vol,
+                      source: 'VPS'
+                    };
+                  }
+                });
+              }
+            }
+          } catch (e) {}
+
+          // 2) Fetch VN30 index history + selected symbol history in parallel
+          const histTasks = [fetchMarketSymbolHistory('VN30', force)];
+          if (marketSelectedSym !== 'VN30') histTasks.push(fetchMarketSymbolHistory(marketSelectedSym, force));
+          await Promise.all(histTasks);
+
+          vn30LastFetchMs = Date.now();
+          updateMarketAlertBadge(true);
+        } finally {
+          vn30Loading = false;
+          if (currentTab === 'market') renderMarketTab();
+        }
+      }
+
+      function renderMarketTab() {
+        const isEn = state.settings.lang === 'en';
+        const alertsWrap = document.getElementById('market-alerts-wrap');
+        const heroWrap = document.getElementById('vn30-hero-wrap');
+        const chartWrap = document.getElementById('market-chart-card-wrap');
+        const boardWrap = document.getElementById('vn30-board-wrap');
+        if (!alertsWrap || !heroWrap || !chartWrap || !boardWrap) return;
+
+        // 1) REAL-TIME FORECAST DEVIATION ALERTS
+        const deviated = getAllDeviatedForecasts();
+        updateMarketAlertBadge(false);
+        if (deviated.length > 0) {
+          alertsWrap.innerHTML = `
+            <div class="deviation-alert-card">
+              <div class="deviation-alert-head">
+                <span>⚠ ${isEn ? `Real-time Forecast Deviation (${deviated.length})` : `Cảnh báo lệch hướng dự báo (${deviated.length})`}</span>
+                <span style="font-size:11px; opacity:0.85;">${isVNMarketOpen() ? 'LIVE' : (isEn ? 'Close' : 'Phiên gần nhất')}</span>
+              </div>
+              <div class="deviation-chip-row">
+                ${deviated.map((d) => {
+                  const dirArrow = d.fc.direction === 'UP' ? '↗' : '↘';
+                  return `<button class="deviation-chip" data-pick-market="${d.sym}">
+                    <strong>${d.sym}</strong>
+                    <span class="num text-neg">${fmtPct(d.movePct)}</span>
+                    <span style="font-size:10.5px; color:var(--text-muted);">${isEn ? 'vs' : 'ngược'} ${dirArrow}</span>
+                  </button>`;
+                }).join('')}
+              </div>
+            </div>`;
+        } else {
+          alertsWrap.innerHTML = '';
+        }
+
+        // 2) VN30 INDEX HERO + LIVE BREADTH
+        const idxQ = vn30Quotes.VN30 || { price: 0, refPrice: 0, changePct: 0, changePts: 0 };
+        let adv = 0, flat = 0, dec = 0;
+        VN30_SYMBOLS.forEach((s) => {
+          const q = vn30Quotes[s];
+          if (!q) return;
+          if (q.changePct > 0.01) adv++;
+          else if (q.changePct < -0.01) dec++;
+          else flat++;
+        });
+        const totalBreadth = Math.max(1, adv + flat + dec);
+        const idxSign = idxQ.changePts >= 0 ? '+' : '';
+        heroWrap.innerHTML = `
+          <div class="vn30-hero-card">
+            <div class="vn30-hero-top">
+              <div>
+                <span class="card-tag" style="border-color:rgba(255,255,255,0.45);">${isEn ? 'VN30 Index Overview' : 'Chỉ số VN30 Tổng'}</span>
+                <div class="vn30-index-val num">${idxQ.price > 0 ? fmtMarketPrice('VN30', idxQ.price) : (vn30Loading ? '...' : '—')}</div>
+                <div class="num" style="font-size:12.5px; font-weight:700; opacity:0.92;">
+                  ${idxQ.price > 0 ? `${idxSign}${idxQ.changePts.toFixed(2)} (${fmtPct(idxQ.changePct)})` : (isEn ? 'Syncing VN30...' : 'Đang đồng bộ VN30...')}
+                </div>
+              </div>
+              <button class="pill-chip ${marketSelectedSym === 'VN30' ? 'active' : ''}" id="btn-select-vn30-idx" style="background:rgba(255,255,255,0.18); color:#FFFFFF; border-color:rgba(255,255,255,0.35);">
+                ${isEn ? 'Chart VN30' : 'Vẽ VN30'}
+              </button>
+            </div>
+            <div class="vn30-breadth-bar">
+              <div style="width:${(adv / totalBreadth) * 100}%; background:#E4FF2A;"></div>
+              <div style="width:${(flat / totalBreadth) * 100}%; background:rgba(255,255,255,0.55);"></div>
+              <div style="width:${(dec / totalBreadth) * 100}%; background:#FCA5A5;"></div>
+            </div>
+            <div class="vn30-breadth-meta num">
+              <span>▲ ${adv} ${isEn ? 'Up' : 'Tăng'}</span>
+              <span>■ ${flat} ${isEn ? 'Ref' : 'Tham chiếu'}</span>
+              <span>▼ ${dec} ${isEn ? 'Down' : 'Giảm'}</span>
+            </div>
+          </div>`;
+
+        // 3) INTERACTIVE DRAWING & FORECAST CHART CARD
+        renderMarketChartCard(chartWrap);
+
+        // 4) VN30 30-STOCK PRICE BOARD
+        renderVN30Board(boardWrap);
+
+        // Wire alert chip & VN30 hero button clicks
+        alertsWrap.querySelectorAll('[data-pick-market]').forEach((btn) => {
+          btn.onclick = () => selectMarketSymbol(btn.getAttribute('data-pick-market'), true);
+        });
+        const vn30Btn = document.getElementById('btn-select-vn30-idx');
+        if (vn30Btn) vn30Btn.onclick = () => selectMarketSymbol('VN30', true);
+      }
+
+      async function selectMarketSymbol(sym, scrollToChart = false) {
+        marketSelectedSym = sym;
+        renderMarketTab();
+        await fetchMarketSymbolHistory(sym, false);
+        if (currentTab === 'market') renderMarketTab();
+        if (scrollToChart) {
+          const el = document.getElementById('market-chart-card-wrap');
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      function renderMarketChartCard(wrap) {
+        const isEn = state.settings.lang === 'en';
+        const sym = marketSelectedSym;
+        const tfDays = { '1M': 32, '3M': 95, '6M': 185, '1Y': 366 }[marketTimeframe] || 95;
+        const cutoff = daysOffsetISO(tfDays);
+        const rawHist = (vn30Histories[sym] || []).filter((p) => p.date >= cutoff);
+        const curPrice = getMarketPrice(sym);
+        const q = vn30Quotes[sym] || {};
+
+        let pts = rawHist.map((p) => ({ date: p.date, close: p.close }));
+        const today = todayISO();
+        if (curPrice > 0) {
+          if (!pts.length) pts = [{ date: today, close: curPrice }];
+          else if (pts[pts.length - 1].date !== today) pts.push({ date: today, close: curPrice });
+          else pts[pts.length - 1].close = curPrice;
+        }
+
+        const drawings = state.marketDrawings?.[sym] || [];
+        const fc = state.marketForecasts?.[sym] || null;
+        const ev = evaluateForecast(sym);
+
+        const W = 360, H = 228;
+        const padL = 6, padR = 56, padT = 14, padB = 22;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+        const histW = plotW * 0.78; // Left 78% history, right 22% future forecast zone!
+        const futStartX = padL + histW;
+
+        const allVals = pts.map((p) => p.close);
+        drawings.forEach((d) => {
+          if (d.type === 'hline' && d.price > 0) allVals.push(d.price);
+          if (d.type === 'trend') { if (d.p1 > 0) allVals.push(d.p1); if (d.p2 > 0) allVals.push(d.p2); }
+        });
+        if (fc) {
+          if (fc.targetPrice > 0) allVals.push(fc.targetPrice);
+          if (fc.invalidationPrice > 0) allVals.push(fc.invalidationPrice);
+        }
+        let minV = allVals.length ? Math.min(...allVals) : 0;
+        let maxV = allVals.length ? Math.max(...allVals) : 100;
+        const padV = Math.max((maxV - minV) * 0.14, maxV * 0.03, 1);
+        minV = Math.max(0, minV - padV);
+        maxV = maxV + padV;
+        const rangeV = Math.max(maxV - minV, 1);
+
+        const xOfHist = (i) => pts.length <= 1 ? padL + histW : padL + (i / (pts.length - 1)) * histW;
+        const yOf = (v) => padT + plotH - ((v - minV) / rangeV) * plotH;
+        const priceOfY = (y) => {
+          const raw = minV + ((padT + plotH - y) / plotH) * rangeV;
+          return isIndexSym(sym) ? Number(Math.max(1, raw).toFixed(2)) : Math.max(100, Math.round(raw / 50) * 50);
+        };
+
+        const isUp = (q.changePct || 0) >= 0;
+        const strokeColor = isUp ? 'var(--line-pos)' : 'var(--line-neg)';
+        const linePath = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${xOfHist(i).toFixed(1)},${yOf(p.close).toFixed(1)}`).join(' ');
+        const areaPath = pts.length > 1
+          ? `${linePath} L${xOfHist(pts.length - 1).toFixed(1)},${(padT + plotH).toFixed(1)} L${xOfHist(0).toFixed(1)},${(padT + plotH).toFixed(1)} Z`
+          : '';
+
+        // Optional MA20 overlay
+        let ma20Path = '';
+        if (marketShowMA20 && pts.length >= 20) {
+          const maPts = [];
+          for (let i = 19; i < pts.length; i++) {
+            let sum = 0;
+            for (let j = i - 19; j <= i; j++) sum += pts[j].close;
+            maPts.push(`${maPts.length === 0 ? 'M' : 'L'}${xOfHist(i).toFixed(1)},${yOf(sum / 20).toFixed(1)}`);
+          }
+          ma20Path = maPts.join(' ');
+        }
+
+        const lastPt = pts[pts.length - 1] || { date: today, close: curPrice };
+        const lastY = yOf(lastPt.close);
+        const pillY = Math.max(padT + 9, Math.min(padT + plotH - 9, lastY));
+
+        const ticks = [0, 0.33, 0.66, 1].map((f) => minV + f * rangeV);
+        const gridHtml = ticks.map((val) => {
+          const yNum = yOf(val);
+          const hide = Math.abs(yNum - pillY) < 16;
+          return `<line x1="${padL}" y1="${yNum.toFixed(1)}" x2="${W - padR}" y2="${yNum.toFixed(1)}" stroke="var(--grid-line)" stroke-width="1" />
+            ${hide ? '' : `<text x="${W - padR + 5}" y="${(yNum + 3.5).toFixed(1)}" fill="var(--text-muted)" font-size="10" font-weight="600" class="num">${fmtMarketAxis(sym, val)}</text>`}`;
+        }).join('');
+
+        // Render saved drawings (trendlines & horizontal levels)
+        const drawingsHtml = drawings.map((d) => {
+          if (d.type === 'hline') {
+            const y = yOf(d.price).toFixed(1);
+            return `<g>
+              <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#5154D6" stroke-width="1.5" stroke-dasharray="5 3" />
+              <rect x="${W - padR + 3}" y="${(Number(y) - 8).toFixed(1)}" width="${padR - 5}" height="16" rx="5" fill="#5154D6" />
+              <text x="${W - padR + 6}" y="${(Number(y) + 3).toFixed(1)}" fill="#FFFFFF" font-size="9.5" font-weight="700" class="num">${fmtMarketAxis(sym, d.price)}</text>
+            </g>`;
+          }
+          if (d.type === 'trend') {
+            const x1 = (padL + d.x1Ratio * plotW).toFixed(1);
+            const y1 = yOf(d.p1).toFixed(1);
+            const x2 = (padL + d.x2Ratio * plotW).toFixed(1);
+            const y2 = yOf(d.p2).toFixed(1);
+            return `<g>
+              <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#5154D6" stroke-width="2" stroke-linecap="round" />
+              <circle cx="${x1}" cy="${y1}" r="3.2" fill="#5154D6" stroke="var(--bg)" stroke-width="1.4" />
+              <circle cx="${x2}" cy="${y2}" r="3.2" fill="#5154D6" stroke="var(--bg)" stroke-width="1.4" />
+            </g>`;
+          }
+          return '';
+        }).join('');
+
+        // Render saved Forecast Arrow + Red Dashed Invalidation Alert Line
+        let forecastSvgHtml = '';
+        if (fc && fc.targetPrice > 0) {
+          const startX = futStartX;
+          const startY = yOf(curPrice || fc.entryPrice);
+          const endX = W - padR - 6;
+          const endY = yOf(fc.targetPrice);
+          const fcColor = fc.direction === 'UP' ? '#105E62' : '#EF4444';
+          const invY = fc.invalidationPrice > 0 ? yOf(fc.invalidationPrice) : null;
+          forecastSvgHtml = `
+            ${invY !== null ? `
+              <line x1="${padL}" y1="${invY.toFixed(1)}" x2="${W - padR}" y2="${invY.toFixed(1)}" stroke="var(--neg)" stroke-width="1.4" stroke-dasharray="4 3" />
+              <rect x="${padL + 2}" y="${(invY - 14.5).toFixed(1)}" width="66" height="13" rx="4" fill="var(--bg)" opacity="0.92" />
+              <text x="${padL + 6}" y="${(invY - 5).toFixed(1)}" fill="var(--neg)" font-size="9" font-weight="800" class="num">${isEn ? 'Alert' : 'Lệch'}: ${fmtMarketAxis(sym, fc.invalidationPrice)}</text>
+            ` : ''}
+            <line x1="${startX.toFixed(1)}" y1="${startY.toFixed(1)}" x2="${endX.toFixed(1)}" y2="${endY.toFixed(1)}" stroke="${fcColor}" stroke-width="2.4" stroke-dasharray="5 3" marker-end="url(#fcArrow-${fc.direction})" />
+            <circle cx="${endX.toFixed(1)}" cy="${endY.toFixed(1)}" r="3.5" fill="${fcColor}" />
+            <text x="${(endX - 4).toFixed(1)}" y="${(endY - 6).toFixed(1)}" text-anchor="end" fill="${fcColor}" font-size="10" font-weight="800" class="num">${fc.direction === 'UP' ? '↗' : '↘'} ${fmtMarketAxis(sym, fc.targetPrice)}</text>
+          `;
+        }
+
+        // Forecast status badge & defaults for quick form
+        const defaultDir = fc ? fc.direction : 'UP';
+        const defaultTarget = fc ? fc.targetPrice : (curPrice > 0 ? (isIndexSym(sym) ? Number((curPrice * 1.05).toFixed(2)) : Math.round((curPrice * 1.05) / 100) * 100) : '');
+        const defaultInvalid = fc ? fc.invalidationPrice : (curPrice > 0 ? (isIndexSym(sym) ? Number((curPrice * 0.97).toFixed(2)) : Math.round((curPrice * 0.97) / 100) * 100) : '');
+
+        let statusBadgeHtml = `<span style="font-size:11px; color:var(--text-muted);">${isEn ? 'No active forecast yet' : 'Chưa đặt dự báo cho mã này'}</span>`;
+        if (ev) {
+          if (ev.status === 'DEVIATED') {
+            statusBadgeHtml = `<span class="forecast-status-pill deviated">⚠ ${isEn ? `Off-track (${fmtPct(ev.movePct)})` : `Đang lệch hướng (${fmtPct(ev.movePct)})`}</span>`;
+          } else if (ev.status === 'TARGET_HIT') {
+            statusBadgeHtml = `<span class="forecast-status-pill hit">★ ${isEn ? `Target Hit (${fmtPct(ev.movePct)})` : `Đã đạt mục tiêu (${fmtPct(ev.movePct)})`}</span>`;
+          } else {
+            statusBadgeHtml = `<span class="forecast-status-pill on-track">● ${isEn ? `On Track (${fmtPct(ev.movePct)})` : `Đúng hướng (${fmtPct(ev.movePct)})`}</span>`;
+          }
+        }
+
+        const toolHint = {
+          inspect: isEn ? 'Touch/drag chart to inspect daily prices' : 'Chạm/kéo biểu đồ để soi giá theo ngày',
+          trend: isEn ? 'Drag 2 points on chart to draw a trendline' : 'Chạm & kéo 2 điểm trên biểu đồ để vẽ đường xu hướng',
+          hline: isEn ? 'Tap anywhere on chart to place Support/Resistance' : 'Chạm vào mức giá bất kỳ để đặt đường hỗ trợ / kháng cự',
+          forecast: isEn ? 'Tap or drag target price on chart to draw forecast arrow' : 'Chạm hoặc kéo đến giá mục tiêu để vẽ mũi tên dự báo'
+        }[marketDrawTool];
+
+        wrap.innerHTML = `
+          <div class="bento-card bento-surface" style="margin-bottom:10px;">
+            <div class="chart-top-row" style="margin-bottom:4px;">
+              <div style="display:flex; align-items:center; gap:7px; min-width:0;">
+                <span class="vn30-sym-badge" style="${getSymbolColor(sym)}">${sym}</span>
+                <span class="num" style="font-size:18px; font-weight:800;">${curPrice > 0 ? fmtMarketPrice(sym, curPrice) : '—'}${isIndexSym(sym) ? '' : ' đ'}</span>
+                <span class="vn30-chg-pill ${q.changePct > 0 ? 'pos' : q.changePct < 0 ? 'neg' : 'flat'} num">${fmtPct(q.changePct || 0)}</span>
+              </div>
+              <div class="tf-strip">
+                ${['1M','3M','6M','1Y'].map((tf) => `<button class="tf-btn ${marketTimeframe === tf ? 'active' : ''}" data-mtf="${tf}">${tf}</button>`).join('')}
+              </div>
+            </div>
+            <div id="market-chart-sub" class="num" style="font-size:11.5px; color:var(--text-muted); margin-bottom:6px;">
+              ${fmtDateVN(lastPt.date)} · ${toolHint}
+            </div>
+
+            <div class="draw-toolbar">
+              <button class="draw-tool-btn ${marketDrawTool === 'inspect' ? 'active' : ''}" data-mtool="inspect">${isEn ? 'Inspect' : 'Soi giá'}</button>
+              <button class="draw-tool-btn ${marketDrawTool === 'trend' ? 'active' : ''}" data-mtool="trend">${isEn ? 'Trendline' : 'Xu hướng'}</button>
+              <button class="draw-tool-btn ${marketDrawTool === 'hline' ? 'active' : ''}" data-mtool="hline">${isEn ? 'Level' : 'Ngưỡng'}</button>
+              <button class="draw-tool-btn ${marketDrawTool === 'forecast' ? 'active' : ''}" data-mtool="forecast">${isEn ? 'Draw Forecast' : 'Vẽ dự báo'}</button>
+              <button class="draw-tool-btn ${marketShowMA20 ? 'active' : ''}" id="btn-toggle-ma20">MA20</button>
+              <button class="draw-tool-btn" id="btn-draw-undo">${isEn ? 'Undo' : 'Hoàn tác'}</button>
+              <button class="draw-tool-btn danger" id="btn-draw-clear">${isEn ? 'Clear' : 'Xoá nét'}</button>
+            </div>
+
+            <div class="market-chart-box ${marketDrawTool !== 'inspect' ? 'drawing-active' : ''}" id="market-chart-box">
+              <svg class="market-chart-svg" id="market-chart-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="mktAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="${strokeColor}" stop-opacity="0.24" />
+                    <stop offset="100%" stop-color="${strokeColor}" stop-opacity="0.01" />
+                  </linearGradient>
+                  <marker id="fcArrow-UP" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#105E62" /></marker>
+                  <marker id="fcArrow-DOWN" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#EF4444" /></marker>
+                </defs>
+                <!-- Future forecast zone background -->
+                <rect x="${futStartX.toFixed(1)}" y="${padT}" width="${(W - padR - futStartX).toFixed(1)}" height="${plotH}" fill="#5154D6" opacity="0.05" />
+                <line x1="${futStartX.toFixed(1)}" y1="${padT}" x2="${futStartX.toFixed(1)}" y2="${padT + plotH}" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3" />
+                <text x="${(futStartX + (W - padR - futStartX) / 2).toFixed(1)}" y="${padT + 11}" text-anchor="middle" fill="var(--text-muted)" font-size="9" font-weight="700">${isEn ? 'Forecast' : 'Dự báo'}</text>
+
+                ${gridHtml}
+                ${areaPath ? `<path d="${areaPath}" fill="url(#mktAreaGrad)" />` : ''}
+                ${ma20Path ? `<path d="${ma20Path}" fill="none" stroke="#F59E0B" stroke-width="1.3" opacity="0.85" />` : ''}
+                ${linePath ? `<path d="${linePath}" fill="none" stroke="${strokeColor}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />` : ''}
+                ${drawingsHtml}
+                ${forecastSvgHtml}
+
+                <!-- Current Price Pill -->
+                ${curPrice > 0 ? `
+                  <line x1="${padL}" y1="${lastY.toFixed(1)}" x2="${W - padR}" y2="${lastY.toFixed(1)}" stroke="${strokeColor}" stroke-width="1" stroke-dasharray="2 3" opacity="0.55" />
+                  <rect x="${W - padR + 3}" y="${(pillY - 8.5).toFixed(1)}" width="${padR - 5}" height="17" rx="5.5" fill="${strokeColor}" />
+                  <text x="${W - padR + 6}" y="${(pillY + 3.2).toFixed(1)}" fill="#FFFFFF" font-size="9.5" font-weight="800" class="num">${fmtMarketAxis(sym, curPrice)}</text>
+                  <circle cx="${futStartX.toFixed(1)}" cy="${lastY.toFixed(1)}" r="3.5" fill="${strokeColor}" stroke="var(--bg)" stroke-width="1.5" />
+                ` : ''}
+
+                ${pts.length > 1 ? `
+                  <text x="${padL}" y="${H - 5}" fill="var(--text-muted)" font-size="9.5" class="num">${pts[0].date.slice(5)}</text>
+                  <text x="${futStartX.toFixed(1)}" y="${H - 5}" text-anchor="end" fill="var(--text-muted)" font-size="9.5" class="num">${lastPt.date.slice(5)}</text>
+                ` : ''}
+
+                <!-- Live Preview Layer while drawing / inspecting -->
+                <line id="mkt-preview-line" x1="0" y1="0" x2="0" y2="0" stroke="#5154D6" stroke-width="2" stroke-dasharray="4 3" opacity="0" />
+                <line id="mkt-crosshair" x1="0" y1="${padT}" x2="0" y2="${padT + plotH}" stroke="var(--text)" stroke-width="1" stroke-dasharray="3 3" opacity="0" />
+                <circle id="mkt-hover-dot" cx="0" cy="0" r="4" fill="${strokeColor}" stroke="var(--bg)" stroke-width="1.8" opacity="0" />
+              </svg>
+            </div>
+
+            <!-- FORECAST DIRECTION & REAL-TIME ALERT CONTROLS -->
+            <div class="forecast-panel">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+                <strong style="font-size:12.5px;">${isEn ? `Forecast & Alert (${sym})` : `Dự báo & Cảnh báo (${sym})`}</strong>
+                ${statusBadgeHtml}
+              </div>
+              <div class="forecast-dir-group">
+                <button type="button" class="forecast-dir-btn ${defaultDir === 'UP' ? 'active-up' : ''}" id="fc-dir-up">↗ ${isEn ? 'Bullish (Up)' : 'Dự báo Tăng'}</button>
+                <button type="button" class="forecast-dir-btn ${defaultDir === 'DOWN' ? 'active-down' : ''}" id="fc-dir-down">↘ ${isEn ? 'Bearish (Down)' : 'Dự báo Giảm'}</button>
+              </div>
+              <div class="form-grid" style="gap:8px; margin-bottom:8px;">
+                <div class="form-group">
+                  <label class="form-label" style="font-size:11px;">${isEn ? 'Target Price' : 'Giá mục tiêu'}</label>
+                  <input id="fc-target-inp" class="form-input num" type="number" step="any" value="${defaultTarget}" style="height:38px; font-size:14px;" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" style="font-size:11px;">${isEn ? 'Off-track Alert At' : 'Cảnh báo nếu lệch'}</label>
+                  <input id="fc-invalid-inp" class="form-input num" type="number" step="any" value="${defaultInvalid}" style="height:38px; font-size:14px;" />
+                </div>
+              </div>
+              <div style="display:flex; gap:7px;">
+                <button type="button" class="btn-primary" id="btn-save-forecast" style="flex:1; min-height:38px; padding:8px 12px; font-size:13px;">${isEn ? 'Save Forecast & Alert' : 'Lưu dự báo & Bật cảnh báo'}</button>
+                ${fc ? `<button type="button" class="btn-danger" id="btn-del-forecast" style="min-height:38px; padding:8px 12px; font-size:12.5px;">${isEn ? 'Remove' : 'Huỷ'}</button>` : ''}
+              </div>
+            </div>
+          </div>`;
+
+        // Bind timeframe & tool buttons
+        wrap.querySelectorAll('[data-mtf]').forEach((btn) => {
+          btn.onclick = () => { marketTimeframe = btn.getAttribute('data-mtf'); renderMarketChartCard(wrap); };
+        });
+        wrap.querySelectorAll('[data-mtool]').forEach((btn) => {
+          btn.onclick = () => { marketDrawTool = btn.getAttribute('data-mtool'); renderMarketChartCard(wrap); };
+        });
+        document.getElementById('btn-toggle-ma20').onclick = () => { marketShowMA20 = !marketShowMA20; renderMarketChartCard(wrap); };
+        document.getElementById('btn-draw-undo').onclick = () => {
+          if (state.marketDrawings[sym]?.length) {
+            state.marketDrawings[sym].pop();
+            saveState();
+            renderMarketChartCard(wrap);
+          }
+        };
+        document.getElementById('btn-draw-clear').onclick = () => {
+          if (state.marketDrawings[sym]?.length) {
+            state.marketDrawings[sym] = [];
+            saveState();
+            renderMarketChartCard(wrap);
+            showToast(isEn ? 'Cleared drawings' : 'Đã xoá các nét vẽ');
+          }
+        };
+
+        // Forecast form bindings
+        let activeDir = defaultDir;
+        const btnUp = document.getElementById('fc-dir-up');
+        const btnDown = document.getElementById('fc-dir-down');
+        const tgtInp = document.getElementById('fc-target-inp');
+        const invInp = document.getElementById('fc-invalid-inp');
+        const setDir = (dir) => {
+          activeDir = dir;
+          btnUp.classList.toggle('active-up', dir === 'UP');
+          btnDown.classList.toggle('active-down', dir === 'DOWN');
+          if (curPrice > 0) {
+            const multT = dir === 'UP' ? 1.05 : 0.95;
+            const multI = dir === 'UP' ? 0.97 : 1.03;
+            tgtInp.value = isIndexSym(sym) ? Number((curPrice * multT).toFixed(2)) : Math.round((curPrice * multT) / 100) * 100;
+            invInp.value = isIndexSym(sym) ? Number((curPrice * multI).toFixed(2)) : Math.round((curPrice * multI) / 100) * 100;
+          }
+        };
+        btnUp.onclick = () => setDir('UP');
+        btnDown.onclick = () => setDir('DOWN');
+
+        document.getElementById('btn-save-forecast').onclick = () => {
+          const tVal = parseMarketInputPrice(sym, tgtInp.value);
+          const iVal = parseMarketInputPrice(sym, invInp.value);
+          if (!curPrice || tVal <= 0 || iVal <= 0) {
+            showToast(isEn ? 'Enter valid target & alert prices' : 'Vui lòng nhập giá mục tiêu & mức cảnh báo hợp lệ');
+            return;
+          }
+          state.marketForecasts[sym] = {
+            direction: activeDir,
+            entryPrice: curPrice,
+            targetPrice: tVal,
+            invalidationPrice: iVal,
+            createdAt: new Date().toISOString()
+          };
+          saveState();
+          renderMarketTab();
+          showToast(isEn ? `Forecast & real-time alert saved for ${sym}` : `Đã lưu dự báo & bật cảnh báo lệch hướng cho ${sym}`);
+        };
+        const delFcBtn = document.getElementById('btn-del-forecast');
+        if (delFcBtn) {
+          delFcBtn.onclick = () => {
+            delete state.marketForecasts[sym];
+            saveState();
+            renderMarketTab();
+            showToast(isEn ? `Removed forecast for ${sym}` : `Đã huỷ dự báo ${sym}`);
+          };
+        }
+
+        // Bind SVG interactive drawing & inspection pointer/touch events
+        const box = document.getElementById('market-chart-box');
+        const svg = document.getElementById('market-chart-svg');
+        const prevLine = document.getElementById('mkt-preview-line');
+        const crosshair = document.getElementById('mkt-crosshair');
+        const hoverDot = document.getElementById('mkt-hover-dot');
+        const subEl = document.getElementById('market-chart-sub');
+
+        let dragStart = null;
+        function clientToSvg(clientX, clientY) {
+          const rect = svg.getBoundingClientRect();
+          const x = Math.max(padL, Math.min(W - padR, ((clientX - rect.left) / rect.width) * W));
+          const y = Math.max(padT, Math.min(padT + plotH, ((clientY - rect.top) / rect.height) * H));
+          return { x, y, xRatio: (x - padL) / plotW, price: priceOfY(y) };
+        }
+
+        function handleInspect(clientX) {
+          if (!pts.length) return;
+          const rect = svg.getBoundingClientRect();
+          const sx = ((clientX - rect.left) / rect.width) * W;
+          const clamped = Math.max(padL, Math.min(futStartX, sx));
+          const ratio = histW > 0 ? (clamped - padL) / histW : 1;
+          const idx = Math.max(0, Math.min(pts.length - 1, Math.round(ratio * (pts.length - 1))));
+          const pt = pts[idx];
+          const cx = xOfHist(idx);
+          const cy = yOf(pt.close);
+          crosshair.setAttribute('x1', cx.toFixed(1));
+          crosshair.setAttribute('x2', cx.toFixed(1));
+          crosshair.setAttribute('opacity', '0.55');
+          hoverDot.setAttribute('cx', cx.toFixed(1));
+          hoverDot.setAttribute('cy', cy.toFixed(1));
+          hoverDot.setAttribute('opacity', '1');
+          subEl.textContent = `${fmtDateVN(pt.date)} · ${fmtMarketPrice(sym, pt.close)}${isIndexSym(sym) ? '' : ' đ'}`;
+        }
+
+        function startDraw(clientX, clientY) {
+          if (marketDrawTool === 'inspect') { handleInspect(clientX); return; }
+          const pt = clientToSvg(clientX, clientY);
+          if (marketDrawTool === 'hline') {
+            if (!state.marketDrawings[sym]) state.marketDrawings[sym] = [];
+            state.marketDrawings[sym].push({ id: 'dr-' + Date.now(), type: 'hline', price: pt.price });
+            saveState();
+            renderMarketChartCard(wrap);
+            showToast(`${isEn ? 'Placed level' : 'Đã đặt ngưỡng'} ${fmtMarketPrice(sym, pt.price)}`);
+            return;
+          }
+          dragStart = pt;
+          const sx = marketDrawTool === 'forecast' ? futStartX : pt.x;
+          const sy = marketDrawTool === 'forecast' ? yOf(curPrice || pt.price) : pt.y;
+          prevLine.setAttribute('x1', sx.toFixed(1));
+          prevLine.setAttribute('y1', sy.toFixed(1));
+          prevLine.setAttribute('x2', pt.x.toFixed(1));
+          prevLine.setAttribute('y2', pt.y.toFixed(1));
+          prevLine.setAttribute('opacity', '0.9');
+        }
+
+        function moveDraw(clientX, clientY) {
+          if (marketDrawTool === 'inspect') { handleInspect(clientX); return; }
+          if (!dragStart) return;
+          const pt = clientToSvg(clientX, clientY);
+          prevLine.setAttribute('x2', (marketDrawTool === 'forecast' ? W - padR - 6 : pt.x).toFixed(1));
+          prevLine.setAttribute('y2', pt.y.toFixed(1));
+          if (marketDrawTool === 'forecast' && curPrice > 0) {
+            const pct = ((pt.price - curPrice) / curPrice) * 100;
+            subEl.textContent = `${pt.price >= curPrice ? '↗' : '↘'} ${isEn ? 'Target' : 'Mục tiêu'}: ${fmtMarketPrice(sym, pt.price)} (${fmtPct(pct)})`;
+          }
+        }
+
+        function endDraw(clientX, clientY) {
+          if (marketDrawTool === 'inspect') {
+            crosshair.setAttribute('opacity', '0');
+            hoverDot.setAttribute('opacity', '0');
+            subEl.textContent = `${fmtDateVN(lastPt.date)} · ${toolHint}`;
+            return;
+          }
+          if (!dragStart) return;
+          const endPt = clientToSvg(clientX, clientY);
+          prevLine.setAttribute('opacity', '0');
+          if (marketDrawTool === 'trend') {
+            if (Math.hypot(endPt.x - dragStart.x, endPt.y - dragStart.y) > 8) {
+              if (!state.marketDrawings[sym]) state.marketDrawings[sym] = [];
+              state.marketDrawings[sym].push({
+                id: 'dr-' + Date.now(),
+                type: 'trend',
+                x1Ratio: dragStart.xRatio,
+                p1: dragStart.price,
+                x2Ratio: endPt.xRatio,
+                p2: endPt.price
+              });
+              saveState();
+              renderMarketChartCard(wrap);
+            }
+          } else if (marketDrawTool === 'forecast' && curPrice > 0) {
+            const dir = endPt.price >= curPrice ? 'UP' : 'DOWN';
+            const invPrice = dir === 'UP'
+              ? (isIndexSym(sym) ? Number((curPrice * 0.97).toFixed(2)) : Math.round((curPrice * 0.97) / 100) * 100)
+              : (isIndexSym(sym) ? Number((curPrice * 1.03).toFixed(2)) : Math.round((curPrice * 1.03) / 100) * 100);
+            state.marketForecasts[sym] = {
+              direction: dir,
+              entryPrice: curPrice,
+              targetPrice: endPt.price,
+              invalidationPrice: invPrice,
+              createdAt: new Date().toISOString()
+            };
+            saveState();
+            marketDrawTool = 'inspect';
+            renderMarketTab();
+            showToast(isEn
+              ? `Forecast ${dir === 'UP' ? '↗' : '↘'} ${fmtMarketPrice(sym, endPt.price)} saved!`
+              : `Đã vẽ dự báo ${dir === 'UP' ? 'Tăng ↗' : 'Giảm ↘'} ${fmtMarketPrice(sym, endPt.price)} & bật cảnh báo!`);
+          }
+          dragStart = null;
+        }
+
+        box.onmousedown = (e) => startDraw(e.clientX, e.clientY);
+        box.onmousemove = (e) => moveDraw(e.clientX, e.clientY);
+        box.onmouseup = (e) => endDraw(e.clientX, e.clientY);
+        box.onmouseleave = () => { if (marketDrawTool === 'inspect') endDraw(0, 0); };
+        box.ontouchstart = (e) => { if (e.touches[0]) { if (marketDrawTool !== 'inspect') e.preventDefault(); startDraw(e.touches[0].clientX, e.touches[0].clientY); } };
+        box.ontouchmove = (e) => { if (e.touches[0]) { if (marketDrawTool !== 'inspect') e.preventDefault(); moveDraw(e.touches[0].clientX, e.touches[0].clientY); } };
+        box.ontouchend = (e) => { const t0 = e.changedTouches[0]; if (t0) endDraw(t0.clientX, t0.clientY); };
+      }
+
+      function renderVN30Board(wrap) {
+        const isEn = state.settings.lang === 'en';
+        const qStr = marketSearchQuery.trim().toUpperCase();
+        const rows = VN30_SYMBOLS.map((sym) => {
+          const q = vn30Quotes[sym] || { price: 0, changePct: 0, vol: 0 };
+          const ev = evaluateForecast(sym);
+          const hasDraw = (state.marketDrawings?.[sym]?.length || 0) > 0;
+          return { sym, q, ev, hasDraw };
+        }).filter((r) => {
+          if (qStr && !r.sym.includes(qStr)) return false;
+          if (marketBoardFilter === 'FORECAST') return !!r.ev || r.hasDraw;
+          if (marketBoardFilter === 'DEVIATED') return r.ev?.status === 'DEVIATED';
+          if (marketBoardFilter === 'GAIN') return r.q.changePct > 0;
+          if (marketBoardFilter === 'LOSS') return r.q.changePct < 0;
+          return true;
+        });
+
+        if (marketBoardFilter === 'GAIN') rows.sort((a, b) => b.q.changePct - a.q.changePct);
+        else if (marketBoardFilter === 'LOSS') rows.sort((a, b) => a.q.changePct - b.q.changePct);
+
+        const fcCount = Object.keys(state.marketForecasts || {}).length;
+        const devCount = getAllDeviatedForecasts().length;
+
+        wrap.innerHTML = `
+          <div class="bento-card bento-surface">
+            <div class="vn30-board-header">
+              <strong style="font-size:14.5px;">${isEn ? 'VN30 Price Board' : 'Bảng giá VN30 (30 mã)'}</strong>
+              <input id="vn30-search-inp" class="vn30-search" type="search" value="${escapeHTML(marketSearchQuery)}" placeholder="${isEn ? 'Search...' : 'Tìm mã...'}" />
+            </div>
+            <div class="scope-strip" style="margin-bottom:8px;">
+              <button class="pill-chip ${marketBoardFilter === 'ALL' ? 'active' : ''}" data-mflt="ALL">${isEn ? 'All (30)' : 'Tất cả (30)'}</button>
+              <button class="pill-chip ${marketBoardFilter === 'FORECAST' ? 'active' : ''}" data-mflt="FORECAST">${isEn ? `Watched (${fcCount})` : `Dự báo (${fcCount})`}</button>
+              ${devCount > 0 ? `<button class="pill-chip ${marketBoardFilter === 'DEVIATED' ? 'active' : ''}" data-mflt="DEVIATED" style="color:var(--neg); border-color:var(--neg);">⚠ ${isEn ? `Off-track (${devCount})` : `Lệch (${devCount})`}</button>` : ''}
+              <button class="pill-chip ${marketBoardFilter === 'GAIN' ? 'active' : ''}" data-mflt="GAIN">${isEn ? 'Gainers' : 'Tăng mạnh'}</button>
+              <button class="pill-chip ${marketBoardFilter === 'LOSS' ? 'active' : ''}" data-mflt="LOSS">${isEn ? 'Losers' : 'Giảm mạnh'}</button>
+            </div>
+            <div class="vn30-table-head">
+              <span>${isEn ? 'Ticker' : 'Mã CP'}</span>
+              <span style="text-align:right;">${isEn ? 'Price' : 'Giá khớp'}</span>
+              <span style="text-align:right;">+/- %</span>
+              <span style="text-align:right;">${isEn ? 'Vol / Plan' : 'KL / Dự báo'}</span>
+            </div>
+            <div>
+              ${rows.length ? rows.map((r) => {
+                const chgCls = r.q.changePct > 0.01 ? 'pos' : r.q.changePct < -0.01 ? 'neg' : 'flat';
+                let rightMeta = `<span class="num" style="color:var(--text-muted);">${fmtVolCompact(r.q.vol)}</span>`;
+                if (r.ev?.status === 'DEVIATED') rightMeta = `<span class="text-neg">⚠ ${isEn ? 'Off' : 'Lệch'}</span>`;
+                else if (r.ev?.status === 'TARGET_HIT') rightMeta = `<span class="text-pos">★ ${isEn ? 'Hit' : 'Đạt'}</span>`;
+                else if (r.ev) rightMeta = `<span style="color:#5154D6;">${r.ev.fc.direction === 'UP' ? '↗' : '↘'} ${fmtMarketAxis(r.sym, r.ev.fc.targetPrice)}</span>`;
+                return `
+                  <div class="vn30-row ${marketSelectedSym === r.sym ? 'selected-row' : ''}" data-vn30-sym="${r.sym}">
+                    <div class="vn30-sym-cell">
+                      <span class="vn30-sym-badge" style="${getSymbolColor(r.sym)}">${r.sym}</span>
+                      ${r.hasDraw ? '<span style="font-size:10px; color:#5154D6;">✎</span>' : ''}
+                    </div>
+                    <div class="num" style="text-align:right; font-weight:700; font-size:13px;">${r.q.price > 0 ? fmtMarketPrice(r.sym, r.q.price) : '—'}</div>
+                    <div style="text-align:right;"><span class="vn30-chg-pill ${chgCls} num">${r.q.price > 0 ? fmtPct(r.q.changePct) : '—'}</span></div>
+                    <div class="vn30-fc-mini">${rightMeta}</div>
+                  </div>`;
+              }).join('') : `<div style="text-align:center; padding:18px; font-size:12.5px; color:var(--text-muted);">${isEn ? 'No matching VN30 tickers' : 'Không có mã VN30 phù hợp'}</div>`}
+            </div>
+          </div>`;
+
+        const searchEl = document.getElementById('vn30-search-inp');
+        if (searchEl) {
+          searchEl.oninput = (e) => {
+            marketSearchQuery = e.target.value;
+            const pos = e.target.selectionStart;
+            renderVN30Board(wrap);
+            const nextInp = document.getElementById('vn30-search-inp');
+            if (nextInp) { nextInp.focus(); try { nextInp.setSelectionRange(pos, pos); } catch (err) {} }
+          };
+        }
+        wrap.querySelectorAll('[data-mflt]').forEach((btn) => {
+          btn.onclick = () => { marketBoardFilter = btn.getAttribute('data-mflt'); renderVN30Board(wrap); };
+        });
+        wrap.querySelectorAll('[data-vn30-sym]').forEach((row) => {
+          row.onclick = () => selectMarketSymbol(row.getAttribute('data-vn30-sym'), true);
+        });
+      }
+
+      const TABS = ['dashboard', 'portfolio', 'add', 'settings', 'market'];
       const NAV_STEP_PX = 54; // 46px button + 8px gap
 
       function setNavIndicator(idx, immediate = false) {
@@ -3777,6 +4867,15 @@
         if (tab === 'portfolio') renderPortfolio();
         if (tab === 'add') populateSellForm();
         if (tab === 'settings') renderSettings();
+        if (tab === 'market') {
+          renderMarketTab();
+          fetchVN30MarketData(false);
+          if (!marketPollTimer) {
+            marketPollTimer = setInterval(() => {
+              if (currentTab === 'market' && isVNMarketOpen()) fetchVN30MarketData(true);
+            }, 30000);
+          }
+        }
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
@@ -3837,7 +4936,7 @@
         });
         window.addEventListener('mouseup', finishNavDrag);
 
-        // Full-screen horizontal swipe between the 4 tabs
+        // Full-screen horizontal swipe between the 5 tabs
         const shell = document.querySelector('.app-shell');
         let startX = 0, startY = 0, trackingSwipe = false;
         shell.addEventListener('touchstart', (e) => {
@@ -3845,7 +4944,9 @@
           const target = e.target;
           if (
             target.closest('.scope-strip') ||
+            target.closest('.draw-toolbar') ||
             target.closest('#stock-chart-box') ||
+            target.closest('#market-chart-box') ||
             target.closest('.modal-backdrop') ||
             target.closest('.bottom-nav') ||
             target.closest('input, select, textarea')
@@ -3886,6 +4987,8 @@
         renderDashboard();
         renderPortfolio();
         renderSettings();
+        if (currentTab === 'market') renderMarketTab();
+        updateMarketAlertBadge(false);
         syncDateDisplays();
         setNavIndicator(TABS.indexOf(currentTab), true);
         if (openModalSymbol) renderStockModalBody();
@@ -3918,7 +5021,12 @@
           renderAll();
           showToast(t('toastLang'));
         };
-        document.getElementById('btn-refresh').onclick = () => fetchLivePrices(null, false);
+        document.getElementById('btn-refresh').onclick = () => {
+          fetchLivePrices(null, false);
+          if (currentTab === 'market' || Object.keys(state.marketForecasts || {}).length > 0) {
+            fetchVN30MarketData(true);
+          }
+        };
         document.getElementById('btn-privacy').onclick = () => { state.settings.privacyMode = !state.settings.privacyMode; saveState(); renderAll(); showToast(state.settings.privacyMode ? t('toastPrivOn') : t('toastPrivOff')); };
         document.getElementById('btn-theme').onclick = () => { state.settings.theme = state.settings.theme === 'dark' ? 'light' : 'dark'; saveState(); applyTheme(); showToast(state.settings.theme === 'dark' ? t('toastDark') : t('toastLight')); };
         document.getElementById('btn-clear-demo').onclick = () => { state.isDemo = false; state.lots = []; state.sells = []; state.dividends = []; state.prices = {}; scopeMode = 'ALL'; selectedSymbols.clear(); saveState(); renderAll(); switchTab('add'); showToast(t('toastClearedDemo')); };
@@ -4141,6 +5249,9 @@
       }
       if (state.lots.length > 0) {
         fetchLivePrices(null, true);
+      }
+      if (Object.keys(state.marketForecasts || {}).length > 0) {
+        fetchVN30MarketData(false);
       }
     })();
   </script>
