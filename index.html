@@ -4150,7 +4150,7 @@
       async function fetchMarketSymbolHistory(sym, force = false) {
         if (!force && vn30Histories[sym] && vn30Histories[sym].length > 10) return vn30Histories[sym];
         const nowSec = Math.floor(Date.now() / 1000);
-        const fromSec = nowSec - 375 * 86400;
+        const fromSec = nowSec - 1860 * 86400;
         try {
           const r = await fetch(`https://dchart-api.vndirect.com.vn/dchart/history?resolution=D&symbol=${encodeURIComponent(sym)}&from=${fromSec}&to=${nowSec}`, { cache: 'no-store' });
           if (!r.ok) return vn30Histories[sym] || [];
@@ -4371,7 +4371,7 @@
       function renderMarketChartCard(wrap) {
         const isEn = state.settings.lang === 'en';
         const sym = marketSelectedSym;
-        const tfDays = { '1M': 32, '3M': 95, '6M': 185, '1Y': 366 }[marketTimeframe] || 95;
+        const tfDays = { '1M': 32, '3M': 95, '6M': 185, '1Y': 366, '5Y': 1840 }[marketTimeframe] || 95;
         const cutoff = daysOffsetISO(tfDays);
         const rawHist = (vn30Histories[sym] || []).filter((p) => p.date >= cutoff);
         const curPrice = getMarketPrice(sym);
@@ -4383,6 +4383,13 @@
           if (!pts.length) pts = [{ date: today, close: curPrice }];
           else if (pts[pts.length - 1].date !== today) pts.push({ date: today, close: curPrice });
           else pts[pts.length - 1].close = curPrice;
+        }
+        if (pts.length > 260) {
+          const step = (pts.length - 1) / 240;
+          const sampled = [];
+          for (let i = 0; i < 240; i++) sampled.push(pts[Math.round(i * step)]);
+          sampled.push(pts[pts.length - 1]);
+          pts = sampled;
         }
 
         const drawings = state.marketDrawings?.[sym] || [];
@@ -4542,7 +4549,7 @@
                 <span class="vn30-chg-pill ${q.changePct > 0 ? 'pos' : q.changePct < 0 ? 'neg' : 'flat'} num">${fmtPct(q.changePct || 0)}</span>
               </div>
               <div class="tf-strip">
-                ${['1M','3M','6M','1Y'].map((tf) => `<button class="tf-btn ${marketTimeframe === tf ? 'active' : ''}" data-mtf="${tf}">${tf}</button>`).join('')}
+                ${['1M','3M','6M','1Y','5Y'].map((tf) => `<button class="tf-btn ${marketTimeframe === tf ? 'active' : ''}" data-mtf="${tf}">${tf}</button>`).join('')}
               </div>
             </div>
             <div id="market-chart-sub" class="num" style="font-size:11.5px; color:var(--text-muted); margin-bottom:6px;">
@@ -4590,8 +4597,8 @@
                 ` : ''}
 
                 ${pts.length > 1 ? `
-                  <text x="${padL}" y="${H - 5}" fill="var(--text-muted)" font-size="9.5" class="num">${pts[0].date.slice(5)}</text>
-                  <text x="${futStartX.toFixed(1)}" y="${H - 5}" text-anchor="end" fill="var(--text-muted)" font-size="9.5" class="num">${lastPt.date.slice(5)}</text>
+                  <text x="${padL}" y="${H - 5}" fill="var(--text-muted)" font-size="9.5" class="num">${marketTimeframe === '5Y' ? `${pts[0].date.slice(5, 7)}/${pts[0].date.slice(2, 4)}` : pts[0].date.slice(5)}</text>
+                  <text x="${futStartX.toFixed(1)}" y="${H - 5}" text-anchor="end" fill="var(--text-muted)" font-size="9.5" class="num">${marketTimeframe === '5Y' ? `${lastPt.date.slice(5, 7)}/${lastPt.date.slice(2, 4)}` : lastPt.date.slice(5)}</text>
                 ` : ''}
                 ${fc?.endDate ? `
                   <text x="${(W - padR - 4).toFixed(1)}" y="${H - 5}" text-anchor="end" fill="#5154D6" font-size="9.5" font-weight="800" class="num">${fc.endDate.slice(5)}</text>
