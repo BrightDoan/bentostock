@@ -591,7 +591,7 @@
       width: 14px;
       height: 14px;
       border-radius: 50%;
-      background: var(--bg);
+      background: var(--ink);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -5375,7 +5375,7 @@
         wrap.innerHTML = `
           <div class="bento-card bento-surface" style="margin-bottom:10px;">
             <div class="scope-strip" style="margin-bottom:9px; padding-bottom:2px;">
-              <button class="pill-chip" id="btn-add-custom-sym" style="border-style:dashed; color:#5EB1EA; border-color:#5EB1EA;">+ ${isEn ? 'Any Stock' : 'Mã khác'}</button>
+              <button class="pill-chip" id="btn-add-custom-sym" style="border-style:dashed; color:#0C141A; border-color:#0C141A;">+ ${isEn ? 'Any Stock' : 'Mã khác'}</button>
               ${quickStripSyms.map((s) => {
                 const sEv = evaluateForecast(s);
                 const dot = sEv?.status === 'DEVIATED' ? ' ⚠' : (sEv ? (sEv.fc.direction === 'UP' ? ' ↗' : ' ↘') : '');
