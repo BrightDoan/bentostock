@@ -542,43 +542,34 @@
     .bento-card.bento-surface .vn30-row { border-bottom: 1px solid rgba(10, 18, 25, 0.12); }
 
     /* ===== SIGNATURE PUZZLE-BLOCK GEOMETRY FROM REFERENCE IMAGE ===== */
-    /* 1. Interlocking Jigsaw Tab (protrudes cleanly across the black seam) */
+    /* 1. Seamless Smooth-Fillet SVG Jigsaw Tab (matches organic concave shoulders in reference) */
     .puzzle-has-tab { overflow: visible !important; z-index: 2; }
-    .puzzle-tab-down {
-      position: absolute;
-      bottom: -11px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 34px;
-      height: 15px;
-      border-radius: 0 0 11px 11px;
-      background: inherit;
-      border: 4px solid var(--bg);
-      border-top: 0;
-      z-index: 4;
-      pointer-events: none;
-    }
+    .puzzle-tab-down,
     .puzzle-tab-up {
       position: absolute;
-      top: -11px;
       left: 50%;
-      transform: translateX(-50%);
-      width: 34px;
-      height: 15px;
-      border-radius: 11px 11px 0 0;
-      background: inherit;
-      border: 4px solid var(--bg);
-      border-bottom: 0;
-      z-index: 4;
+      width: 76px;
+      height: 18px;
+      z-index: 5;
       pointer-events: none;
+      display: block;
+      overflow: visible;
+    }
+    .puzzle-tab-down {
+      bottom: -14px;
+      transform: translateX(-50%);
+    }
+    .puzzle-tab-up {
+      top: -14px;
+      transform: translateX(-50%) scaleY(-1);
     }
 
-    /* 2. Three-Bead Black Seam Track (● ● ✓ straddling border between Mint & Lime) */
+    /* 2. Three-Bead Black Seam Track (● ● ✓ straddling border cleanly) */
     .seam-beads {
       position: absolute;
-      top: -11px;
-      left: 22px;
-      right: 22px;
+      top: -9px;
+      left: 26px;
+      right: 26px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -4221,6 +4212,14 @@
         });
       }
 
+      function puzzleTabSvg(dir = 'down', fillColor = 'var(--lime)') {
+        const cls = dir === 'up' ? 'puzzle-tab-up' : 'puzzle-tab-down';
+        return `<svg class="${cls}" viewBox="0 0 76 18" aria-hidden="true">
+          <path d="M 1 0.5 C 13 0.5, 16 2, 18 8 C 20 13.5, 23 15.5, 29 15.5 L 47 15.5 C 53 15.5, 56 13.5, 58 8 C 60 2, 63 0.5, 75 0.5" fill="none" stroke="var(--bg)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M -2 -5 L 78 -5 L 78 0.5 C 63 0.5, 60 2, 58 8 C 56 13.5, 53 15.5, 47 15.5 L 29 15.5 C 23 15.5, 20 13.5, 18 8 C 16 2, 13 0.5, -2 0.5 Z" fill="${fillColor}" />
+        </svg>`;
+      }
+
       function renderDashboard() {
         renderDashboardScopeStrip();
         const container = document.getElementById('dashboard-content');
@@ -4345,7 +4344,7 @@
                 <div><div class="mini-stat-label">${t('avgHeld')}</div><div class="mini-stat-val num">${Math.round(a.avgHeldDays)} ${t('daysUnit')}</div></div>
                 <div><div class="mini-stat-label">${t('buyLotsCount')}${helpTipHtml('helpLot')}</div><div class="mini-stat-val num">${a.lotCount} ${t('lotUnit')}</div></div>
               </div>
-              <div class="puzzle-tab-down" aria-hidden="true"></div>
+              ${puzzleTabSvg('down', 'var(--lime)')}
             </div>
 
             <!-- SELL ALL TODAY (SKY BLUE + PURE-BLACK TOP-RIGHT CARVED CORNER BOX LIKE "20% Discount") -->
@@ -4378,7 +4377,7 @@
 
             <!-- OPPORTUNITY COST (BLOSSOM PINK + LEFT-EDGE BLACK PILL CUTOUT RIBBON) -->
             <div class="bento-card tile-pink puzzle-has-tab span-half">
-              <div class="puzzle-tab-up" aria-hidden="true"></div>
+              ${puzzleTabSvg('up', 'var(--pink)')}
               <div class="tile-head" style="margin-bottom:4px;">
                 <div class="tile-head-left">
                   <span class="dark-circle-badge">
@@ -6969,7 +6968,7 @@
               </div>
               ${!isIndexSym(sym) ? `<button type="button" id="btn-radar-quick-buy" style="border:1px solid #0A1219; background:#0A1219; color:#C9FF29; font-weight:800; font-size:11.5px; padding:6px 12px; border-radius:999px; cursor:pointer; font-family:inherit;">+ ${isEn ? `Log Buy ${sym}` : `Ghi lệnh mua ${sym}`}</button>` : ''}
             </div>
-            <div class="puzzle-tab-down" aria-hidden="true"></div>
+            ${puzzleTabSvg('down', 'var(--lime)')}
           </div>`;
 
         // 1.5) 5Y PEAK-BY-TREND + LEVEL BANDS + 3M FORECAST VISUAL CHART
