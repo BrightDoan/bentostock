@@ -16,111 +16,116 @@
   <style>
     :root {
       --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      --radius-xl: 24px;
-      --radius-lg: 18px;
-      --radius-md: 13px;
+      --radius-xl: 26px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
       --radius-pill: 999px;
       --transition: 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      --ink: #0A1219;
+      --lime: #C9FF29;
+      --sky: #5EB1EA;
+      --mint: #B6F5E3;
+      --pink: #FCD8F4;
     }
 
-    /* ===== DARK MODE — User's Exact 4-Color Palette (#5154D6 · #105E62 · #E4FF2A · #A2C3FF) ===== */
+    /* ===== DARK MODE (Signature Obsidian + Acid Lime · Sky Blue · Mint · Blossom Pink) ===== */
     html[data-theme="dark"] {
-      --bg: #0A0B0E;
-      --surface: #14161C;
-      --surface-2: #1C1F28;
-      --border: #262A36;
-      --text: #F8FAFC;
-      --text-muted: #9CA3AF;
+      --bg: #091118;
+      --surface: #121D27;
+      --surface-2: #1A2835;
+      --border: rgba(182, 245, 227, 0.14);
+      --text: #F2F8FA;
+      --text-muted: #93AABB;
 
-      --card-hero-bg: #5154D6;
-      --card-hero-fg: #FFFFFF;
+      --card-hero-bg: #C9FF29;
+      --card-hero-fg: #0A1219;
 
-      --card-value-bg: #105E62;
-      --card-value-fg: #FFFFFF;
+      --card-value-bg: #5EB1EA;
+      --card-value-fg: #0A1219;
 
-      --card-opp-bg: #E4FF2A;
-      --card-opp-fg: #0F1419;
+      --card-opp-bg: #B6F5E3;
+      --card-opp-fg: #0A1219;
 
-      --card-alert-bg: #A2C3FF;
-      --card-alert-fg: #0F1419;
+      --card-alert-bg: #FCD8F4;
+      --card-alert-fg: #0A1219;
 
-      --pill-bg: transparent;
-      --pill-border: rgba(255, 255, 255, 0.22);
-      --pill-active-bg: #E4FF2A;
-      --pill-active-fg: #0F1419;
+      --pill-bg: #121D27;
+      --pill-border: rgba(182, 245, 227, 0.20);
+      --pill-active-bg: #C9FF29;
+      --pill-active-fg: #0A1219;
 
-      --nav-bg: rgba(20, 22, 28, 0.92);
-      --nav-border: rgba(255, 255, 255, 0.14);
-      --nav-active-bg: #E4FF2A;
-      --nav-active-fg: #0F1419;
-      --nav-fg: #9CA3AF;
+      --nav-bg: #5EB1EA;
+      --nav-border: #091118;
+      --nav-active-bg: #0A1219;
+      --nav-active-fg: #C9FF29;
+      --nav-fg: #0A1219;
 
       --pos: #34D399;
       --neg: #FB7185;
-      --line-pos: #E4FF2A;
+      --line-pos: #C9FF29;
       --line-neg: #FB7185;
-      --line-accent: #A2C3FF;
-      --grid-line: rgba(255, 255, 255, 0.08);
-      --cost-line: rgba(162, 195, 255, 0.48);
+      --line-accent: #5EB1EA;
+      --grid-line: rgba(182, 245, 227, 0.10);
+      --cost-line: rgba(252, 216, 244, 0.55);
 
-      --seg-1: #5154D6;
-      --seg-2: #105E62;
-      --seg-3: #E4FF2A;
-      --seg-4: #A2C3FF;
-      --seg-5: #5154D6;
-      --seg-6: #105E62;
+      --seg-1: #C9FF29;
+      --seg-2: #5EB1EA;
+      --seg-3: #B6F5E3;
+      --seg-4: #FCD8F4;
+      --seg-5: #C9FF29;
+      --seg-6: #5EB1EA;
 
       --shadow-card: none;
     }
 
-    /* ===== LIGHT MODE — Exact Reference Image Style (#5154D6 · #105E62 · #E4FF2A · #A2C3FF on White) ===== */
+    /* ===== LIGHT MODE (Crisp Alabaster + Exact Acid Lime · Sky Blue · Mint · Blossom Pink) ===== */
     html[data-theme="light"] {
-      --bg: #FFFFFF;
+      --bg: #ECF3F6;
       --surface: #FFFFFF;
-      --surface-2: #F4F5F8;
-      --border: #E8EBF0;
-      --text: #0F1419;
-      --text-muted: #64748B;
+      --surface-2: #F2F7F9;
+      --border: #D5E2E8;
+      --text: #0A1219;
+      --text-muted: #526776;
 
-      --card-hero-bg: #5154D6;
-      --card-hero-fg: #FFFFFF;
+      --card-hero-bg: #C9FF29;
+      --card-hero-fg: #0A1219;
 
-      --card-value-bg: #105E62;
-      --card-value-fg: #FFFFFF;
+      --card-value-bg: #5EB1EA;
+      --card-value-fg: #0A1219;
 
-      --card-opp-bg: #E4FF2A;
-      --card-opp-fg: #0F1419;
+      --card-opp-bg: #B6F5E3;
+      --card-opp-fg: #0A1219;
 
-      --card-alert-bg: #A2C3FF;
-      --card-alert-fg: #0F1419;
+      --card-alert-bg: #FCD8F4;
+      --card-alert-fg: #0A1219;
 
-      --pill-bg: #F4F5F8;
-      --pill-border: #E5E7EB;
-      --pill-active-bg: #111418;
-      --pill-active-fg: #FFFFFF;
+      --pill-bg: #FFFFFF;
+      --pill-border: #C9D8E0;
+      --pill-active-bg: #0A1219;
+      --pill-active-fg: #C9FF29;
 
-      --nav-bg: rgba(255, 255, 255, 0.96);
-      --nav-border: rgba(15, 20, 25, 0.08);
-      --nav-active-bg: #111418;
-      --nav-active-fg: #FFFFFF;
-      --nav-fg: #64748B;
+      --nav-bg: #5EB1EA;
+      --nav-border: rgba(10, 18, 25, 0.14);
+      --nav-active-bg: #0A1219;
+      --nav-active-fg: #C9FF29;
+      --nav-fg: #0A1219;
 
-      --pos: #105E62;
+      --pos: #0D7A5F;
       --neg: #E11D48;
-      --line-pos: #105E62;
+      --line-pos: #0D7A5F;
       --line-neg: #E11D48;
-      --line-accent: #5154D6;
-      --grid-line: rgba(15, 20, 25, 0.07);
-      --cost-line: rgba(81, 84, 214, 0.36);
+      --line-accent: #1B75B8;
+      --grid-line: rgba(10, 18, 25, 0.08);
+      --cost-line: rgba(94, 177, 234, 0.55);
 
-      --seg-1: #5154D6;
-      --seg-2: #105E62;
-      --seg-3: #E4FF2A;
-      --seg-4: #A2C3FF;
-      --seg-5: #5154D6;
-      --seg-6: #105E62;
+      --seg-1: #C9FF29;
+      --seg-2: #5EB1EA;
+      --seg-3: #B6F5E3;
+      --seg-4: #FCD8F4;
+      --seg-5: #C9FF29;
+      --seg-6: #5EB1EA;
 
-      --shadow-card: 0 2px 14px rgba(15, 20, 25, 0.05);
+      --shadow-card: 0 2px 10px rgba(10, 18, 25, 0.04);
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -155,51 +160,57 @@
     .app-shell {
       max-width: 430px;
       margin: 0 auto;
-      padding: calc(14px + env(safe-area-inset-top)) 14px calc(156px + env(safe-area-inset-bottom));
+      padding: calc(10px + env(safe-area-inset-top)) 10px calc(156px + env(safe-area-inset-bottom));
     }
 
     @media (display-mode: standalone) {
       .app-shell {
-        padding-top: max(18px, calc(env(safe-area-inset-top) + 10px));
+        padding-top: max(14px, calc(env(safe-area-inset-top) + 8px));
       }
     }
 
     @media (min-width: 820px) {
       .app-shell {
         max-width: 940px;
-        padding: 24px 24px 140px;
+        padding: 20px 22px 140px;
       }
     }
 
     .num {
       font-variant-numeric: tabular-nums;
-      letter-spacing: -0.025em;
+      letter-spacing: -0.03em;
     }
 
-    /* ===== TOP HEADER ===== */
+    /* ===== TOP HEADER (Signature Acid-Lime Modular Header Block) ===== */
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 6px;
+      background: var(--lime);
+      color: var(--ink);
+      border-radius: var(--radius-xl);
+      padding: 13px 15px;
     }
 
     .topbar-left { min-width: 0; }
     .topbar-left h1 {
       margin: 0;
-      font-size: 25px;
+      font-size: 24px;
       font-weight: 800;
-      letter-spacing: -0.035em;
-      line-height: 1.08;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      color: var(--ink);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .topbar-sub {
-      font-size: 12px;
-      color: var(--text-muted);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: rgba(10, 18, 25, 0.76);
       margin-top: 3px;
       display: flex;
       align-items: center;
@@ -212,12 +223,12 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--pos);
+      background: #0D7A5F;
       flex-shrink: 0;
     }
-    .live-dot.loading { background: #F59E0B; animation: pulse 0.9s infinite; }
-    .live-dot.error { background: var(--neg); }
-    .live-dot.closed { background: var(--text-muted); opacity: 0.7; }
+    .live-dot.loading { background: #D97706; animation: pulse 0.9s infinite; }
+    .live-dot.error { background: #DC2626; }
+    .live-dot.closed { background: var(--ink); opacity: 0.55; }
     @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 
     .stale-banner {
@@ -226,21 +237,22 @@
       justify-content: space-between;
       gap: 10px;
       padding: 9px 12px;
-      border-radius: var(--radius-md);
-      background: rgba(239, 68, 68, 0.10);
-      border: 1px solid rgba(239, 68, 68, 0.28);
-      margin-bottom: 10px;
+      border-radius: var(--radius-pill);
+      background: var(--pink);
+      border: none;
+      margin-bottom: 6px;
       font-size: 12px;
-      color: var(--text);
+      font-weight: 600;
+      color: var(--ink);
       line-height: 1.35;
     }
     .stale-banner button {
-      border: 0;
-      background: var(--neg);
-      color: #FFFFFF;
+      border: 1px solid var(--ink);
+      background: transparent;
+      color: var(--ink);
       font-weight: 700;
       font-size: 11.5px;
-      padding: 6px 10px;
+      padding: 5px 12px;
       border-radius: 999px;
       cursor: pointer;
       white-space: nowrap;
@@ -251,22 +263,22 @@
     .topbar-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-shrink: 0;
     }
 
     .icon-btn {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
-      border: 1px solid var(--pill-border);
-      background: var(--surface);
-      color: var(--text);
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--lime);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 800;
       font-family: inherit;
       padding: 0;
@@ -275,7 +287,7 @@
     .icon-btn:active { transform: scale(0.92); }
     .icon-btn.spinning svg { animation: spin 0.8s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
-    .icon-btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .icon-btn svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
 
     /* Beginner glossary (?) help button */
     .help-tip {
@@ -322,26 +334,27 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* ===== DEMO BANNER ===== */
+    /* ===== DEMO BANNER (Blossom Pink Pill like "Today's event") ===== */
     .demo-banner {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 9px 12px;
-      border-radius: var(--radius-md);
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      margin-bottom: 10px;
+      padding: 8px 10px 8px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--pink);
+      border: none;
+      margin-bottom: 6px;
       font-size: 12px;
-      color: var(--text-muted);
+      font-weight: 600;
+      color: var(--ink);
     }
     .demo-banner button {
-      background: var(--pill-active-bg);
-      color: var(--pill-active-fg);
-      border: none;
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--ink);
       border-radius: var(--radius-pill);
-      padding: 5px 10px;
+      padding: 5px 12px;
       font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
@@ -352,11 +365,11 @@
     .scope-strip {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
-      padding-bottom: 6px;
-      margin-bottom: 10px;
+      padding: 4px 0 6px;
+      margin-bottom: 4px;
       scrollbar-width: none;
     }
     .scope-strip::-webkit-scrollbar { display: none; }
@@ -366,15 +379,15 @@
       background: var(--pill-bg);
       color: var(--text);
       border-radius: var(--radius-pill);
-      padding: 7px 13px;
-      font-size: 12.5px;
-      font-weight: 600;
+      padding: 6px 13px;
+      font-size: 12px;
+      font-weight: 700;
       white-space: nowrap;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      min-height: 34px;
+      min-height: 33px;
       transition: all 0.16s ease;
     }
     .pill-chip.active {
@@ -384,17 +397,17 @@
     }
     .pill-chip.multi-on { border-style: dashed; }
 
-    /* ===== BENTO GRID ===== */
+    /* ===== BENTO GRID (Tight Interlocking Puzzle Blocks) ===== */
     .bento-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 11px;
+      gap: 6px;
     }
 
     @media (min-width: 820px) {
       .bento-grid {
         grid-template-columns: repeat(12, 1fr);
-        gap: 14px;
+        gap: 8px;
       }
       .span-full { grid-column: span 12; }
       .span-hero { grid-column: span 7; }
@@ -424,6 +437,21 @@
       border: 1px solid var(--border);
     }
 
+    /* Signature interlocking dark puzzle-notch indicator on top of Hero & Value cards */
+    .bento-hero::after {
+      content: "";
+      position: absolute;
+      bottom: -5px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 28px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--bg);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
     .card-tag {
       display: inline-flex;
       align-items: center;
@@ -433,7 +461,7 @@
       padding: 3px 10px;
       font-size: 11px;
       font-weight: 700;
-      opacity: 0.9;
+      opacity: 0.92;
     }
 
     .card-header-row {
@@ -445,51 +473,54 @@
     }
 
     .hero-metric {
-      font-size: 40px;
+      font-size: 44px;
       font-weight: 800;
-      line-height: 1.02;
+      letter-spacing: -0.045em;
+      line-height: 1.0;
       margin: 4px 0 3px;
     }
-    .hero-unit { font-size: 15px; font-weight: 600; opacity: 0.72; margin-left: 4px; }
-    .hero-sub { font-size: 12.5px; opacity: 0.86; margin-bottom: 12px; }
+    .hero-unit { font-size: 15px; font-weight: 700; opacity: 0.76; margin-left: 4px; }
+    .hero-sub { font-size: 12.5px; font-weight: 600; opacity: 0.84; margin-bottom: 12px; }
 
     .hero-compare-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       height: 34px;
-      border-radius: 10px;
+      border-radius: 999px;
       overflow: hidden;
-      background: rgba(0, 0, 0, 0.16);
+      background: rgba(10, 18, 25, 0.12);
       margin-bottom: 10px;
     }
     .hero-compare-fill {
-      background: rgba(255, 255, 255, 0.24);
-      color: #FFFFFF;
+      background: var(--ink);
+      color: var(--lime);
       display: flex;
       align-items: center;
       height: 100%;
-      padding: 0 11px;
+      padding: 0 12px;
+      border-radius: 999px;
       font-size: 11.5px;
-      font-weight: 700;
+      font-weight: 800;
       min-width: fit-content;
       white-space: nowrap;
       transition: width 0.4s ease;
     }
     .hero-compare-fill.neg {
-      background: rgba(239, 68, 68, 0.72);
+      background: #DC2626;
       color: #FFFFFF;
       width: auto !important;
-      border-radius: 10px;
+      border-radius: 999px;
     }
     .hero-compare-bench {
       flex: 1;
       display: flex;
       align-items: center;
       justify-content: flex-end;
-      padding: 0 10px;
+      padding: 0 12px;
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 700;
+      color: var(--ink);
       opacity: 0.85;
       white-space: nowrap;
     }
@@ -499,18 +530,18 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
       padding-top: 10px;
-      border-top: 1px solid rgba(128, 128, 128, 0.24);
+      border-top: 1px solid rgba(10, 18, 25, 0.16);
     }
-    .mini-stat-label { font-size: 11px; opacity: 0.76; }
-    .mini-stat-val { font-size: 13.5px; font-weight: 700; margin-top: 2px; }
+    .mini-stat-label { font-size: 11px; font-weight: 600; opacity: 0.72; }
+    .mini-stat-val { font-size: 14px; font-weight: 800; margin-top: 2px; }
 
-    .big-num { font-size: 23px; font-weight: 800; line-height: 1.12; margin: 3px 0; }
-    .med-num { font-size: 17px; font-weight: 700; line-height: 1.2; }
+    .big-num { font-size: 26px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.08; margin: 3px 0; }
+    .med-num { font-size: 17px; font-weight: 800; line-height: 1.2; }
 
     .kv-list { display: flex; flex-direction: column; gap: 5px; margin-top: 8px; font-size: 12px; }
     .kv-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .kv-row span:first-child { opacity: 0.78; }
-    .kv-row span:last-child { font-weight: 700; }
+    .kv-row span:first-child { opacity: 0.78; font-weight: 600; }
+    .kv-row span:last-child { font-weight: 800; }
 
     /* ===== STOCK-STYLE LINE CHART (RIGHT-SIDE PRICE AXIS) ===== */
     .chart-header {
@@ -1274,9 +1305,9 @@
       transition: all 0.16s ease;
     }
     .draw-tool-btn.active {
-      background: #5154D6;
-      color: #FFFFFF;
-      border-color: #5154D6;
+      background: var(--pill-active-bg);
+      color: var(--pill-active-fg);
+      border-color: var(--pill-active-bg);
     }
     .draw-tool-btn.danger { color: var(--neg); }
     .draw-tool-btn:active { transform: scale(0.93); }
@@ -1294,7 +1325,7 @@
     .market-chart-box.drawing-active {
       touch-action: none;
       cursor: crosshair;
-      box-shadow: inset 0 0 0 1.5px #5154D6;
+      box-shadow: inset 0 0 0 1.5px #5EB1EA;
     }
     .market-chart-svg {
       width: 100%;
@@ -1362,7 +1393,7 @@
       font-family: inherit;
       outline: none;
     }
-    .vn30-search:focus { border-color: #5154D6; }
+    .vn30-search:focus { border-color: #5EB1EA; }
 
     .vn30-table-head {
       display: grid;
@@ -1425,12 +1456,12 @@
     .market-mode-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      background: var(--surface-2);
+      gap: 5px;
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 15px;
+      border-radius: var(--radius-pill);
       padding: 4px;
-      margin-bottom: 10px;
+      margin-bottom: 6px;
     }
     .market-mode-btn {
       border: none;
@@ -1440,22 +1471,21 @@
       font-size: 12.5px;
       font-weight: 800;
       padding: 8px 10px;
-      border-radius: 11px;
+      border-radius: var(--radius-pill);
       cursor: pointer;
       transition: all 0.18s ease;
       white-space: nowrap;
     }
     .market-mode-btn.active {
-      background: #5154D6;
-      color: #FFFFFF;
-      box-shadow: 0 3px 10px rgba(81, 84, 214, 0.28);
+      background: var(--pill-active-bg);
+      color: var(--pill-active-fg);
     }
 
     .radar-search-row {
       display: flex;
       align-items: center;
       gap: 6px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
     .radar-search-row input {
       flex: 1;
@@ -1484,7 +1514,7 @@
       scrollbar-width: none;
       -webkit-overflow-scrolling: touch;
       padding-bottom: 4px;
-      margin-bottom: 10px;
+      margin-bottom: 6px;
     }
     .radar-chip-strip::-webkit-scrollbar { display: none; }
     .radar-own-dot {
@@ -1500,8 +1530,8 @@
     .radar-bento-2col {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 10px;
+      gap: 6px;
+      margin-bottom: 6px;
     }
     @media (max-width: 365px) {
       .radar-bento-2col { grid-template-columns: 1fr; }
@@ -1511,8 +1541,8 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      background: #E4FF2A;
-      color: #0F1419;
+      background: var(--ink);
+      color: var(--lime);
       padding: 3px 9px;
       border-radius: 999px;
       font-size: 11px;
@@ -1522,9 +1552,9 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      background: rgba(255, 255, 255, 0.16);
-      color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(10, 18, 25, 0.09);
+      color: var(--ink);
+      border: 1px solid rgba(10, 18, 25, 0.26);
       padding: 3px 9px;
       border-radius: 999px;
       font-size: 10.5px;
@@ -1535,9 +1565,9 @@
       position: relative;
       height: 11px;
       border-radius: 999px;
-      background: linear-gradient(90deg, #105E62 0%, #A2C3FF 48%, #F59E0B 78%, #EF4444 100%);
+      background: linear-gradient(90deg, #0D7A5F 0%, #5EB1EA 45%, #F59E0B 78%, #EF4444 100%);
       margin: 12px 0 8px;
-      border: 1px solid rgba(15, 20, 25, 0.14);
+      border: 1px solid rgba(10, 18, 25, 0.16);
     }
     .level-bar-marker {
       position: absolute;
@@ -1545,7 +1575,7 @@
       width: 15px;
       height: 15px;
       border-radius: 50%;
-      background: #0F1419;
+      background: var(--ink);
       border: 2.5px solid #FFFFFF;
       transform: translate(-50%, -50%);
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
@@ -1555,7 +1585,7 @@
       grid-template-columns: 1fr 1fr 1fr;
       font-size: 10px;
       font-weight: 700;
-      color: #0F1419;
+      color: var(--ink);
       gap: 4px;
     }
 
@@ -1566,46 +1596,47 @@
       margin: 10px 0;
     }
     .season-cell {
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 8px 5px;
       text-align: center;
       border: 1px solid var(--border);
       transition: transform 0.14s ease;
     }
     .season-cell.cur-month {
-      border: 2px solid #5154D6;
-      box-shadow: 0 0 0 2px rgba(81, 84, 214, 0.18);
+      border: 2px solid var(--sky);
+      box-shadow: 0 0 0 2px rgba(94, 177, 234, 0.22);
     }
-    .season-cell.pos-strong { background: rgba(16, 94, 98, 0.22); color: #0B4649; }
-    .season-cell.pos-mild { background: rgba(16, 94, 98, 0.10); color: #105E62; }
-    .season-cell.neg-mild { background: rgba(239, 68, 68, 0.10); color: #B91C1C; }
+    .season-cell.pos-strong { background: rgba(13, 122, 95, 0.22); color: #0B5C47; }
+    .season-cell.pos-mild { background: rgba(182, 245, 227, 0.45); color: #0A1219; }
+    .season-cell.neg-mild { background: rgba(252, 216, 244, 0.55); color: #9F1239; }
     .season-cell.neg-strong { background: rgba(239, 68, 68, 0.22); color: #991B1B; }
     .season-cell.neutral { background: var(--surface-2); color: var(--text-muted); }
-    [data-theme="dark"] .season-cell.pos-strong { background: rgba(16, 185, 129, 0.26); color: #6EE7B7; }
-    [data-theme="dark"] .season-cell.pos-mild { background: rgba(16, 185, 129, 0.13); color: #A7F3D0; }
-    [data-theme="dark"] .season-cell.neg-mild { background: rgba(239, 68, 68, 0.14); color: #FCA5A5; }
+    [data-theme="dark"] .season-cell.pos-strong { background: rgba(182, 245, 227, 0.24); color: #B6F5E3; }
+    [data-theme="dark"] .season-cell.pos-mild { background: rgba(182, 245, 227, 0.12); color: #D5FAF0; }
+    [data-theme="dark"] .season-cell.neg-mild { background: rgba(252, 216, 244, 0.14); color: #FCD8F4; }
     [data-theme="dark"] .season-cell.neg-strong { background: rgba(239, 68, 68, 0.28); color: #FECACA; }
     .season-m { font-size: 10.5px; font-weight: 800; opacity: 0.85; }
     .season-ret { font-size: 12.5px; font-weight: 800; margin: 2px 0 1px; }
     .season-win { font-size: 9.5px; font-weight: 700; opacity: 0.78; }
 
+    /* Signature Blossom-Pink Details/Catalysts Card (like "Statistics & Details") */
     .radar-sky-card {
-      background: #A2C3FF;
-      color: #0F1419;
+      background: var(--pink);
+      color: var(--ink);
       border-radius: var(--radius-xl);
       padding: 15px 16px;
-      margin-bottom: 10px;
+      margin-bottom: 6px;
       box-shadow: var(--shadow-card);
     }
     .radar-lag-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      gap: 7px;
       margin: 10px 0;
     }
     .radar-lag-box {
-      background: rgba(255, 255, 255, 0.56);
-      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.62);
+      border-radius: 14px;
       padding: 9px 10px;
     }
     .radar-matrix-row {
@@ -1621,8 +1652,8 @@
 
     /* Peak-by-Trend + Level + Seasonal Visual Charts */
     .radar-chart-card {
-      margin-bottom: 10px;
-      padding: 13px 13px 12px;
+      margin-bottom: 6px;
+      padding: 14px 13px 12px;
     }
     .radar-layer-toggles {
       display: flex;
@@ -1637,19 +1668,19 @@
       font-family: inherit;
       font-size: 11px;
       font-weight: 700;
-      padding: 4px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.15s ease;
     }
     .radar-layer-btn.active {
-      background: #5154D6;
-      border-color: #5154D6;
-      color: #FFFFFF;
+      background: var(--pill-active-bg);
+      border-color: var(--pill-active-bg);
+      color: var(--pill-active-fg);
     }
     .radar-svg-wrap {
       width: 100%;
-      border-radius: 12px;
+      border-radius: 16px;
       background: var(--surface-2);
       padding: 6px 4px 4px;
       overflow: hidden;
@@ -1684,10 +1715,9 @@
       transition: all 0.15s ease;
     }
     .radar-peak-pill.active {
-      background: #5154D6;
-      border-color: #5154D6;
-      color: #FFFFFF;
-      box-shadow: 0 3px 8px rgba(81, 84, 214, 0.28);
+      background: var(--pill-active-bg);
+      border-color: var(--pill-active-bg);
+      color: var(--pill-active-fg);
     }
     .radar-peak-num {
       display: inline-flex;
@@ -1696,16 +1726,16 @@
       width: 17px;
       height: 17px;
       border-radius: 50%;
-      background: #E4FF2A;
-      color: #0F1419;
+      background: var(--ink);
+      color: var(--lime);
       font-size: 10.5px;
       font-weight: 800;
     }
     .radar-peak-detail {
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-left: 3.5px solid #5154D6;
-      border-radius: 14px;
+      border-left: 3.5px solid var(--sky);
+      border-radius: 16px;
       padding: 11px 12px;
       margin-top: 4px;
     }
@@ -1724,14 +1754,14 @@
       border: 1px solid var(--border);
       color: var(--text);
     }
-    .radar-meta-chip.pos { color: var(--pos); border-color: rgba(16, 185, 129, 0.35); }
-    .radar-meta-chip.neg { color: var(--neg); border-color: rgba(239, 68, 68, 0.35); }
+    .radar-meta-chip.pos { color: var(--pos); border-color: rgba(52, 211, 153, 0.35); }
+    .radar-meta-chip.neg { color: var(--neg); border-color: rgba(251, 113, 133, 0.35); }
     .radar-forecast-box {
       margin-top: 8px;
       padding: 10px 11px;
-      border-radius: 13px;
-      background: linear-gradient(135deg, rgba(81, 84, 214, 0.11), rgba(16, 94, 98, 0.11));
-      border: 1px solid rgba(81, 84, 214, 0.24);
+      border-radius: 16px;
+      background: rgba(94, 177, 234, 0.11);
+      border: 1px solid rgba(94, 177, 234, 0.28);
       font-size: 12px;
       line-height: 1.44;
     }
@@ -1744,7 +1774,7 @@
     .radar-scen-pill {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 6px 7px;
       text-align: center;
     }
@@ -1770,8 +1800,8 @@
       white-space: nowrap;
     }
     .radar-season-mode button.active {
-      background: #5154D6;
-      color: #FFFFFF;
+      background: var(--pill-active-bg);
+      color: var(--pill-active-fg);
     }
     .mini-season-strip {
       display: inline-flex;
@@ -1785,10 +1815,10 @@
       border-radius: 2px;
       background: var(--border);
     }
-    .mini-season-bar.peak { background: #10B981; height: 14px; }
-    .mini-season-bar.weak { background: #EF4444; height: 5px; }
-    .mini-season-bar.mid { background: #A2C3FF; height: 9px; }
-    .mini-season-bar.cur { outline: 1.5px solid #5154D6; }
+    .mini-season-bar.peak { background: #34D399; height: 14px; }
+    .mini-season-bar.weak { background: #FB7185; height: 5px; }
+    .mini-season-bar.mid { background: var(--sky); height: 9px; }
+    .mini-season-bar.cur { outline: 1.5px solid var(--lime); }
     .radar-peak-note-row {
       display: flex;
       gap: 6px;
@@ -1800,7 +1830,7 @@
       height: 32px;
       font-size: 11.5px;
       padding: 0 9px;
-      border-radius: 9px;
+      border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
@@ -1809,13 +1839,13 @@
     .radar-peak-note-row button {
       flex-shrink: 0;
       height: 32px;
-      padding: 0 10px;
-      border-radius: 9px;
+      padding: 0 12px;
+      border-radius: 999px;
       border: 0;
-      background: #5154D6;
-      color: #FFFFFF;
+      background: var(--pill-active-bg);
+      color: var(--pill-active-fg);
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
       font-family: inherit;
     }
@@ -2241,10 +2271,10 @@
 
       const STORAGE_KEY = 'bentostock_vn_v1';
       const BADGE_THEMES = [
-        { bg: '#5154D6', fg: '#FFFFFF' },
-        { bg: '#105E62', fg: '#FFFFFF' },
-        { bg: '#E4FF2A', fg: '#0F1419' },
-        { bg: '#A2C3FF', fg: '#0F1419' }
+        { bg: '#C9FF29', fg: '#0A1219' },
+        { bg: '#5EB1EA', fg: '#0A1219' },
+        { bg: '#B6F5E3', fg: '#0A1219' },
+        { bg: '#FCD8F4', fg: '#0A1219' }
       ];
 
       const DEFAULT_PLATFORMS = {
@@ -2755,7 +2785,7 @@
           lastSyncDate: null,
           settings: {
             lang: 'vi',
-            theme: 'light',
+            theme: 'dark',
             privacyMode: false,
             benchmarkRatePct: 6.0,
             benchmarkName: 'Tiết kiệm NH',
@@ -4519,7 +4549,7 @@
       function applyTheme() {
         const theme = state.settings.theme === 'light' ? 'light' : 'dark';
         document.documentElement.setAttribute('data-theme', theme);
-        document.getElementById('meta-theme-color').setAttribute('content', theme === 'dark' ? '#0A0B0E' : '#FFFFFF');
+        document.getElementById('meta-theme-color').setAttribute('content', theme === 'dark' ? '#091118' : '#ECF3F6');
       }
 
       // ===== TAB 5: VN30 MARKET WATCH, DRAWING STUDIO & SEASONALITY RADAR =====
@@ -4958,8 +4988,8 @@
           if (d.type === 'hline') {
             const y = yOf(d.price).toFixed(1);
             return `<g>
-              <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#5154D6" stroke-width="1.5" stroke-dasharray="5 3" />
-              <rect x="${W - padR + 3}" y="${(Number(y) - 8).toFixed(1)}" width="${padR - 5}" height="16" rx="5" fill="#5154D6" />
+              <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#5EB1EA" stroke-width="1.5" stroke-dasharray="5 3" />
+              <rect x="${W - padR + 3}" y="${(Number(y) - 8).toFixed(1)}" width="${padR - 5}" height="16" rx="5" fill="#5EB1EA" />
               <text x="${W - padR + 6}" y="${(Number(y) + 3).toFixed(1)}" fill="#FFFFFF" font-size="9.5" font-weight="700" class="num">${fmtMarketAxis(sym, d.price)}</text>
             </g>`;
           }
@@ -4969,9 +4999,9 @@
             const x2 = (padL + d.x2Ratio * plotW).toFixed(1);
             const y2 = yOf(d.p2).toFixed(1);
             return `<g>
-              <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#5154D6" stroke-width="2" stroke-linecap="round" />
-              <circle cx="${x1}" cy="${y1}" r="3.2" fill="#5154D6" stroke="var(--bg)" stroke-width="1.4" />
-              <circle cx="${x2}" cy="${y2}" r="3.2" fill="#5154D6" stroke="var(--bg)" stroke-width="1.4" />
+              <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#5EB1EA" stroke-width="2" stroke-linecap="round" />
+              <circle cx="${x1}" cy="${y1}" r="3.2" fill="#5EB1EA" stroke="var(--bg)" stroke-width="1.4" />
+              <circle cx="${x2}" cy="${y2}" r="3.2" fill="#5EB1EA" stroke="var(--bg)" stroke-width="1.4" />
             </g>`;
           }
           return '';
@@ -5031,7 +5061,7 @@
         wrap.innerHTML = `
           <div class="bento-card bento-surface" style="margin-bottom:10px;">
             <div class="scope-strip" style="margin-bottom:9px; padding-bottom:2px;">
-              <button class="pill-chip" id="btn-add-custom-sym" style="border-style:dashed; color:#5154D6; border-color:#5154D6;">+ ${isEn ? 'Any Stock' : 'Mã khác'}</button>
+              <button class="pill-chip" id="btn-add-custom-sym" style="border-style:dashed; color:#5EB1EA; border-color:#5EB1EA;">+ ${isEn ? 'Any Stock' : 'Mã khác'}</button>
               ${quickStripSyms.map((s) => {
                 const sEv = evaluateForecast(s);
                 const dot = sEv?.status === 'DEVIATED' ? ' ⚠' : (sEv ? (sEv.fc.direction === 'UP' ? ' ↗' : ' ↘') : '');
@@ -5075,7 +5105,7 @@
                   <marker id="fcArrow-DOWN" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#EF4444" /></marker>
                 </defs>
                 <!-- Future forecast zone background -->
-                <rect x="${futStartX.toFixed(1)}" y="${padT}" width="${(W - padR - futStartX).toFixed(1)}" height="${plotH}" fill="#5154D6" opacity="0.05" />
+                <rect x="${futStartX.toFixed(1)}" y="${padT}" width="${(W - padR - futStartX).toFixed(1)}" height="${plotH}" fill="#5EB1EA" opacity="0.05" />
                 <line x1="${futStartX.toFixed(1)}" y1="${padT}" x2="${futStartX.toFixed(1)}" y2="${padT + plotH}" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3" />
                 <text x="${(futStartX + (W - padR - futStartX) / 2).toFixed(1)}" y="${padT + 11}" text-anchor="middle" fill="var(--text-muted)" font-size="9" font-weight="700">${isEn ? 'Forecast' : 'Dự báo'}</text>
 
@@ -5099,11 +5129,11 @@
                   <text x="${futStartX.toFixed(1)}" y="${H - 5}" text-anchor="end" fill="var(--text-muted)" font-size="9.5" class="num">${marketTimeframe === '5Y' ? `${lastPt.date.slice(5, 7)}/${lastPt.date.slice(2, 4)}` : lastPt.date.slice(5)}</text>
                 ` : ''}
                 ${fc?.endDate ? `
-                  <text x="${(W - padR - 4).toFixed(1)}" y="${H - 5}" text-anchor="end" fill="#5154D6" font-size="9.5" font-weight="800" class="num">${fc.endDate.slice(5)}</text>
+                  <text x="${(W - padR - 4).toFixed(1)}" y="${H - 5}" text-anchor="end" fill="#5EB1EA" font-size="9.5" font-weight="800" class="num">${fc.endDate.slice(5)}</text>
                 ` : ''}
 
                 <!-- Live Preview Layer while drawing / inspecting -->
-                <line id="mkt-preview-line" x1="0" y1="0" x2="0" y2="0" stroke="#5154D6" stroke-width="2" stroke-dasharray="4 3" opacity="0" />
+                <line id="mkt-preview-line" x1="0" y1="0" x2="0" y2="0" stroke="#5EB1EA" stroke-width="2" stroke-dasharray="4 3" opacity="0" />
                 <line id="mkt-crosshair" x1="0" y1="${padT}" x2="0" y2="${padT + plotH}" stroke="var(--text)" stroke-width="1" stroke-dasharray="3 3" opacity="0" />
                 <circle id="mkt-hover-dot" cx="0" cy="0" r="4" fill="${strokeColor}" stroke="var(--bg)" stroke-width="1.8" opacity="0" />
               </svg>
@@ -5412,7 +5442,7 @@
               <button class="pill-chip ${marketBoardFilter === 'LOSS' ? 'active' : ''}" data-mflt="LOSS">${isEn ? 'Losers' : 'Giảm mạnh'}</button>
             </div>
             ${canAddSearched ? `
-              <button type="button" class="btn-secondary" id="btn-add-searched-sym" style="width:100%; margin-bottom:8px; color:#5154D6; border-color:#5154D6;">
+              <button type="button" class="btn-secondary" id="btn-add-searched-sym" style="width:100%; margin-bottom:8px; color:#5EB1EA; border-color:#5EB1EA;">
                 + ${isEn ? `Add & chart ${qStr} (HOSE/HNX/UPCOM)` : `Thêm & vẽ phân tích mã ${qStr}`}
               </button>` : ''}
             <div class="vn30-table-head">
@@ -5428,12 +5458,12 @@
                 if (r.ev?.status === 'DEVIATED') rightMeta = `<span class="text-neg">⚠ ${isEn ? 'Off' : 'Lệch'}</span>`;
                 else if (r.ev?.status === 'EXPIRED') rightMeta = `<span class="text-neg">⌛ ${isEn ? 'Exp' : 'Quá hạn'}</span>`;
                 else if (r.ev?.status === 'TARGET_HIT') rightMeta = `<span class="text-pos">★ ${isEn ? 'Hit' : 'Đạt'}</span>`;
-                else if (r.ev) rightMeta = `<span style="color:#5154D6;">${r.ev.fc.direction === 'UP' ? '↗' : '↘'} ${fmtMarketAxis(r.sym, r.ev.fc.targetPrice)} · ${r.ev.daysLeft}${isEn ? 'd' : 'N'}</span>`;
+                else if (r.ev) rightMeta = `<span style="color:#5EB1EA;">${r.ev.fc.direction === 'UP' ? '↗' : '↘'} ${fmtMarketAxis(r.sym, r.ev.fc.targetPrice)} · ${r.ev.daysLeft}${isEn ? 'd' : 'N'}</span>`;
                 return `
                   <div class="vn30-row ${marketSelectedSym === r.sym ? 'selected-row' : ''}" data-vn30-sym="${r.sym}">
                     <div class="vn30-sym-cell">
                       <span class="vn30-sym-badge" style="${getSymbolColor(r.sym)}">${r.sym}</span>
-                      ${r.hasDraw ? '<span style="font-size:10px; color:#5154D6;">✎</span>' : ''}
+                      ${r.hasDraw ? '<span style="font-size:10px; color:#5EB1EA;">✎</span>' : ''}
                       ${r.isExtra ? '<span style="font-size:9.5px; color:var(--text-muted); font-weight:700;">+</span>' : ''}
                     </div>
                     <div class="num" style="text-align:right; font-weight:700; font-size:13px;">${r.q.price > 0 ? fmtMarketPrice(r.sym, r.q.price) : '—'}</div>
@@ -6338,9 +6368,11 @@
         const yAt = (val) => padT + plotH - ((val - yMin) / Math.max(1e-6, yMax - yMin)) * plotH;
 
         const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-        const gridColor = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(15,20,25,0.08)';
-        const axisText = isDark ? '#9CA3AF' : '#64748B';
-        const lineColor = '#5154D6';
+        const gridColor = isDark ? 'rgba(182,245,227,0.10)' : 'rgba(10,18,25,0.08)';
+        const axisText = isDark ? '#93AABB' : '#526776';
+        const lineColor = isDark ? '#5EB1EA' : '#1B75B8';
+        const accentPin = isDark ? '#C9FF29' : '#0A1219';
+        const accentPinText = isDark ? '#0A1219' : '#C9FF29';
 
         // 1. Level Bands Layer
         let levelSvg = '';
@@ -6353,18 +6385,18 @@
               const hotLower = [...validIdx].reverse().map((i) => `${xAt(i).toFixed(1)},${yAt(metrics.ma200Series[i] * r75).toFixed(1)}`).join(' ');
               const valUpper = validIdx.map((i) => `${xAt(i).toFixed(1)},${yAt(metrics.ma200Series[i] * r30).toFixed(1)}`).join(' ');
               const valLower = [...validIdx].reverse().map((i) => `${xAt(i).toFixed(1)},${yAt(metrics.ma200Series[i] * r10).toFixed(1)}`).join(' ');
-              levelSvg += `<polygon points="${hotUpper} ${hotLower}" fill="rgba(239,68,68,0.14)" />`;
-              levelSvg += `<polygon points="${valUpper} ${valLower}" fill="rgba(16,185,129,0.15)" />`;
+              levelSvg += `<polygon points="${hotUpper} ${hotLower}" fill="rgba(252,216,244,0.22)" />`;
+              levelSvg += `<polygon points="${valUpper} ${valLower}" fill="rgba(182,245,227,0.22)" />`;
             }
           } else {
             const yP95 = yAt(metrics.p95), yP75 = yAt(metrics.p75), yP50 = yAt(metrics.p50), yP30 = yAt(metrics.p30), yP10 = yAt(metrics.p10);
-            levelSvg += `<rect x="${padL}" y="${yP95.toFixed(1)}" width="${histW.toFixed(1)}" height="${Math.max(2, yP75 - yP95).toFixed(1)}" fill="rgba(239,68,68,0.12)" />`;
-            levelSvg += `<rect x="${padL}" y="${yP30.toFixed(1)}" width="${histW.toFixed(1)}" height="${Math.max(2, yP10 - yP30).toFixed(1)}" fill="rgba(16,185,129,0.13)" />`;
-            levelSvg += `<line x1="${padL}" y1="${yP95.toFixed(1)}" x2="${(padL + histW).toFixed(1)}" y2="${yP95.toFixed(1)}" stroke="#EF4444" stroke-width="1" stroke-dasharray="3,3" opacity="0.7" />`;
-            levelSvg += `<line x1="${padL}" y1="${yP50.toFixed(1)}" x2="${(padL + histW).toFixed(1)}" y2="${yP50.toFixed(1)}" stroke="#5154D6" stroke-width="1" stroke-dasharray="4,3" opacity="0.55" />`;
-            levelSvg += `<line x1="${padL}" y1="${yP10.toFixed(1)}" x2="${(padL + histW).toFixed(1)}" y2="${yP10.toFixed(1)}" stroke="#10B981" stroke-width="1" stroke-dasharray="3,3" opacity="0.75" />`;
-            levelSvg += `<text x="${(padL + 4).toFixed(1)}" y="${(yP95 + 10).toFixed(1)}" font-size="8.5" font-weight="700" fill="#EF4444">${isEn ? 'Peak Level' : 'Level Đỉnh'}</text>`;
-            levelSvg += `<text x="${(padL + 4).toFixed(1)}" y="${(yP10 - 3).toFixed(1)}" font-size="8.5" font-weight="700" fill="#10B981">${isEn ? 'Floor Level' : 'Level Sàn'}</text>`;
+            levelSvg += `<rect x="${padL}" y="${yP95.toFixed(1)}" width="${histW.toFixed(1)}" height="${Math.max(2, yP75 - yP95).toFixed(1)}" fill="rgba(252,216,244,0.18)" />`;
+            levelSvg += `<rect x="${padL}" y="${yP30.toFixed(1)}" width="${histW.toFixed(1)}" height="${Math.max(2, yP10 - yP30).toFixed(1)}" fill="rgba(182,245,227,0.18)" />`;
+            levelSvg += `<line x1="${padL}" y1="${yP95.toFixed(1)}" x2="${(padL + histW).toFixed(1)}" y2="${yP95.toFixed(1)}" stroke="#FB7185" stroke-width="1" stroke-dasharray="3,3" opacity="0.8" />`;
+            levelSvg += `<line x1="${padL}" y1="${yP50.toFixed(1)}" x2="${(padL + histW).toFixed(1)}" y2="${yP50.toFixed(1)}" stroke="${lineColor}" stroke-width="1" stroke-dasharray="4,3" opacity="0.55" />`;
+            levelSvg += `<line x1="${padL}" y1="${yP10.toFixed(1)}" x2="${(padL + histW).toFixed(1)}" y2="${yP10.toFixed(1)}" stroke="#34D399" stroke-width="1" stroke-dasharray="3,3" opacity="0.8" />`;
+            levelSvg += `<text x="${(padL + 4).toFixed(1)}" y="${(yP95 + 10).toFixed(1)}" font-size="8.5" font-weight="700" fill="#FB7185">${isEn ? 'Peak Level' : 'Level Đỉnh'}</text>`;
+            levelSvg += `<text x="${(padL + 4).toFixed(1)}" y="${(yP10 - 3).toFixed(1)}" font-size="8.5" font-weight="700" fill="#34D399">${isEn ? 'Floor Level' : 'Level Sàn'}</text>`;
           }
         }
 
@@ -6383,7 +6415,7 @@
           if (metrics.ma200Series[i] > 0) ma200Pts.push(`${xAt(i).toFixed(1)},${yAt(metrics.ma200Series[i]).toFixed(1)}`);
         }
         const ma200Svg = ma200Pts.length > 2
-          ? `<polyline fill="none" stroke="#F59E0B" stroke-width="1.35" stroke-dasharray="4,3" opacity="0.88" points="${ma200Pts.join(' ')}" />`
+          ? `<polyline fill="none" stroke="#FCD8F4" stroke-width="1.45" stroke-dasharray="4,3" opacity="0.92" points="${ma200Pts.join(' ')}" />`
           : '';
 
         // 4. Main Price Line + Subtle Area
@@ -6400,14 +6432,14 @@
           const yBull = yAt(metrics.forecast.bullTarget);
           const yBase = yAt(metrics.forecast.baseTarget);
           const yBear = yAt(metrics.forecast.bearTarget);
-          fcSvg += `<rect x="${xNow.toFixed(1)}" y="${padT}" width="${fcW.toFixed(1)}" height="${plotH}" fill="${isDark ? 'rgba(81,84,214,0.10)' : 'rgba(81,84,214,0.06)'}" />`;
-          fcSvg += `<line x1="${xNow.toFixed(1)}" y1="${padT}" x2="${xNow.toFixed(1)}" y2="${(padT + plotH).toFixed(1)}" stroke="#5154D6" stroke-width="1" stroke-dasharray="2,3" opacity="0.6" />`;
-          fcSvg += `<polygon points="${xNow.toFixed(1)},${yNow.toFixed(1)} ${xEnd.toFixed(1)},${yBull.toFixed(1)} ${xEnd.toFixed(1)},${yBear.toFixed(1)}" fill="rgba(81,84,214,0.11)" />`;
-          fcSvg += `<line x1="${xNow.toFixed(1)}" y1="${yNow.toFixed(1)}" x2="${xEnd.toFixed(1)}" y2="${yBull.toFixed(1)}" stroke="#10B981" stroke-width="1.6" stroke-dasharray="3,2.5" />`;
-          fcSvg += `<line x1="${xNow.toFixed(1)}" y1="${yNow.toFixed(1)}" x2="${xEnd.toFixed(1)}" y2="${yBase.toFixed(1)}" stroke="#5154D6" stroke-width="1.7" stroke-dasharray="4,2" />`;
-          fcSvg += `<line x1="${xNow.toFixed(1)}" y1="${yNow.toFixed(1)}" x2="${xEnd.toFixed(1)}" y2="${yBear.toFixed(1)}" stroke="#EF4444" stroke-width="1.5" stroke-dasharray="3,2.5" />`;
-          fcSvg += `<circle cx="${xNow.toFixed(1)}" cy="${yNow.toFixed(1)}" r="3.5" fill="#5154D6" stroke="#FFFFFF" stroke-width="1.5" />`;
-          fcSvg += `<text x="${(xNow + fcW / 2).toFixed(1)}" y="${(padT + 10).toFixed(1)}" text-anchor="middle" font-size="8.5" font-weight="800" fill="#5154D6">+3M</text>`;
+          fcSvg += `<rect x="${xNow.toFixed(1)}" y="${padT}" width="${fcW.toFixed(1)}" height="${plotH}" fill="${isDark ? 'rgba(94,177,234,0.10)' : 'rgba(94,177,234,0.08)'}" />`;
+          fcSvg += `<line x1="${xNow.toFixed(1)}" y1="${padT}" x2="${xNow.toFixed(1)}" y2="${(padT + plotH).toFixed(1)}" stroke="${lineColor}" stroke-width="1" stroke-dasharray="2,3" opacity="0.65" />`;
+          fcSvg += `<polygon points="${xNow.toFixed(1)},${yNow.toFixed(1)} ${xEnd.toFixed(1)},${yBull.toFixed(1)} ${xEnd.toFixed(1)},${yBear.toFixed(1)}" fill="rgba(94,177,234,0.14)" />`;
+          fcSvg += `<line x1="${xNow.toFixed(1)}" y1="${yNow.toFixed(1)}" x2="${xEnd.toFixed(1)}" y2="${yBull.toFixed(1)}" stroke="#C9FF29" stroke-width="1.8" stroke-dasharray="3,2.5" />`;
+          fcSvg += `<line x1="${xNow.toFixed(1)}" y1="${yNow.toFixed(1)}" x2="${xEnd.toFixed(1)}" y2="${yBase.toFixed(1)}" stroke="${lineColor}" stroke-width="1.7" stroke-dasharray="4,2" />`;
+          fcSvg += `<line x1="${xNow.toFixed(1)}" y1="${yNow.toFixed(1)}" x2="${xEnd.toFixed(1)}" y2="${yBear.toFixed(1)}" stroke="#FB7185" stroke-width="1.6" stroke-dasharray="3,2.5" />`;
+          fcSvg += `<circle cx="${xNow.toFixed(1)}" cy="${yNow.toFixed(1)}" r="3.5" fill="#C9FF29" stroke="#0A1219" stroke-width="1.5" />`;
+          fcSvg += `<text x="${(xNow + fcW / 2).toFixed(1)}" y="${(padT + 10).toFixed(1)}" text-anchor="middle" font-size="8.5" font-weight="800" fill="${lineColor}">+3M</text>`;
         }
 
         // 6. Peak Pins ① ② ③ ④
@@ -6422,13 +6454,13 @@
             const isAct = idx === activeIdx;
             const pinY = Math.max(padT + 9, py - 14);
             if (isAct) {
-              peaksSvg += `<line x1="${px.toFixed(1)}" y1="${py.toFixed(1)}" x2="${px.toFixed(1)}" y2="${(padT + plotH).toFixed(1)}" stroke="#5154D6" stroke-width="1.2" stroke-dasharray="3,3" opacity="0.85" />`;
+              peaksSvg += `<line x1="${px.toFixed(1)}" y1="${py.toFixed(1)}" x2="${px.toFixed(1)}" y2="${(padT + plotH).toFixed(1)}" stroke="#C9FF29" stroke-width="1.2" stroke-dasharray="3,3" opacity="0.85" />`;
             }
             peaksSvg += `
               <g class="radar-peak-pin" data-pidx="${idx}" style="cursor:pointer;">
-                <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${isAct ? 4.2 : 3}" fill="${isAct ? '#E4FF2A' : '#5154D6'}" stroke="#0F1419" stroke-width="1.2" />
-                <circle cx="${px.toFixed(1)}" cy="${pinY.toFixed(1)}" r="${isAct ? 10 : 8.5}" fill="${isAct ? '#5154D6' : '#E4FF2A'}" stroke="${isAct ? '#E4FF2A' : '#0F1419'}" stroke-width="1.5" />
-                <text x="${px.toFixed(1)}" y="${(pinY + 3.4).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="800" fill="${isAct ? '#FFFFFF' : '#0F1419'}">${pk.num}</text>
+                <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${isAct ? 4.2 : 3}" fill="${isAct ? '#C9FF29' : '#5EB1EA'}" stroke="#0A1219" stroke-width="1.2" />
+                <circle cx="${px.toFixed(1)}" cy="${pinY.toFixed(1)}" r="${isAct ? 10 : 8.5}" fill="${isAct ? accentPin : '#B6F5E3'}" stroke="#0A1219" stroke-width="1.5" />
+                <text x="${px.toFixed(1)}" y="${(pinY + 3.4).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="800" fill="${isAct ? accentPinText : '#0A1219'}">${pk.num}</text>
               </g>`;
           });
         }
@@ -6449,8 +6481,8 @@
           <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="5Y Trend Peak & Level Chart">
             <defs>
               <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#5154D6" stop-opacity="0.22" />
-                <stop offset="100%" stop-color="#5154D6" stop-opacity="0.01" />
+                <stop offset="0%" stop-color="${lineColor}" stop-opacity="0.24" />
+                <stop offset="100%" stop-color="${lineColor}" stop-opacity="0.01" />
               </linearGradient>
             </defs>
             ${gridSvg}
@@ -6501,24 +6533,26 @@
 
         let colsSvg = '';
         let wavePts = [];
+        const waveCol = isDark ? '#5EB1EA' : '#1B75B8';
+        const curCol = isDark ? '#C9FF29' : '#0A1219';
+        const haloCol = isDark ? '#1A2835' : '#F2F7F9';
         for (let i = 0; i < 12; i++) {
           const mNum = i + 1;
           const cx = padL + colW * (i + 0.5);
           const v = vals[i];
           const isCur = mNum === curMonth;
           if (isCur) {
-            colsSvg += `<rect x="${(padL + colW * i + 1).toFixed(1)}" y="${padT}" width="${(colW - 2).toFixed(1)}" height="${plotH}" rx="5" fill="rgba(81,84,214,0.16)" stroke="#5154D6" stroke-width="1" />`;
+            colsSvg += `<rect x="${(padL + colW * i + 1).toFixed(1)}" y="${padT}" width="${(colW - 2).toFixed(1)}" height="${plotH}" rx="5" fill="${isDark ? 'rgba(201,255,41,0.14)' : 'rgba(94,177,234,0.18)'}" stroke="${curCol}" stroke-width="1" />`;
           } else if (next3.has(mNum)) {
-            colsSvg += `<rect x="${(padL + colW * i + 1).toFixed(1)}" y="${padT}" width="${(colW - 2).toFixed(1)}" height="${plotH}" rx="4" fill="rgba(162,195,255,0.13)" />`;
+            colsSvg += `<rect x="${(padL + colW * i + 1).toFixed(1)}" y="${padT}" width="${(colW - 2).toFixed(1)}" height="${plotH}" rx="4" fill="rgba(182,245,227,0.10)" />`;
           }
           const bh = Math.max(2, Math.abs(v) * barScale);
           const by = v >= 0 ? yZero - bh : yZero;
-          const fill = v >= 2.5 ? '#105E62' : v > 0 ? '#10B981' : v <= -2.5 ? '#DC2626' : '#F87171';
-          colsSvg += `<rect x="${(cx - barW / 2).toFixed(1)}" y="${by.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="${fill}" opacity="0.88" />`;
+          const fill = v >= 2.5 ? '#0D7A5F' : v > 0 ? '#34D399' : v <= -2.5 ? '#E11D48' : '#FB7185';
+          colsSvg += `<rect x="${(cx - barW / 2).toFixed(1)}" y="${by.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="${fill}" opacity="0.9" />`;
           const valY = v >= 0 ? Math.max(padT + 9, by - 3) : Math.min(padT + plotH - 2, by + bh + 9);
-          const haloCol = isDark ? '#1A1D26' : '#F4F5F8';
-          colsSvg += `<text x="${cx.toFixed(1)}" y="${valY.toFixed(1)}" text-anchor="middle" font-size="8" font-weight="800" fill="${v >= 0 ? '#10B981' : '#EF4444'}" stroke="${haloCol}" stroke-width="2.6" paint-order="stroke">${v >= 0 ? '+' : ''}${v.toFixed(1)}</text>`;
-          colsSvg += `<text x="${cx.toFixed(1)}" y="${(H - 6).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="${isCur ? '800' : '700'}" fill="${isCur ? '#5154D6' : axisText}">${isEn ? `M${mNum}` : `T${mNum}`}${isCur ? '★' : ''}</text>`;
+          colsSvg += `<text x="${cx.toFixed(1)}" y="${valY.toFixed(1)}" text-anchor="middle" font-size="8" font-weight="800" fill="${v >= 0 ? '#34D399' : '#FB7185'}" stroke="${haloCol}" stroke-width="2.6" paint-order="stroke">${v >= 0 ? '+' : ''}${v.toFixed(1)}</text>`;
+          colsSvg += `<text x="${cx.toFixed(1)}" y="${(H - 6).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="${isCur ? '800' : '700'}" fill="${isCur ? curCol : axisText}">${isEn ? `M${mNum}` : `T${mNum}`}${isCur ? '★' : ''}</text>`;
           wavePts.push(`${cx.toFixed(1)},${yCum(cum[i]).toFixed(1)}`);
         }
 
@@ -6526,13 +6560,13 @@
           <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="12-Month Seasonal Wave Chart">
             <line x1="${padL}" y1="${yZero.toFixed(1)}" x2="${(W - padR).toFixed(1)}" y2="${yZero.toFixed(1)}" stroke="${gridColor}" stroke-width="1.2" />
             <text x="${(W - padR + 4).toFixed(1)}" y="${(yZero + 3).toFixed(1)}" font-size="8.5" font-weight="700" fill="${axisText}">0%</text>
-            <text x="${(W - padR + 4).toFixed(1)}" y="${(padT + 10).toFixed(1)}" font-size="8" font-weight="700" fill="#5154D6">${isEn ? 'Wave' : 'Sóng'}</text>
+            <text x="${(W - padR + 4).toFixed(1)}" y="${(padT + 10).toFixed(1)}" font-size="8" font-weight="700" fill="${waveCol}">${isEn ? 'Wave' : 'Sóng'}</text>
             ${colsSvg}
-            <polyline fill="none" stroke="#5154D6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="${wavePts.join(' ')}" />
+            <polyline fill="none" stroke="${waveCol}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="${wavePts.join(' ')}" />
             ${wavePts.map((pt, idx) => {
               const [x, y] = pt.split(',');
               const isCur = idx + 1 === curMonth;
-              return `<circle cx="${x}" cy="${y}" r="${isCur ? 3.8 : 2.3}" fill="${isCur ? '#E4FF2A' : '#5154D6'}" stroke="${isCur ? '#0F1419' : '#FFFFFF'}" stroke-width="1.2" />`;
+              return `<circle cx="${x}" cy="${y}" r="${isCur ? 3.8 : 2.3}" fill="${isCur ? '#C9FF29' : waveCol}" stroke="#0A1219" stroke-width="1.2" />`;
             }).join('')}
           </svg>`;
       }
@@ -6613,7 +6647,7 @@
         const displayPrice = metrics ? metrics.last : getMarketPrice(sym);
         const displayChg = metrics ? metrics.dayChangePct : (vn30Quotes[sym]?.changePct || 0);
 
-        // 1) HERO CARD (#5154D6)
+        // 1) HERO CARD (#5EB1EA)
         const heroHtml = `
           <div class="bento-card bento-hero" style="margin-bottom:10px;">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
@@ -6637,7 +6671,7 @@
                 ${isWeakNow ? `<span class="radar-badge-glass">❄ ${isEn ? `Soft Season M${curMonth}` : `Mùa trầm lắng T${curMonth}`}</span>` : ''}
                 <span class="radar-badge-glass">${dataSource}${metrics ? ` · ${metrics.totalBars}d` : ''}</span>
               </div>
-              ${!isIndexSym(sym) ? `<button type="button" id="btn-radar-quick-buy" style="border:0; background:#E4FF2A; color:#0F1419; font-weight:800; font-size:11.5px; padding:6px 11px; border-radius:999px; cursor:pointer; font-family:inherit;">+ ${isEn ? `Log Buy ${sym}` : `Ghi lệnh mua ${sym}`}</button>` : ''}
+              ${!isIndexSym(sym) ? `<button type="button" id="btn-radar-quick-buy" style="border:1px solid #0A1219; background:#0A1219; color:#C9FF29; font-weight:800; font-size:11.5px; padding:6px 12px; border-radius:999px; cursor:pointer; font-family:inherit;">+ ${isEn ? `Log Buy ${sym}` : `Ghi lệnh mua ${sym}`}</button>` : ''}
             </div>
           </div>`;
 
@@ -6673,7 +6707,7 @@
                 <div style="font-size:13px; font-weight:800; line-height:1.3;">
                   <span class="radar-peak-num" style="margin-right:4px;">${actPeak.num}</span>${pkExp.epochTitle}
                 </div>
-                <span class="num" style="font-size:11.5px; font-weight:800; color:#5154D6; flex-shrink:0;">${fmtDateVN(actPeak.date)}</span>
+                <span class="num" style="font-size:11.5px; font-weight:800; color:#5EB1EA; flex-shrink:0;">${fmtDateVN(actPeak.date)}</span>
               </div>
               <div class="radar-peak-meta num">
                 <span class="radar-meta-chip">${isEn ? 'Peak' : 'Giá đỉnh'}: ${fmtMarketPrice(sym, actPeak.price)}${isIndexSym(sym) ? '' : ' đ'}</span>
@@ -6697,7 +6731,7 @@
             <div class="radar-forecast-box">
               <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;">
                 <strong>🔮 ${isEn ? '3M Trend & Seasonal Forecast' : 'Dự báo 3 tháng theo Trend & Mùa vụ'}</strong>
-                <span class="num" style="font-size:10.5px; font-weight:800; color:#5154D6;">${fc.next3Months.map((m) => (isEn ? `M${m}` : `T${m}`)).join('→')} (${fmtPct(fc.season3MPct)})</span>
+                <span class="num" style="font-size:10.5px; font-weight:800; color:#5EB1EA;">${fc.next3Months.map((m) => (isEn ? `M${m}` : `T${m}`)).join('→')} (${fmtPct(fc.season3MPct)})</span>
               </div>
               <div style="color:var(--text-muted); font-size:11.5px;">
                 ${isEn
@@ -6711,9 +6745,9 @@
                   <div style="font-size:10px; font-weight:700; color:var(--pos);">${fmtPct(fc.bullPct)}</div>
                 </div>
                 <div class="radar-scen-pill">
-                  <div style="font-size:9.5px; font-weight:800; color:#5154D6;">${isEn ? 'Base Case' : 'Cơ sở 3M'}</div>
+                  <div style="font-size:9.5px; font-weight:800; color:#5EB1EA;">${isEn ? 'Base Case' : 'Cơ sở 3M'}</div>
                   <div style="font-size:12px; font-weight:800; margin-top:2px;">${fmtMarketAxis(sym, fc.baseTarget)}</div>
-                  <div style="font-size:10px; font-weight:700; color:#5154D6;">${fmtPct(fc.basePct)}</div>
+                  <div style="font-size:10px; font-weight:700; color:#5EB1EA;">${fmtPct(fc.basePct)}</div>
                 </div>
                 <div class="radar-scen-pill">
                   <div style="font-size:9.5px; font-weight:800; color:var(--neg);">${isEn ? 'Break Trend' : 'Gãy Trend'}</div>
@@ -6886,7 +6920,7 @@
           <div class="bento-card bento-surface">
             <div class="card-header-row" style="margin-bottom:8px;">
               <strong style="font-size:14.5px;">${isEn ? 'VN30 Level & Seasonal Matrix' : 'Ma trận Level & Mùa vụ VN30'}</strong>
-              <span class="num" style="font-size:12px; font-weight:800; color:#5154D6;">${filteredMatrix.length}/30</span>
+              <span class="num" style="font-size:12px; font-weight:800; color:#5EB1EA;">${filteredMatrix.length}/30</span>
             </div>
             <div class="radar-chip-strip">
               ${matrixFilters.map((f) => `<button type="button" class="pill-chip ${radarMatrixFilter === f.id ? 'active' : ''}" data-rmflt="${f.id}">${f.lbl}</button>`).join('')}
