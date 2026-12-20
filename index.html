@@ -4078,12 +4078,21 @@
         return 0;
       }
 
+      function futureISO(daysAhead) {
+        const d = new Date();
+        d.setDate(d.getDate() + daysAhead);
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+
       function evaluateForecast(sym) {
         const fc = state.marketForecasts?.[sym];
         if (!fc) return null;
         const cur = getMarketPrice(sym);
         if (!cur || !fc.entryPrice) return null;
         const movePct = ((cur - fc.entryPrice) / fc.entryPrice) * 100;
+        const today = todayISO();
+        const endDate = fc.endDate || futureISO(30);
+        const daysLeft = Math.round((new Date(endDate + 'T00:00:00') - new Date(today + 'T00:00:00')) / 86400000);
         let status = 'ON_TRACK';
         let deviationPct = 0;
         if (fc.direction === 'UP') {
@@ -4091,22 +4100,26 @@
           else if (fc.invalidationPrice > 0 && cur <= fc.invalidationPrice) {
             status = 'DEVIATED';
             deviationPct = ((cur - fc.entryPrice) / fc.entryPrice) * 100;
+          } else if (daysLeft < 0) {
+            status = 'EXPIRED';
           }
         } else {
           if (fc.targetPrice > 0 && cur <= fc.targetPrice) status = 'TARGET_HIT';
           else if (fc.invalidationPrice > 0 && cur >= fc.invalidationPrice) {
             status = 'DEVIATED';
             deviationPct = ((cur - fc.entryPrice) / fc.entryPrice) * 100;
+          } else if (daysLeft < 0) {
+            status = 'EXPIRED';
           }
         }
-        return { sym, fc, cur, movePct, status, deviationPct };
+        return { sym, fc, cur, movePct, status, deviationPct, endDate, daysLeft };
       }
 
       function getAllDeviatedForecasts() {
         const list = [];
         Object.keys(state.marketForecasts || {}).forEach((sym) => {
           const ev = evaluateForecast(sym);
-          if (ev && ev.status === 'DEVIATED') list.push(ev);
+          if (ev && (ev.status === 'DEVIATED' || ev.status === 'EXPIRED')) list.push(ev);
         });
         return list;
       }
@@ -4117,14 +4130,18 @@
         if (dot) dot.classList.toggle('show', deviated.length > 0);
         if (notifyNew && deviated.length > 0) {
           const isEn = state.settings.lang === 'en';
-          const fresh = deviated.filter((d) => !alertedDeviationKeys.has(`${d.sym}:${d.fc.createdAt}`));
+          const fresh = deviated.filter((d) => !alertedDeviationKeys.has(`${d.sym}:${d.fc.createdAt}:${d.status}`));
           if (fresh.length > 0) {
-            fresh.forEach((d) => alertedDeviationKeys.add(`${d.sym}:${d.fc.createdAt}`));
+            fresh.forEach((d) => alertedDeviationKeys.add(`${d.sym}:${d.fc.createdAt}:${d.status}`));
             const first = fresh[0];
             const dirTxt = first.fc.direction === 'UP' ? (isEn ? 'Bullish' : 'Tăng') : (isEn ? 'Bearish' : 'Giảm');
-            const msg = isEn
-              ? `⚠ Forecast Alert: ${first.sym} moved off-track vs ${dirTxt} forecast (${fmtPct(first.movePct)})!`
-              : `⚠ Cảnh báo lệch hướng: ${first.sym} đang đi ngược dự báo ${dirTxt} (${fmtPct(first.movePct)})!`;
+            const msg = first.status === 'EXPIRED'
+              ? (isEn
+                ? `⌛ Forecast Expired: ${first.sym} passed ${fmtDateVN(first.endDate)} without hitting target!`
+                : `⌛ Quá hạn dự báo: ${first.sym} đã qua ngày ${fmtDateVN(first.endDate)} nhưng chưa đạt mục tiêu!`)
+              : (isEn
+                ? `⚠ Forecast Alert: ${first.sym} moved off-track vs ${dirTxt} forecast (${fmtPct(first.movePct)})!`
+                : `⚠ Cảnh báo lệch hướng: ${first.sym} đang đi ngược dự báo ${dirTxt} (${fmtPct(first.movePct)})!`);
             showToast(msg, 4800);
           }
         }
@@ -4273,10 +4290,13 @@
               <div class="deviation-chip-row">
                 ${deviated.map((d) => {
                   const dirArrow = d.fc.direction === 'UP' ? '↗' : '↘';
+                  const reasonTxt = d.status === 'EXPIRED'
+                    ? (isEn ? 'expired' : 'quá hạn')
+                    : `${isEn ? 'vs' : 'ngược'} ${dirArrow}`;
                   return `<button class="deviation-chip" data-pick-market="${d.sym}">
                     <strong>${d.sym}</strong>
                     <span class="num text-neg">${fmtPct(d.movePct)}</span>
-                    <span style="font-size:10.5px; color:var(--text-muted);">${isEn ? 'vs' : 'ngược'} ${dirArrow}</span>
+                    <span style="font-size:10.5px; color:var(--text-muted);">${reasonTxt}</span>
                   </button>`;
                 }).join('')}
               </div>
@@ -4479,15 +4499,21 @@
         const defaultDir = fc ? fc.direction : 'UP';
         const defaultTarget = fc ? fc.targetPrice : (curPrice > 0 ? (isIndexSym(sym) ? Number((curPrice * 1.05).toFixed(2)) : Math.round((curPrice * 1.05) / 100) * 100) : '');
         const defaultInvalid = fc ? fc.invalidationPrice : (curPrice > 0 ? (isIndexSym(sym) ? Number((curPrice * 0.97).toFixed(2)) : Math.round((curPrice * 0.97) / 100) * 100) : '');
+        const defaultEndDate = fc?.endDate || futureISO(30);
 
         let statusBadgeHtml = `<span style="font-size:11px; color:var(--text-muted);">${isEn ? 'No active forecast yet' : 'Chưa đặt dự báo cho mã này'}</span>`;
         if (ev) {
+          const daysNote = ev.daysLeft > 0
+            ? (isEn ? `${ev.daysLeft}d left` : `còn ${ev.daysLeft}N`)
+            : (ev.daysLeft === 0 ? (isEn ? 'due today' : 'hạn hôm nay') : (isEn ? `expired ${fmtDateVN(ev.endDate)}` : `quá hạn ${fmtDateVN(ev.endDate)}`));
           if (ev.status === 'DEVIATED') {
-            statusBadgeHtml = `<span class="forecast-status-pill deviated">⚠ ${isEn ? `Off-track (${fmtPct(ev.movePct)})` : `Đang lệch hướng (${fmtPct(ev.movePct)})`}</span>`;
+            statusBadgeHtml = `<span class="forecast-status-pill deviated">⚠ ${isEn ? `Off-track (${fmtPct(ev.movePct)})` : `Lệch hướng (${fmtPct(ev.movePct)})`} · ${daysNote}</span>`;
+          } else if (ev.status === 'EXPIRED') {
+            statusBadgeHtml = `<span class="forecast-status-pill deviated">⌛ ${isEn ? `Expired (${fmtDateVN(ev.endDate)})` : `Quá hạn (${fmtDateVN(ev.endDate)})`}</span>`;
           } else if (ev.status === 'TARGET_HIT') {
-            statusBadgeHtml = `<span class="forecast-status-pill hit">★ ${isEn ? `Target Hit (${fmtPct(ev.movePct)})` : `Đã đạt mục tiêu (${fmtPct(ev.movePct)})`}</span>`;
+            statusBadgeHtml = `<span class="forecast-status-pill hit">★ ${isEn ? `Target Hit (${fmtPct(ev.movePct)})` : `Đạt mục tiêu (${fmtPct(ev.movePct)})`}</span>`;
           } else {
-            statusBadgeHtml = `<span class="forecast-status-pill on-track">● ${isEn ? `On Track (${fmtPct(ev.movePct)})` : `Đúng hướng (${fmtPct(ev.movePct)})`}</span>`;
+            statusBadgeHtml = `<span class="forecast-status-pill on-track">● ${isEn ? `On Track` : `Đúng hướng`} · ${daysNote}</span>`;
           }
         }
 
@@ -4567,6 +4593,9 @@
                   <text x="${padL}" y="${H - 5}" fill="var(--text-muted)" font-size="9.5" class="num">${pts[0].date.slice(5)}</text>
                   <text x="${futStartX.toFixed(1)}" y="${H - 5}" text-anchor="end" fill="var(--text-muted)" font-size="9.5" class="num">${lastPt.date.slice(5)}</text>
                 ` : ''}
+                ${fc?.endDate ? `
+                  <text x="${(W - padR - 4).toFixed(1)}" y="${H - 5}" text-anchor="end" fill="#5154D6" font-size="9.5" font-weight="800" class="num">${fc.endDate.slice(5)}</text>
+                ` : ''}
 
                 <!-- Live Preview Layer while drawing / inspecting -->
                 <line id="mkt-preview-line" x1="0" y1="0" x2="0" y2="0" stroke="#5154D6" stroke-width="2" stroke-dasharray="4 3" opacity="0" />
@@ -4593,6 +4622,21 @@
                 <div class="form-group">
                   <label class="form-label" style="font-size:11px;">${isEn ? 'Off-track Alert At' : 'Cảnh báo nếu lệch'}</label>
                   <input id="fc-invalid-inp" class="form-input num" type="number" step="any" value="${defaultInvalid}" style="height:38px; font-size:14px;" />
+                </div>
+                <div class="form-group full">
+                  <label class="form-label" for="fc-end-date" style="font-size:11px;">
+                    <span>${isEn ? 'Forecast End Date' : 'Thời điểm kết thúc dự báo'}</span>
+                    <span style="display:inline-flex; gap:4px;">
+                      <button type="button" class="ticker-mini fc-days-btn" data-fcdays="7" style="padding:2px 7px; font-size:10.5px;">7N</button>
+                      <button type="button" class="ticker-mini fc-days-btn" data-fcdays="14" style="padding:2px 7px; font-size:10.5px;">14N</button>
+                      <button type="button" class="ticker-mini fc-days-btn" data-fcdays="30" style="padding:2px 7px; font-size:10.5px;">30N</button>
+                      <button type="button" class="ticker-mini fc-days-btn" data-fcdays="90" style="padding:2px 7px; font-size:10.5px;">90N</button>
+                    </span>
+                  </label>
+                  <div class="date-vn-wrap">
+                    <input id="fc-end-date" class="form-input" type="date" value="${defaultEndDate}" style="height:38px; font-size:14px;" />
+                    <span class="date-vn-display" id="fc-end-date-display" style="font-size:14px;">${fmtDateVN(defaultEndDate)}</span>
+                  </div>
                 </div>
               </div>
               <div style="display:flex; gap:7px;">
@@ -4642,6 +4686,19 @@
         const btnDown = document.getElementById('fc-dir-down');
         const tgtInp = document.getElementById('fc-target-inp');
         const invInp = document.getElementById('fc-invalid-inp');
+        const endDateInp = document.getElementById('fc-end-date');
+        const endDateDisp = document.getElementById('fc-end-date-display');
+        const syncFcEndDisplay = () => { if (endDateInp && endDateDisp) endDateDisp.textContent = fmtDateVN(endDateInp.value) || 'DD/MM/YYYY'; };
+        if (endDateInp) {
+          endDateInp.addEventListener('input', syncFcEndDisplay);
+          endDateInp.addEventListener('change', syncFcEndDisplay);
+        }
+        wrap.querySelectorAll('.fc-days-btn').forEach((btn) => {
+          btn.onclick = () => {
+            const days = Number(btn.getAttribute('data-fcdays') || 30);
+            if (endDateInp) { endDateInp.value = futureISO(days); syncFcEndDisplay(); }
+          };
+        });
         const setDir = (dir) => {
           activeDir = dir;
           btnUp.classList.toggle('active-up', dir === 'UP');
@@ -4659,6 +4716,7 @@
         document.getElementById('btn-save-forecast').onclick = () => {
           const tVal = parseMarketInputPrice(sym, tgtInp.value);
           const iVal = parseMarketInputPrice(sym, invInp.value);
+          const eDate = endDateInp?.value || futureISO(30);
           if (!curPrice || tVal <= 0 || iVal <= 0) {
             showToast(isEn ? 'Enter valid target & alert prices' : 'Vui lòng nhập giá mục tiêu & mức cảnh báo hợp lệ');
             return;
@@ -4668,11 +4726,12 @@
             entryPrice: curPrice,
             targetPrice: tVal,
             invalidationPrice: iVal,
+            endDate: eDate,
             createdAt: new Date().toISOString()
           };
           saveState();
           renderMarketTab();
-          showToast(isEn ? `Forecast & real-time alert saved for ${sym}` : `Đã lưu dự báo & bật cảnh báo lệch hướng cho ${sym}`);
+          showToast(isEn ? `Forecast saved for ${sym} (until ${fmtDateVN(eDate)})` : `Đã lưu dự báo ${sym} (đến ${fmtDateVN(eDate)})`);
         };
         const delFcBtn = document.getElementById('btn-del-forecast');
         if (delFcBtn) {
@@ -4786,14 +4845,15 @@
               entryPrice: curPrice,
               targetPrice: endPt.price,
               invalidationPrice: invPrice,
+              endDate: endDateInp?.value || futureISO(30),
               createdAt: new Date().toISOString()
             };
             saveState();
             marketDrawTool = 'inspect';
             renderMarketTab();
             showToast(isEn
-              ? `Forecast ${dir === 'UP' ? '↗' : '↘'} ${fmtMarketPrice(sym, endPt.price)} saved!`
-              : `Đã vẽ dự báo ${dir === 'UP' ? 'Tăng ↗' : 'Giảm ↘'} ${fmtMarketPrice(sym, endPt.price)} & bật cảnh báo!`);
+              ? `Forecast ${dir === 'UP' ? '↗' : '↘'} ${fmtMarketPrice(sym, endPt.price)} saved (until ${fmtDateVN(state.marketForecasts[sym].endDate)})`
+              : `Đã vẽ dự báo ${dir === 'UP' ? 'Tăng ↗' : 'Giảm ↘'} ${fmtMarketPrice(sym, endPt.price)} đến ${fmtDateVN(state.marketForecasts[sym].endDate)}!`);
           }
           dragStart = null;
         }
@@ -4820,7 +4880,7 @@
         }).filter((r) => {
           if (qStr && !r.sym.includes(qStr)) return false;
           if (marketBoardFilter === 'FORECAST') return !!r.ev || r.hasDraw;
-          if (marketBoardFilter === 'DEVIATED') return r.ev?.status === 'DEVIATED';
+          if (marketBoardFilter === 'DEVIATED') return r.ev?.status === 'DEVIATED' || r.ev?.status === 'EXPIRED';
           if (marketBoardFilter === 'GAIN') return r.q.changePct > 0;
           if (marketBoardFilter === 'LOSS') return r.q.changePct < 0;
           return true;
@@ -4842,7 +4902,7 @@
             <div class="scope-strip" style="margin-bottom:8px;">
               <button class="pill-chip ${marketBoardFilter === 'ALL' ? 'active' : ''}" data-mflt="ALL">${isEn ? `All (${allSyms.length})` : `Tất cả (${allSyms.length})`}</button>
               <button class="pill-chip ${marketBoardFilter === 'FORECAST' ? 'active' : ''}" data-mflt="FORECAST">${isEn ? `Watched (${fcCount})` : `Dự báo (${fcCount})`}</button>
-              ${devCount > 0 ? `<button class="pill-chip ${marketBoardFilter === 'DEVIATED' ? 'active' : ''}" data-mflt="DEVIATED" style="color:var(--neg); border-color:var(--neg);">⚠ ${isEn ? `Off-track (${devCount})` : `Lệch (${devCount})`}</button>` : ''}
+              ${devCount > 0 ? `<button class="pill-chip ${marketBoardFilter === 'DEVIATED' ? 'active' : ''}" data-mflt="DEVIATED" style="color:var(--neg); border-color:var(--neg);">⚠ ${isEn ? `Alerts (${devCount})` : `Cảnh báo (${devCount})`}</button>` : ''}
               <button class="pill-chip ${marketBoardFilter === 'GAIN' ? 'active' : ''}" data-mflt="GAIN">${isEn ? 'Gainers' : 'Tăng mạnh'}</button>
               <button class="pill-chip ${marketBoardFilter === 'LOSS' ? 'active' : ''}" data-mflt="LOSS">${isEn ? 'Losers' : 'Giảm mạnh'}</button>
             </div>
@@ -4861,8 +4921,9 @@
                 const chgCls = r.q.changePct > 0.01 ? 'pos' : r.q.changePct < -0.01 ? 'neg' : 'flat';
                 let rightMeta = `<span class="num" style="color:var(--text-muted);">${fmtVolCompact(r.q.vol)}</span>`;
                 if (r.ev?.status === 'DEVIATED') rightMeta = `<span class="text-neg">⚠ ${isEn ? 'Off' : 'Lệch'}</span>`;
+                else if (r.ev?.status === 'EXPIRED') rightMeta = `<span class="text-neg">⌛ ${isEn ? 'Exp' : 'Quá hạn'}</span>`;
                 else if (r.ev?.status === 'TARGET_HIT') rightMeta = `<span class="text-pos">★ ${isEn ? 'Hit' : 'Đạt'}</span>`;
-                else if (r.ev) rightMeta = `<span style="color:#5154D6;">${r.ev.fc.direction === 'UP' ? '↗' : '↘'} ${fmtMarketAxis(r.sym, r.ev.fc.targetPrice)}</span>`;
+                else if (r.ev) rightMeta = `<span style="color:#5154D6;">${r.ev.fc.direction === 'UP' ? '↗' : '↘'} ${fmtMarketAxis(r.sym, r.ev.fc.targetPrice)} · ${r.ev.daysLeft}${isEn ? 'd' : 'N'}</span>`;
                 return `
                   <div class="vn30-row ${marketSelectedSym === r.sym ? 'selected-row' : ''}" data-vn30-sym="${r.sym}">
                     <div class="vn30-sym-cell">
