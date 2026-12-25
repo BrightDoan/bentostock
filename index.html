@@ -501,6 +501,8 @@
     }
     .bento-card.file-folded {
       padding-bottom: 26px !important;
+      align-self: start;
+      min-height: 0 !important;
     }
     .bento-card.file-folded .file-body {
       display: none;
@@ -2318,6 +2320,10 @@
       }
     }
   
+    /* Invisible hit-area expansion (>=32px tall) without changing visual size */
+    .tf-btn, .ticker-mini, .draw-tool-btn, .help-tip, .radar-season-mode button, #btn-radar-quick-buy { position: relative; }
+    .tf-btn::after, .ticker-mini::after, .draw-tool-btn::after, .radar-season-mode button::after, #btn-radar-quick-buy::after { content: ""; position: absolute; inset: -6px -2px; }
+    .help-tip::after { content: ""; position: absolute; inset: -9px; border-radius: 50%; }
     /* Lock zoom: no pinch / double-tap zoom, no iOS auto-zoom on input focus */
     html, body { touch-action: pan-x pan-y; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     button, a, .pill-chip, .bento-card { touch-action: manipulation; }
@@ -7687,6 +7693,12 @@
           if (draggingNav) updateFromClientX(e.clientX);
         });
         window.addEventListener('mouseup', finishNavDrag);
+
+        // Click fallback (VoiceOver double-tap, keyboard Enter/Space, programmatic click)
+        btns.forEach((b) => b.addEventListener('click', () => {
+          const tab = b.getAttribute('data-tab');
+          if (tab && tab !== currentTab) switchTab(tab);
+        }));
 
         // Full-screen horizontal swipe between the 5 tabs
         const shell = document.querySelector('.app-shell');
