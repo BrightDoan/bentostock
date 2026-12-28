@@ -2320,6 +2320,43 @@
       }
     }
   
+    /* ===== VN30 Compare & Buy Picks ===== */
+    .cmp-progress { height: 4px; border-radius: 99px; background: rgba(255,255,255,0.10); overflow: hidden; margin: 4px 0 10px; }
+    .cmp-progress span { display: block; height: 100%; background: linear-gradient(90deg, #8CFF00, #FF5D22); transition: width .3s ease; }
+    .cmp-list { display: flex; flex-direction: column; gap: 8px; }
+    .cmp-row { display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 8px; border-radius: 18px; background: rgba(6,11,17,0.38); border: 1px solid rgba(255,255,255,0.07); cursor: pointer; transition: border-color .2s, background .2s; }
+    .cmp-row.sel { border-color: #8CFF00; background: rgba(140,255,0,0.08); }
+    .cmp-rank { width: 14px; font-size: 11px; font-weight: 800; color: rgba(255,255,255,0.45); text-align: center; flex-shrink: 0; }
+    .cmp-ring { width: 38px; height: 38px; flex-shrink: 0; }
+    .cmp-main { flex: 1; min-width: 0; }
+    .cmp-title { display: flex; align-items: center; gap: 7px; min-width: 0; }
+    .cmp-name { font-size: 12.5px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+    .cmp-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+    .cmp-tag { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 99px; background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.72); white-space: nowrap; }
+    .cmp-tag.good { background: rgba(140,255,0,0.14); color: #B8FF5C; }
+    .cmp-tag.bad { background: rgba(255,93,34,0.16); color: #FF9A70; }
+    .cmp-side { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
+    .cmp-verdict { font-size: 10.5px; font-weight: 800; padding: 3px 9px; border-radius: 99px; white-space: nowrap; }
+    .cmp-verdict.buy { background: #8CFF00; color: #060B11; }
+    .cmp-verdict.watch { background: rgba(140,255,0,0.18); color: #C8FF6A; }
+    .cmp-verdict.neutral { background: rgba(255,255,255,0.10); color: rgba(255,255,255,0.75); }
+    .cmp-verdict.wait { background: rgba(255,93,34,0.20); color: #FF8A5C; }
+    .cmp-check { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 800; border: 1.5px solid rgba(255,255,255,0.28); color: rgba(255,255,255,0.7); }
+    .cmp-row.sel .cmp-check { background: #8CFF00; border-color: #8CFF00; color: #060B11; }
+    .cmp-panel { margin: 2px 0 12px; padding: 12px; border-radius: 20px; background: rgba(6,11,17,0.55); border: 1px solid rgba(140,255,0,0.22); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+    .cmp-grid { display: grid; gap: 7px 8px; align-items: center; }
+    .cmp-col-head { display: flex; justify-content: center; }
+    .cmp-lbl { font-size: 11px; color: rgba(255,255,255,0.6); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cmp-val { font-size: 12.5px; font-weight: 800; color: #fff; text-align: center; padding: 3px 0; border-radius: 10px; }
+    .cmp-val.best { background: rgba(140,255,0,0.16); color: #B8FF5C; }
+    .cmp-actions { display: flex; flex-direction: column; gap: 5px; margin-top: 4px; }
+    .cmp-act { position: relative; border: 1px solid rgba(255,255,255,0.18); background: transparent; color: #fff; font: inherit; font-size: 11px; font-weight: 700; padding: 6px 4px; border-radius: 99px; cursor: pointer; white-space: nowrap; }
+    .cmp-act.buy { background: #8CFF00; border-color: #8CFF00; color: #060B11; }
+    .cmp-hint { font-size: 11px; color: rgba(255,255,255,0.55); text-align: center; margin-top: 8px; }
+    .cmp-foot { display: flex; justify-content: space-between; margin-top: 10px; }
+    .cmp-link { position: relative; background: none; border: 0; color: #8CFF00; font: inherit; font-size: 12px; font-weight: 700; padding: 8px 2px; cursor: pointer; }
+    .cmp-link:disabled { opacity: .4; }
+    .cmp-note { font-size: 10.5px; line-height: 1.45; color: rgba(255,255,255,0.5); margin-top: 4px; }
     /* Invisible hit-area expansion (>=32px tall) without changing visual size */
     .tf-btn, .ticker-mini, .draw-tool-btn, .help-tip, .radar-season-mode button, #btn-radar-quick-buy { position: relative; }
     .tf-btn::after, .ticker-mini::after, .draw-tool-btn::after, .radar-season-mode button::after, #btn-radar-quick-buy::after { content: ""; position: absolute; inset: -6px -2px; }
@@ -7138,6 +7175,252 @@
         }
       }
 
+      // ===== VN30 COMPARE & BUY-SUGGESTION ENGINE =====
+      // Composite score 0–100 = Level 35% + Seasonality 25% + Trend 25% + Risk 15%
+      const VN30_CMP_KEY = 'bentostock_vn30cmp_v1';
+      let vn30Cmp = { day: '', rows: {} };   // rows[sym] = lite metrics (no history)
+      let vn30CmpScanning = false;
+      let vn30CmpProgress = 0;
+      let vn30CmpSort = 'score';
+      let vn30CmpShowAll = false;
+      const vn30CmpSelected = [];
+      try {
+        const raw = JSON.parse(localStorage.getItem(VN30_CMP_KEY) || 'null');
+        if (raw && raw.rows) vn30Cmp = raw;
+      } catch (e) {}
+
+      function vn30CmpToday() {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+
+      function liteVn30Metrics(m, source) {
+        if (!m) return { ok: false, source };
+        const cm = new Date().getMonth();
+        const mo = m.months?.[cm] || {};
+        return {
+          ok: true, source,
+          last: m.last, levelPosPct: m.levelPosPct, levelZoneKey: m.levelZoneKey,
+          pctVsMA200: m.pctVsMA200, trendKey: m.trendKey, ret3M: m.ret3M, ret1Y: m.ret1Y,
+          volatilityAnn: m.volatilityAnn, drawdown52W: m.drawdown52W,
+          monthMed: mo.medianReturn ?? null, monthWin: mo.winRate ?? null, monthCnt: mo.count || 0
+        };
+      }
+
+      function scoreVn30(sym, lite) {
+        const p = VN30_PROFILES[sym] || {};
+        const cm = new Date().getMonth() + 1;
+        const nm = (cm % 12) + 1;
+        const clamp = (v) => Math.max(0, Math.min(100, v));
+        const has = !!(lite && lite.ok);
+        const isEn = state.settings.lang === 'en';
+        const reasons = [];
+
+        // 1) Level (cheaper = better)
+        const level = has && Number.isFinite(lite.levelPosPct) ? clamp(100 - lite.levelPosPct) : 50;
+        if (has && Number.isFinite(lite.levelPosPct)) {
+          const L = Math.round(lite.levelPosPct);
+          if (L <= 20) reasons.push({ good: true, t: isEn ? `Level ${L}% · floor` : `Level ${L}% · vùng đáy` });
+          else if (L <= 42) reasons.push({ good: true, t: isEn ? `Level ${L}% · accumulate` : `Level ${L}% · vùng gom` });
+          else if (L >= 85) reasons.push({ good: false, t: isEn ? `Level ${L}% · hot` : `Level ${L}% · vùng nóng` });
+        }
+
+        // 2) Seasonality (profile + measured 5Y month stats)
+        let season = 50;
+        const peaks = p.peakMonths || [], weaks = p.weakMonths || [];
+        if (peaks.includes(cm)) { season += 28; reasons.push({ good: true, t: isEn ? `🔥 In season M${cm}` : `🔥 Vào mùa T${cm}` }); }
+        else if (peaks.includes(nm)) { season += 14; reasons.push({ good: true, t: isEn ? `Season starts M${nm}` : `Sắp vào mùa T${nm}` }); }
+        if (weaks.includes(cm)) { season -= 28; reasons.push({ good: false, t: isEn ? `Weak month M${cm}` : `Tháng yếu T${cm}` }); }
+        else if (weaks.includes(nm)) season -= 8;
+        if (has && lite.monthCnt >= 3 && lite.monthMed !== null) {
+          season += Math.max(-18, Math.min(18, lite.monthMed * 4));
+          if (lite.monthWin !== null) season += (lite.monthWin - 50) * 0.25;
+        }
+        season = clamp(season);
+
+        // 3) Trend (uptrend pullback is the sweet spot)
+        const trendMap = { pullback_up: 88, strong_up: 78, recovering: 62, sideways: 50, downtrend: 18 };
+        let trend = has ? (trendMap[lite.trendKey] ?? 50) : 50;
+        if (has && Number.isFinite(lite.pctVsMA200)) {
+          const v = lite.pctVsMA200;
+          if (v > 25) { trend -= 22; reasons.push({ good: false, t: isEn ? `Stretched +${Math.round(v)}% MA200` : `Kéo căng +${Math.round(v)}% MA200` }); }
+          else if (v >= 0 && v <= 10) reasons.push({ good: true, t: isEn ? `Near MA200 +${v.toFixed(0)}%` : `Sát MA200 +${v.toFixed(0)}%` });
+          else if (v < -15) reasons.push({ good: false, t: isEn ? `${Math.round(v)}% below MA200` : `Dưới MA200 ${Math.round(v)}%` });
+        }
+        if (has && lite.trendKey === 'downtrend' && !reasons.some((r) => /MA200/.test(r.t))) reasons.push({ good: false, t: 'Downtrend' });
+        trend = clamp(trend);
+
+        // 4) Risk (lower volatility, moderate drawdown)
+        let risk = 50;
+        if (has && Number.isFinite(lite.volatilityAnn)) {
+          risk = clamp(100 - Math.max(0, (lite.volatilityAnn - 18) * 2.2));
+          if (lite.volatilityAnn < 22) reasons.push({ good: true, t: isEn ? 'Low volatility' : 'Biến động thấp' });
+        }
+        if (has && Number.isFinite(lite.drawdown52W) && lite.drawdown52W <= -12 && lite.drawdown52W >= -35) risk = clamp(risk + 8);
+
+        const score = Math.round(level * 0.35 + season * 0.25 + trend * 0.25 + risk * 0.15);
+        let verdict;
+        if (score >= 68) verdict = { k: 'buy', t: isEn ? 'Priority buy' : 'Ưu tiên mua' };
+        else if (score >= 55) verdict = { k: 'watch', t: isEn ? 'Accumulate' : 'Gom dần' };
+        else if (score >= 42) verdict = { k: 'neutral', t: isEn ? 'Neutral' : 'Trung tính' };
+        else verdict = { k: 'wait', t: isEn ? 'Wait' : 'Chờ thêm' };
+        reasons.sort((a, b) => Number(b.good) - Number(a.good));
+        return { sym, score, level, season, trend, risk, verdict, reasons: reasons.slice(0, 3), limited: !has, lite: lite || {} };
+      }
+
+      async function scanVn30Compare(force = false) {
+        if (vn30CmpScanning) return;
+        const today = vn30CmpToday();
+        if (force || vn30Cmp.day !== today) vn30Cmp = { day: today, rows: {} };
+        const todo = VN30_SYMBOLS.filter((s) => force || !vn30Cmp.rows[s] || !vn30Cmp.rows[s].ok);
+        if (!todo.length) return;
+        vn30CmpScanning = true;
+        vn30CmpProgress = VN30_SYMBOLS.length - todo.length;
+        renderVn30CompareBody();
+        let i = 0;
+        const worker = async () => {
+          while (i < todo.length) {
+            const s = todo[i++];
+            try {
+              const res = await fetchRadarHistory(s, force);
+              const m = res.data && res.data.length > 30 ? computeRadarMetrics(res.data, VN30_PROFILES[s] || null) : null;
+              vn30Cmp.rows[s] = liteVn30Metrics(m, res.source);
+            } catch (e) {
+              vn30Cmp.rows[s] = { ok: false, source: 'error' };
+            }
+            vn30CmpProgress++;
+            if (vn30CmpProgress % 3 === 0) renderVn30CompareBody();
+          }
+        };
+        await Promise.all([worker(), worker(), worker(), worker()]);
+        vn30CmpScanning = false;
+        vn30Cmp.at = Date.now();
+        try { localStorage.setItem(VN30_CMP_KEY, JSON.stringify(vn30Cmp)); } catch (e) {}
+        renderVn30CompareBody();
+      }
+
+      function renderVn30CompareBody() {
+        const box = document.getElementById('vn30-cmp-body');
+        if (!box) return;
+        const isEn = state.settings.lang === 'en';
+        const ownedSet = new Set((state.lots || []).map((l) => l.symbol.toUpperCase()));
+        const scored = VN30_SYMBOLS.map((s) => scoreVn30(s, vn30Cmp.rows[s]));
+        const limitedCount = scored.filter((r) => r.limited).length;
+        const sortKey = { score: 'score', level: 'level', season: 'season', trend: 'trend' }[vn30CmpSort] || 'score';
+        scored.sort((a, b) => b[sortKey] - a[sortKey] || b.score - a.score);
+        const list = vn30CmpShowAll ? scored : scored.slice(0, 5);
+        const metaEl = document.getElementById('vn30-cmp-meta');
+        if (metaEl) metaEl.textContent = vn30CmpScanning ? `${vn30CmpProgress}/${VN30_SYMBOLS.length}` : `Top ${scored[0]?.sym || ''}`;
+
+        const sorts = [
+          ['score', isEn ? 'Overall' : 'Điểm tổng'],
+          ['level', isEn ? 'Cheapest' : 'Rẻ nhất'],
+          ['season', isEn ? 'Season' : 'Mùa vụ'],
+          ['trend', isEn ? 'Trend' : 'Xu hướng']
+        ];
+        const ring = (v, k) => {
+          const col = k === 'buy' ? '#8CFF00' : k === 'watch' ? '#C8FF6A' : k === 'neutral' ? 'rgba(255,255,255,0.55)' : '#FF5D22';
+          const C = 2 * Math.PI * 15;
+          return `<svg class="cmp-ring" viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="15" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="4"/><circle cx="19" cy="19" r="15" fill="none" stroke="${col}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${(C * v / 100).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 19 19)"/><text x="19" y="23" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">${v}</text></svg>`;
+        };
+
+        const rowsHtml = list.map((r, idx) => {
+          const p = VN30_PROFILES[r.sym] || {};
+          const sel = vn30CmpSelected.includes(r.sym);
+          return `
+            <div class="cmp-row ${sel ? 'sel' : ''}" data-cmpsym="${r.sym}" role="button" tabindex="0">
+              <span class="cmp-rank">${idx + 1}</span>
+              ${ring(r.score, r.verdict.k)}
+              <div class="cmp-main">
+                <div class="cmp-title"><span class="vn30-sym-badge" style="${getSymbolColor(r.sym)}">${r.sym}</span><span class="cmp-name">${ownedSet.has(r.sym) ? '<span class="radar-own-dot"></span>' : ''}${isEn ? (p.nameEn || r.sym) : (p.name || r.sym)}</span></div>
+                <div class="cmp-tags">${r.reasons.length ? r.reasons.map((x) => `<span class="cmp-tag ${x.good ? 'good' : 'bad'}">${x.t}</span>`).join('') : `<span class="cmp-tag">${isEn ? 'No strong signal' : 'Chưa có tín hiệu rõ'}</span>`}</div>
+              </div>
+              <div class="cmp-side">
+                <span class="cmp-verdict ${r.verdict.k}">${r.verdict.t}</span>
+                <span class="cmp-check">${sel ? '✓' : '+'}</span>
+              </div>
+            </div>`;
+        }).join('');
+
+        // Side-by-side compare panel
+        const selRows = vn30CmpSelected.map((s) => scored.find((r) => r.sym === s)).filter(Boolean);
+        let compareHtml = '';
+        if (selRows.length >= 1) {
+          const fmtN = (v, d = 0, sign = false) => (Number.isFinite(v) ? `${sign && v > 0 ? '+' : ''}${v.toFixed(d)}` : '—');
+          const metrics = [
+            { lbl: isEn ? 'Score' : 'Điểm tổng', get: (r) => r.score, fmt: (v) => fmtN(v), best: 'max' },
+            { lbl: 'Level', get: (r) => r.lite.levelPosPct, fmt: (v) => (Number.isFinite(v) ? `${Math.round(v)}%` : '—'), best: 'min' },
+            { lbl: isEn ? `M${new Date().getMonth() + 1} median` : `T${new Date().getMonth() + 1} TB lịch sử`, get: (r) => r.lite.monthMed, fmt: (v) => (Number.isFinite(v) ? `${fmtN(v, 1, true)}%` : '—'), best: 'max' },
+            { lbl: isEn ? 'vs MA200' : 'So MA200', get: (r) => r.lite.pctVsMA200, fmt: (v) => (Number.isFinite(v) ? `${fmtN(v, 1, true)}%` : '—'), best: 'absmin' },
+            { lbl: '3M', get: (r) => r.lite.ret3M, fmt: (v) => (Number.isFinite(v) ? `${fmtN(v, 1, true)}%` : '—'), best: 'max' },
+            { lbl: isEn ? 'Volatility' : 'Biến động', get: (r) => r.lite.volatilityAnn, fmt: (v) => (Number.isFinite(v) ? `${Math.round(v)}%` : '—'), best: 'min' }
+          ];
+          const bestIdx = (m) => {
+            if (selRows.length < 2) return -1;
+            const vals = selRows.map((r) => m.get(r));
+            if (vals.some((v) => !Number.isFinite(v))) return -1;
+            const key = m.best === 'absmin' ? vals.map((v) => Math.abs(v)) : vals;
+            const target = m.best === 'max' ? Math.max(...key) : Math.min(...key);
+            return key.indexOf(target);
+          };
+          compareHtml = `
+            <div class="cmp-panel">
+              <div class="cmp-grid" style="grid-template-columns: 78px repeat(${selRows.length}, minmax(0,1fr));">
+                <span></span>${selRows.map((r) => `<span class="cmp-col-head"><span class="vn30-sym-badge" style="${getSymbolColor(r.sym)}">${r.sym}</span></span>`).join('')}
+                ${metrics.map((m) => {
+                  const b = bestIdx(m);
+                  return `<span class="cmp-lbl">${m.lbl}</span>${selRows.map((r, i) => `<span class="cmp-val num ${i === b ? 'best' : ''}">${m.fmt(m.get(r))}</span>`).join('')}`;
+                }).join('')}
+                <span></span>${selRows.map((r) => `<span class="cmp-actions"><button type="button" class="cmp-act" data-cmpgo="${r.sym}">${isEn ? 'Radar' : 'Phân tích'}</button><button type="button" class="cmp-act buy" data-cmpbuy="${r.sym}">${isEn ? '+ Buy' : '+ Mua'}</button></span>`).join('')}
+              </div>
+              ${selRows.length < 2 ? `<div class="cmp-hint">${isEn ? 'Pick 1–2 more tickers to compare side by side' : 'Chọn thêm 1–2 mã để so sánh cạnh nhau'}</div>` : ''}
+            </div>`;
+        }
+
+        box.innerHTML = `
+          <div class="radar-chip-strip">
+            ${sorts.map(([k, l]) => `<button type="button" class="pill-chip ${vn30CmpSort === k ? 'active' : ''}" data-cmpsort="${k}">${l}</button>`).join('')}
+          </div>
+          ${vn30CmpScanning ? `<div class="cmp-progress"><span style="width:${Math.round((vn30CmpProgress / VN30_SYMBOLS.length) * 100)}%"></span></div>` : ''}
+          ${compareHtml}
+          <div class="cmp-list">${rowsHtml}</div>
+          <div class="cmp-foot">
+            <button type="button" class="cmp-link" id="btn-cmp-more">${vn30CmpShowAll ? (isEn ? 'Show top 5' : 'Thu gọn Top 5') : (isEn ? `Show all ${scored.length}` : `Xem tất cả ${scored.length} mã`)}</button>
+            <button type="button" class="cmp-link" id="btn-cmp-rescan" ${vn30CmpScanning ? 'disabled' : ''}>${isEn ? 'Rescan' : 'Quét lại'}</button>
+          </div>
+          <div class="cmp-note">${limitedCount && !vn30CmpScanning ? (isEn ? `${limitedCount} tickers lack 5Y data → scored by season profile only. ` : `${limitedCount} mã thiếu dữ liệu 5Y → chỉ chấm theo hồ sơ mùa vụ. `) : ''}${isEn ? 'Tap a row to compare (max 3). Score = Level 35% · Season 25% · Trend 25% · Risk 15%. For reference only, not investment advice.' : 'Chạm vào mã để so sánh (tối đa 3). Điểm = Level 35% · Mùa vụ 25% · Xu hướng 25% · Rủi ro 15%. Chỉ để tham khảo, không phải khuyến nghị đầu tư.'}</div>`;
+
+        box.querySelectorAll('[data-cmpsort]').forEach((b) => { b.onclick = () => { vn30CmpSort = b.getAttribute('data-cmpsort'); renderVn30CompareBody(); }; });
+        box.querySelectorAll('[data-cmpsym]').forEach((row) => {
+          row.onclick = () => {
+            const s = row.getAttribute('data-cmpsym');
+            const at = vn30CmpSelected.indexOf(s);
+            if (at >= 0) vn30CmpSelected.splice(at, 1);
+            else { if (vn30CmpSelected.length >= 3) vn30CmpSelected.shift(); vn30CmpSelected.push(s); }
+            renderVn30CompareBody();
+          };
+        });
+        box.querySelectorAll('[data-cmpgo]').forEach((b) => { b.onclick = (e) => { e.stopPropagation(); loadAndRenderRadar(b.getAttribute('data-cmpgo'), false); window.scrollTo({ top: 0, behavior: 'smooth' }); }; });
+        box.querySelectorAll('[data-cmpbuy]').forEach((b) => {
+          b.onclick = (e) => {
+            e.stopPropagation();
+            const s = b.getAttribute('data-cmpbuy');
+            switchTab('add'); switchAddSubTab('buy');
+            const inp = document.getElementById('inp-symbol');
+            if (inp) { inp.value = s; document.getElementById('btn-fetch-one')?.click(); }
+          };
+        });
+        const more = document.getElementById('btn-cmp-more');
+        if (more) more.onclick = () => { vn30CmpShowAll = !vn30CmpShowAll; renderVn30CompareBody(); };
+        const rescan = document.getElementById('btn-cmp-rescan');
+        if (rescan) rescan.onclick = () => scanVn30Compare(true);
+
+        const retryFailed = VN30_SYMBOLS.some((s) => vn30Cmp.rows[s] && !vn30Cmp.rows[s].ok) && Date.now() - (vn30Cmp.at || 0) > 10 * 60 * 1000;
+        if (!vn30CmpScanning && (vn30Cmp.day !== vn30CmpToday() || retryFailed || VN30_SYMBOLS.some((s) => !vn30Cmp.rows[s]))) {
+          setTimeout(() => scanVn30Compare(false), 50);
+        }
+      }
+
       async function loadAndRenderRadar(sym, force = false) {
         const nextSym = String(sym || 'VN30').trim().toUpperCase().replace(/[^A-Z0-9]/g, '') || 'VN30';
         if (nextSym !== radarSelectedSym) radarSelectedPeakIdx = -1;
@@ -7503,6 +7786,12 @@
             </div>
           </div>`;
 
+        const vn30CmpCardHtml = `
+          <div class="bento-card bento-surface cmp-card ${foldedFiles.has('rad-cmp') ? 'file-folded' : ''}">
+            ${fileFolderBarHtml('rad-cmp', isEn ? 'VN30 Compare & Buy Picks' : 'So sánh & Gợi ý mua VN30', `<span id="vn30-cmp-meta">…</span>`)}
+            <div class="file-body"><div id="vn30-cmp-body"></div></div>
+          </div>`;
+
         root.innerHTML = `
           <form class="radar-search-row" id="radar-search-form">
             <input id="radar-sym-inp" class="form-input" type="text" value="${sym}" placeholder="${isEn ? 'Ticker (HPG, VN30, DGC...)' : 'Nhập mã (HPG, VN30, DGC...)'}" />
@@ -7514,6 +7803,7 @@
           </div>
           <div class="radar-file-deck">
             ${heroHtml}
+            ${vn30CmpCardHtml}
             ${peakChartHtml}
             ${twoColHtml}
             ${heatmapHtml}
@@ -7523,6 +7813,7 @@
         `;
 
         bindFileFolderToggles(root);
+        renderVn30CompareBody();
 
         // Bind Radar events
         const form = document.getElementById('radar-search-form');
