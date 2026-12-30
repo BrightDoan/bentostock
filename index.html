@@ -15,121 +15,118 @@
   <link rel="apple-touch-icon" href="./icon.svg" />
   <style>
     :root {
-      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      --radius-xl: 26px;
-      --radius-lg: 22px;
-      --radius-md: 15px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --radius-xl: 28px;
+      --radius-lg: 24px;
+      --radius-md: 18px;
       --radius-pill: 999px;
-      --transition: 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-      --ink: #060B11;
-      --acid-lime: #8CFF00;
-      --solar-orange: #FF5D22;
-      --neon-yellow: #8CFF00;
-      --file-crimson: radial-gradient(125% 118% at 80% -8%, #FF5D22 0%, #8C2607 46%, #0D0B0E 100%);
-      --file-amber: radial-gradient(125% 118% at 80% -8%, #8CFF00 0%, #2C6900 44%, #070E0A 100%);
-      --file-cobalt: radial-gradient(125% 118% at 80% -8%, #1E324B 0%, #0E1826 48%, #060B11 100%);
-      --file-emerald: radial-gradient(125% 118% at 80% -8%, #4CD900 0%, #144A18 46%, #060D09 100%);
-      --file-plasma: radial-gradient(120% 115% at 88% -5%, #C94A1F 0%, #2A3F12 48%, #070C13 100%), #070C13;
+      --transition: 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      --ink: #0B0B0D;
+      --lime: #B8FF00;
+      --acid-lime: #B8FF00;
+      --solar-orange: #FF453A;
+      --neon-yellow: #B8FF00;
+      --slab-mid: #78787C;
+      --slab-dark: #222225;
+      --file-crimson: #1C1C1F;
+      --file-amber: #B8FF00;
+      --file-cobalt: #161618;
+      --file-emerald: #1C1C1F;
+      --file-plasma: #1C1C1F;
     }
 
-    /* ===== DARK MODE — Obsidian + Acid Lime (#8CFF00) + Solar Orange (#FF5D22) File Deck ===== */
+    /* ===== DARK MODE — Pure Onyx (#0B0B0D) + Electric Lime (#B8FF00) + Crisp White ===== */
     html[data-theme="dark"] {
-      --bg: #060B11;
-      --surface: #0D1520;
-      --surface-2: rgba(255, 255, 255, 0.07);
-      --border: rgba(255, 255, 255, 0.13);
+      --bg: #0B0B0D;
+      --surface: #1A1A1D;
+      --surface-2: #242428;
+      --border: rgba(255, 255, 255, 0.09);
       --text: #FFFFFF;
-      --text-muted: rgba(255, 255, 255, 0.66);
+      --text-muted: rgba(255, 255, 255, 0.56);
 
-      --card-hero-bg: var(--file-crimson);
+      --card-hero-bg: #1A1A1D;
       --card-hero-fg: #FFFFFF;
-
-      --card-value-bg: var(--file-amber);
+      --card-value-bg: #1A1A1D;
       --card-value-fg: #FFFFFF;
-
-      --card-opp-bg: var(--file-emerald);
+      --card-opp-bg: #1A1A1D;
       --card-opp-fg: #FFFFFF;
-
-      --card-alert-bg: var(--file-plasma);
+      --card-alert-bg: #222226;
       --card-alert-fg: #FFFFFF;
 
-      --pill-bg: rgba(15, 23, 35, 0.85);
-      --pill-border: rgba(255, 255, 255, 0.15);
-      --pill-active-bg: #8CFF00;
-      --pill-active-fg: #060B11;
+      --pill-bg: #1D1D20;
+      --pill-border: rgba(255, 255, 255, 0.08);
+      --pill-active-bg: #B8FF00;
+      --pill-active-fg: #0B0B0D;
 
-      --nav-bg: rgba(10, 17, 26, 0.88);
-      --nav-border: rgba(255, 255, 255, 0.15);
-      --nav-active-bg: #8CFF00;
-      --nav-active-fg: #060B11;
-      --nav-fg: rgba(255, 255, 255, 0.68);
+      --nav-bg: #141417;
+      --nav-border: rgba(255, 255, 255, 0.10);
+      --nav-active-bg: #B8FF00;
+      --nav-active-fg: #0B0B0D;
+      --nav-fg: rgba(255, 255, 255, 0.58);
 
-      --pos: #8CFF00;
-      --neg: #FF5D22;
-      --line-pos: #8CFF00;
-      --line-neg: #FF5D22;
-      --line-accent: #8CFF00;
-      --grid-line: rgba(255, 255, 255, 0.09);
-      --cost-line: rgba(255, 93, 34, 0.55);
+      --pos: #B8FF00;
+      --neg: #FF554A;
+      --line-pos: #B8FF00;
+      --line-neg: #B8FF00;
+      --line-accent: #B8FF00;
+      --grid-line: rgba(255, 255, 255, 0.07);
+      --cost-line: rgba(255, 255, 255, 0.30);
 
-      --seg-1: #8CFF00;
-      --seg-2: #FF5D22;
-      --seg-3: #4ADE80;
-      --seg-4: #FFB020;
-      --seg-5: #38BDF8;
-      --seg-6: #FFFFFF;
+      --seg-1: #B8FF00;
+      --seg-2: #78787C;
+      --seg-3: #FFFFFF;
+      --seg-4: #4A4A4F;
+      --seg-5: #D4FF66;
+      --seg-6: #2E2E32;
 
-      --shadow-card: 0 -10px 28px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.20);
+      --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
 
-    /* ===== LIGHT MODE — Frosted Obsidian + Acid Lime + Solar Orange File Deck ===== */
+    /* ===== LIGHT MODE — Pure White (#FFFFFF) + Electric Lime (#B8FF00) + Pitch Black (#0B0B0D) ===== */
     html[data-theme="light"] {
-      --bg: #EEF2F6;
-      --surface: #FFFFFF;
-      --surface-2: rgba(6, 11, 17, 0.06);
-      --border: rgba(6, 11, 17, 0.10);
-      --text: #060B11;
-      --text-muted: #566070;
+      --bg: #FFFFFF;
+      --surface: #F4F4F6;
+      --surface-2: #EBEBEF;
+      --border: rgba(11, 11, 13, 0.08);
+      --text: #0B0B0D;
+      --text-muted: #76767C;
 
-      --card-hero-bg: var(--file-crimson);
-      --card-hero-fg: #FFFFFF;
+      --card-hero-bg: #F4F4F6;
+      --card-hero-fg: #0B0B0D;
+      --card-value-bg: #F4F4F6;
+      --card-value-fg: #0B0B0D;
+      --card-opp-bg: #F4F4F6;
+      --card-opp-fg: #0B0B0D;
+      --card-alert-bg: #F4F4F6;
+      --card-alert-fg: #0B0B0D;
 
-      --card-value-bg: var(--file-amber);
-      --card-value-fg: #FFFFFF;
+      --pill-bg: #F3F3F5;
+      --pill-border: transparent;
+      --pill-active-bg: #B8FF00;
+      --pill-active-fg: #0B0B0D;
 
-      --card-opp-bg: var(--file-emerald);
-      --card-opp-fg: #FFFFFF;
+      --nav-bg: #0B0B0D;
+      --nav-border: rgba(255, 255, 255, 0.08);
+      --nav-active-bg: #B8FF00;
+      --nav-active-fg: #0B0B0D;
+      --nav-fg: rgba(255, 255, 255, 0.62);
 
-      --card-alert-bg: var(--file-plasma);
-      --card-alert-fg: #FFFFFF;
+      --pos: #2A8500;
+      --neg: #E03E36;
+      --line-pos: #A4F000;
+      --line-neg: #A4F000;
+      --line-accent: #A4F000;
+      --grid-line: rgba(11, 11, 13, 0.06);
+      --cost-line: rgba(11, 11, 13, 0.25);
 
-      --pill-bg: #FFFFFF;
-      --pill-border: rgba(6, 11, 17, 0.12);
-      --pill-active-bg: #060B11;
-      --pill-active-fg: #8CFF00;
+      --seg-1: #B8FF00;
+      --seg-2: #0B0B0D;
+      --seg-3: #78787C;
+      --seg-4: #C8C8CE;
+      --seg-5: #8EE600;
+      --seg-6: #3A3A3E;
 
-      --nav-bg: rgba(255, 255, 255, 0.92);
-      --nav-border: rgba(6, 11, 17, 0.10);
-      --nav-active-bg: #060B11;
-      --nav-active-fg: #8CFF00;
-      --nav-fg: #566070;
-
-      --pos: #2E8B00;
-      --neg: #E04310;
-      --line-pos: #8CFF00;
-      --line-neg: #FF5D22;
-      --line-accent: #8CFF00;
-      --grid-line: rgba(6, 11, 17, 0.08);
-      --cost-line: rgba(255, 93, 34, 0.50);
-
-      --seg-1: #8CFF00;
-      --seg-2: #FF5D22;
-      --seg-3: #4ADE80;
-      --seg-4: #FFB020;
-      --seg-5: #38BDF8;
-      --seg-6: #FFFFFF;
-
-      --shadow-card: 0 -8px 22px rgba(6, 11, 17, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.30);
+      --shadow-card: 0 2px 12px rgba(11, 11, 13, 0.05);
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -137,20 +134,16 @@
       margin: 0;
       padding: 0;
       background-color: var(--bg);
-      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-      background-size: 14px 14px;
+      background-image: none;
       color: var(--text);
       font-family: var(--font-sans);
       font-size: 14px;
-      line-height: 1.48;
-      letter-spacing: 0;
+      line-height: 1.45;
+      letter-spacing: -0.005em;
       min-height: 100%;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
       transition: background-color var(--transition), color var(--transition);
-    }
-    html[data-theme="light"], html[data-theme="light"] body {
-      background-image: radial-gradient(rgba(15, 18, 24, 0.07) 1px, transparent 1px);
     }
 
     /* Fixed safe-area shield so scrolling content never overlaps iPhone clock/battery/signal */
@@ -232,8 +225,8 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: #8CFF00;
-      box-shadow: 0 0 10px #8CFF00;
+      background: #B8FF00;
+      box-shadow: 0 0 10px #B8FF00;
       flex-shrink: 0;
     }
     .live-dot.loading { background: #F59E0B; animation: pulse 0.9s infinite; }
@@ -521,10 +514,10 @@
       --surface-2: rgba(255, 255, 255, 0.09);
       --grid-line: rgba(255, 255, 255, 0.11);
       --cost-line: rgba(255, 93, 34, 0.55);
-      --line-pos: #8CFF00;
+      --line-pos: #B8FF00;
       --line-neg: #FF5D22;
-      --line-accent: #8CFF00;
-      --pos: #8CFF00;
+      --line-accent: #B8FF00;
+      --pos: #B8FF00;
       --neg: #FF5D22;
       color: #FFFFFF;
     }
@@ -553,8 +546,8 @@
     .bento-card .radar-layer-btn.active,
     .bento-card .radar-peak-pill.active,
     .bento-card .draw-tool-btn.active {
-      background: #8CFF00;
-      border-color: #8CFF00;
+      background: #B8FF00;
+      border-color: #B8FF00;
       color: #060B11;
       box-shadow: 0 0 16px rgba(140, 255, 0, 0.38);
     }
@@ -573,7 +566,7 @@
     .bento-card .radar-forecast-box {
       background: rgba(6, 11, 17, 0.40);
       border: 1px solid rgba(255, 255, 255, 0.14);
-      border-left: 3px solid #8CFF00;
+      border-left: 3px solid #B8FF00;
       color: #FFFFFF;
     }
     .bento-card .radar-scen-pill,
@@ -587,7 +580,7 @@
       border: 1px solid rgba(255, 255, 255, 0.16);
     }
     .bento-card .radar-season-mode button { color: rgba(255, 255, 255, 0.72); }
-    .bento-card .radar-season-mode button.active { background: #8CFF00; color: #060B11; }
+    .bento-card .radar-season-mode button.active { background: #B8FF00; color: #060B11; }
     .bento-card .buy-log-row,
     .bento-card .vn30-row,
     .bento-card .radar-matrix-row {
@@ -688,7 +681,7 @@
       height: 36px;
       border-radius: 50%;
       background: rgba(0, 0, 0, 0.36);
-      color: #8CFF00;
+      color: #B8FF00;
       border: 1px solid rgba(255, 255, 255, 0.22);
       display: inline-flex;
       flex-direction: column;
@@ -713,7 +706,7 @@
       flex-shrink: 0;
       font-family: inherit;
     }
-    .outline-pill-btn:active { background: #8CFF00; color: #07080C; border-color: #8CFF00; }
+    .outline-pill-btn:active { background: #B8FF00; color: #07080C; border-color: #B8FF00; }
 
     .cutout-corner {
       position: absolute;
@@ -733,7 +726,7 @@
       font-size: 16px;
       font-weight: 700;
       line-height: 1.1;
-      color: #8CFF00;
+      color: #B8FF00;
     }
     .cutout-corner-lbl {
       font-size: 9.5px;
@@ -798,7 +791,7 @@
       margin-bottom: 14px;
     }
     .hero-compare-fill {
-      background: #8CFF00;
+      background: #B8FF00;
       color: #07080C;
       display: flex;
       align-items: center;
@@ -1065,7 +1058,7 @@
     .stock-list > .stock-card:nth-child(5n+3) { background: var(--file-cobalt); }
     .stock-list > .stock-card:nth-child(5n+4) { background: var(--file-emerald); }
     .stock-list > .stock-card:nth-child(5n+5) { background: var(--file-plasma); }
-    .stock-card.selected { border-color: #8CFF00; box-shadow: 0 0 0 1.5px #8CFF00, 0 -10px 26px rgba(0, 0, 0, 0.62); }
+    .stock-card.selected { border-color: #B8FF00; box-shadow: 0 0 0 1.5px #B8FF00, 0 -10px 26px rgba(0, 0, 0, 0.62); }
     .stock-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .stock-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
     .stock-badge {
@@ -1092,7 +1085,7 @@
       font-size: 13px;
       font-weight: 800;
     }
-    .stock-card.selected .stock-check { background: #8CFF00; color: #07080C; border-color: #8CFF00; }
+    .stock-card.selected .stock-check { background: #B8FF00; color: #07080C; border-color: #B8FF00; }
     .stock-sym { font-size: 15.5px; font-weight: 800; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; color: #FFFFFF; }
     .stock-meta { font-size: 11.5px; color: rgba(255, 255, 255, 0.72); margin-top: 2px; }
     .stock-right { text-align: right; flex-shrink: 0; }
@@ -1938,7 +1931,7 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      background: #8CFF00;
+      background: #B8FF00;
       color: #07080C;
       padding: 3px 10px;
       border-radius: 999px;
@@ -1973,7 +1966,7 @@
       width: 15px;
       height: 15px;
       border-radius: 50%;
-      background: #8CFF00;
+      background: #B8FF00;
       border: 2.5px solid #07080C;
       transform: translate(-50%, -50%);
       box-shadow: 0 0 10px rgba(140, 255, 0, 0.65);
@@ -2002,7 +1995,7 @@
       transition: transform 0.14s ease;
     }
     .season-cell.cur-month {
-      border: 2px solid #8CFF00;
+      border: 2px solid #B8FF00;
       box-shadow: 0 0 10px rgba(140, 255, 0, 0.28);
     }
     .season-cell.pos-strong { background: rgba(74, 222, 128, 0.28); color: #DCFCE7; }
@@ -2322,10 +2315,10 @@
   
     /* ===== VN30 Compare & Buy Picks ===== */
     .cmp-progress { height: 4px; border-radius: 99px; background: rgba(255,255,255,0.10); overflow: hidden; margin: 4px 0 10px; }
-    .cmp-progress span { display: block; height: 100%; background: linear-gradient(90deg, #8CFF00, #FF5D22); transition: width .3s ease; }
+    .cmp-progress span { display: block; height: 100%; background: linear-gradient(90deg, #B8FF00, #FF5D22); transition: width .3s ease; }
     .cmp-list { display: flex; flex-direction: column; gap: 8px; }
     .cmp-row { display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 8px; border-radius: 18px; background: rgba(6,11,17,0.38); border: 1px solid rgba(255,255,255,0.07); cursor: pointer; transition: border-color .2s, background .2s; }
-    .cmp-row.sel { border-color: #8CFF00; background: rgba(140,255,0,0.08); }
+    .cmp-row.sel { border-color: #B8FF00; background: rgba(140,255,0,0.08); }
     .cmp-rank { width: 14px; font-size: 11px; font-weight: 800; color: rgba(255,255,255,0.45); text-align: center; flex-shrink: 0; }
     .cmp-ring { width: 38px; height: 38px; flex-shrink: 0; }
     .cmp-main { flex: 1; min-width: 0; }
@@ -2337,12 +2330,12 @@
     .cmp-tag.bad { background: rgba(255,93,34,0.16); color: #FF9A70; }
     .cmp-side { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
     .cmp-verdict { font-size: 10.5px; font-weight: 800; padding: 3px 9px; border-radius: 99px; white-space: nowrap; }
-    .cmp-verdict.buy { background: #8CFF00; color: #060B11; }
+    .cmp-verdict.buy { background: #B8FF00; color: #060B11; }
     .cmp-verdict.watch { background: rgba(140,255,0,0.18); color: #C8FF6A; }
     .cmp-verdict.neutral { background: rgba(255,255,255,0.10); color: rgba(255,255,255,0.75); }
     .cmp-verdict.wait { background: rgba(255,93,34,0.20); color: #FF8A5C; }
     .cmp-check { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 800; border: 1.5px solid rgba(255,255,255,0.28); color: rgba(255,255,255,0.7); }
-    .cmp-row.sel .cmp-check { background: #8CFF00; border-color: #8CFF00; color: #060B11; }
+    .cmp-row.sel .cmp-check { background: #B8FF00; border-color: #B8FF00; color: #060B11; }
     .cmp-panel { margin: 2px 0 12px; padding: 12px; border-radius: 20px; background: rgba(6,11,17,0.55); border: 1px solid rgba(140,255,0,0.22); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
     .cmp-grid { display: grid; gap: 7px 8px; align-items: center; }
     .cmp-col-head { display: flex; justify-content: center; }
@@ -2351,10 +2344,10 @@
     .cmp-val.best { background: rgba(140,255,0,0.16); color: #B8FF5C; }
     .cmp-actions { display: flex; flex-direction: column; gap: 5px; margin-top: 4px; }
     .cmp-act { position: relative; border: 1px solid rgba(255,255,255,0.18); background: transparent; color: #fff; font: inherit; font-size: 11px; font-weight: 700; padding: 6px 4px; border-radius: 99px; cursor: pointer; white-space: nowrap; }
-    .cmp-act.buy { background: #8CFF00; border-color: #8CFF00; color: #060B11; }
+    .cmp-act.buy { background: #B8FF00; border-color: #B8FF00; color: #060B11; }
     .cmp-hint { font-size: 11px; color: rgba(255,255,255,0.55); text-align: center; margin-top: 8px; }
     .cmp-foot { display: flex; justify-content: space-between; margin-top: 10px; }
-    .cmp-link { position: relative; background: none; border: 0; color: #8CFF00; font: inherit; font-size: 12px; font-weight: 700; padding: 8px 2px; cursor: pointer; }
+    .cmp-link { position: relative; background: none; border: 0; color: #B8FF00; font: inherit; font-size: 12px; font-weight: 700; padding: 8px 2px; cursor: pointer; }
     .cmp-link:disabled { opacity: .4; }
     .cmp-note { font-size: 10.5px; line-height: 1.45; color: rgba(255,255,255,0.5); margin-top: 4px; }
     /* ===== 3-SECOND PORTFOLIO PULSE (WATCHDOG, BUCKETS, P/L TRIAGE, DCA) ===== */
@@ -2406,7 +2399,7 @@
       white-space: nowrap;
     }
     .wd-chip.loss { background: rgba(255, 93, 34, 0.22); color: #FF7B4A; }
-    .wd-chip.gain { background: rgba(140, 255, 0, 0.20); color: #8CFF00; }
+    .wd-chip.gain { background: rgba(140, 255, 0, 0.20); color: #B8FF00; }
     [data-theme="light"] .wd-chip.loss { background: rgba(224, 67, 16, 0.14); color: #C93508; }
     [data-theme="light"] .wd-chip.gain { background: rgba(46, 139, 0, 0.14); color: #246E00; }
 
@@ -2434,7 +2427,7 @@
       transition: border-color 0.2s, transform 0.15s;
     }
     .bucket-pill.active {
-      border-color: #8CFF00;
+      border-color: #B8FF00;
       background: rgba(140, 255, 0, 0.12);
     }
     [data-theme="light"] .bucket-pill.active {
@@ -2483,7 +2476,7 @@
       display: flex;
       gap: 2px;
     }
-    .wl-seg-win { background: #8CFF00; height: 100%; border-radius: 999px 0 0 999px; }
+    .wl-seg-win { background: #B8FF00; height: 100%; border-radius: 999px 0 0 999px; }
     .wl-seg-loss { background: #FF5D22; height: 100%; border-radius: 0 999px 999px 0; }
     .wl-meta {
       display: flex;
@@ -2511,7 +2504,7 @@
       cursor: pointer;
     }
     .pnl-row.is-loss { border-left: 3px solid #FF5D22; }
-    .pnl-row.is-win { border-left: 3px solid #8CFF00; }
+    .pnl-row.is-win { border-left: 3px solid #B8FF00; }
     .pnl-row-top {
       display: flex;
       justify-content: space-between;
@@ -2568,7 +2561,7 @@
       border-radius: 999px;
       cursor: pointer;
     }
-    .dca-btn.active { background: #8CFF00; color: #060B11; border-color: #8CFF00; }
+    .dca-btn.active { background: #B8FF00; color: #060B11; border-color: #B8FF00; }
     .dca-result {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2579,7 +2572,398 @@
     }
     .dca-stat-lbl { font-size: 10.5px; color: var(--text-muted); font-weight: 600; }
     .dca-stat-val { font-size: 13px; font-weight: 800; color: var(--text); margin-top: 2px; }
-    /* Invisible hit-area expansion (>=32px tall) without changing visual size */
+    /* ===== COMPLETE UX/UI OVERHAUL — MONOCHROME + ELECTRIC LIME (#B8FF00) ===== */
+    .bento-grid { gap: 12px !important; }
+    @media (max-width: 819px) {
+      .bento-grid > .bento-card:not(:first-child) { margin-top: 0 !important; }
+      .bento-grid > .bento-card:last-child { padding-bottom: 18px !important; }
+    }
+    .bento-card {
+      border-radius: 26px !important;
+      padding: 18px !important;
+      box-shadow: var(--shadow-card) !important;
+      border: 1px solid var(--border) !important;
+      background: var(--surface) !important;
+      color: var(--text) !important;
+    }
+    .bento-hero, .bento-value, .bento-opp, .bento-alert,
+    .bento-surface, .tile-mint, .tile-pink, .tile-sky, .tile-lime,
+    .bento-grid > .bento-card:nth-child(n) {
+      background: var(--surface) !important;
+      color: var(--text) !important;
+      --text: #FFFFFF;
+      --text-muted: rgba(255, 255, 255, 0.56);
+      --border: rgba(255, 255, 255, 0.09);
+      --surface-2: #242428;
+      --pos: #B8FF00;
+      --neg: #FF554A;
+      --line-pos: #B8FF00;
+      --line-neg: #B8FF00;
+    }
+    html[data-theme="light"] .bento-hero, html[data-theme="light"] .bento-value,
+    html[data-theme="light"] .bento-opp, html[data-theme="light"] .bento-alert,
+    html[data-theme="light"] .bento-surface, html[data-theme="light"] .tile-mint,
+    html[data-theme="light"] .tile-pink, html[data-theme="light"] .tile-sky,
+    html[data-theme="light"] .tile-lime,
+    html[data-theme="light"] .bento-grid > .bento-card:nth-child(n) {
+      background: #F4F4F6 !important;
+      color: #0B0B0D !important;
+      --text: #0B0B0D;
+      --text-muted: #76767C;
+      --border: rgba(11, 11, 13, 0.08);
+      --surface-2: #EBEBEF;
+      --pos: #2A8500;
+      --neg: #E03E36;
+      --line-pos: #9CE600;
+      --line-neg: #9CE600;
+    }
+    .file-folder-title { color: var(--text) !important; font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; }
+    .file-folder-meta { color: var(--text-muted) !important; }
+    .bento-card .pill-chip, .bento-card .draw-tool-btn {
+      background: var(--surface-2) !important;
+      border: 1px solid var(--border) !important;
+      color: var(--text) !important;
+    }
+    .bento-card .pill-chip.active, .bento-card .draw-tool-btn.active {
+      background: #B8FF00 !important;
+      border-color: #B8FF00 !important;
+      color: #0B0B0D !important;
+      box-shadow: none !important;
+    }
+    .bento-card .tf-btn {
+      width: 34px; height: 34px; padding: 0 !important;
+      border-radius: 50% !important;
+      display: inline-grid; place-items: center;
+      font-size: 11px !important; font-weight: 700;
+      background: var(--surface-2) !important;
+      border: 0 !important;
+      color: var(--text-muted) !important;
+    }
+    .bento-card .tf-btn.active {
+      background: #B8FF00 !important;
+      color: #0B0B0D !important;
+      box-shadow: none !important;
+    }
+    .bento-card .form-input, .bento-card .form-select, .bento-card .vn30-search {
+      background: var(--bg) !important;
+      border: 1px solid var(--border) !important;
+      color: var(--text) !important;
+    }
+    .icon-btn {
+      background: var(--surface) !important;
+      border: 1px solid var(--border) !important;
+      color: var(--text) !important;
+    }
+    #btn-theme {
+      background: #B8FF00 !important;
+      color: #0B0B0D !important;
+      border-color: #B8FF00 !important;
+    }
+    .bottom-nav {
+      background: #0B0B0D !important;
+      border: 1px solid rgba(255, 255, 255, 0.10) !important;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35) !important;
+    }
+    .nav-indicator { background: #B8FF00 !important; box-shadow: none !important; }
+    .nav-btn { color: rgba(255, 255, 255, 0.56) !important; }
+    .nav-btn.active { color: #0B0B0D !important; }
+    .btn-primary {
+      background: #B8FF00 !important;
+      color: #0B0B0D !important;
+      border: 0 !important;
+      border-radius: 999px !important;
+      font-weight: 800 !important;
+      box-shadow: none !important;
+    }
+
+    /* 1) Direct-on-Canvas Hero (Reference Center Screen: "$176.02 ↙") */
+    .canvas-hero {
+      padding: 6px 4px 12px;
+    }
+    .canvas-hero-eyebrow {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .canvas-hero-val {
+      font-size: 38px;
+      font-weight: 500;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      color: var(--text);
+      margin: 4px 0 6px;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .canvas-hero-arrow {
+      font-size: 30px;
+      font-weight: 400;
+      line-height: 1;
+    }
+    .canvas-hero-sub {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .canvas-hero-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Watchdog Capsule (Monochrome + Lime / Alert) */
+    .watchdog-strip {
+      border-radius: 22px !important;
+      padding: 10px 13px !important;
+      margin-bottom: 12px !important;
+      background: var(--surface) !important;
+      border: 1px solid var(--border) !important;
+    }
+    .watchdog-strip.has-breach {
+      border-color: rgba(255, 69, 58, 0.35) !important;
+    }
+    .wd-chip.loss { background: rgba(255, 69, 58, 0.14) !important; color: var(--neg) !important; }
+    .wd-chip.gain { background: #B8FF00 !important; color: #0B0B0D !important; }
+
+    /* 2) Side-by-Side Duo Stat Cards (Reference Center Screen: Lime + Soft Grey with Circle >) */
+    .duo-stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 4px 0 14px;
+    }
+    .duo-card {
+      border-radius: 26px;
+      padding: 16px;
+      min-height: 124px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.15s ease;
+    }
+    .duo-card:active { transform: scale(0.98); }
+    .duo-card.lime {
+      background: #B8FF00;
+      color: #0B0B0D;
+    }
+    .duo-card.neutral {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .duo-val {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+    .duo-sub {
+      font-size: 11.5px;
+      font-weight: 600;
+      opacity: 0.72;
+      margin-top: 2px;
+    }
+    .duo-foot {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .duo-lbl {
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0.78;
+      line-height: 1.25;
+    }
+    .duo-arrow-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .duo-card.lime .duo-arrow-btn { background: #FFFFFF; color: #0B0B0D; }
+    .duo-card.neutral .duo-arrow-btn { background: var(--bg); color: var(--text); border: 1px solid var(--border); }
+
+    /* 3) Signature Overlapping Rating Slabs (Reference Right Screen: 65% BUY / 31% HOLD / 2% SELL) */
+    .slab-section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin: 14px 4px 10px;
+    }
+    .slab-section-title {
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+    .rating-stack {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 14px;
+    }
+    .rating-slab {
+      border-radius: 26px;
+      padding: 16px 20px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      border: 0;
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+      position: relative;
+      transition: transform 0.16s ease;
+    }
+    .rating-slab:not(:first-child) {
+      margin-top: -16px;
+      box-shadow: 0 -10px 24px rgba(0, 0, 0, 0.28);
+    }
+    .rating-slab:last-child { padding-bottom: 18px; }
+    .rating-slab.tier-0 { background: #B8FF00; color: #0B0B0D; z-index: 1; }
+    .rating-slab.tier-1 { background: #78787C; color: #FFFFFF; z-index: 2; }
+    .rating-slab.tier-2 { background: #222225; color: #FFFFFF; z-index: 3; }
+    .rating-slab.tier-3 { background: #141416; color: #FFFFFF; z-index: 4; border: 1px solid rgba(255,255,255,0.10); }
+    .rating-slab.is-active { outline: 2px solid var(--text); outline-offset: -2px; }
+    .slab-left { display: flex; flex-direction: column; min-width: 0; }
+    .slab-big { font-size: 28px; font-weight: 500; letter-spacing: -0.03em; line-height: 1.05; }
+    .slab-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.82; margin-top: 3px; }
+    .slab-right { text-align: right; flex-shrink: 0; }
+    .slab-val { font-size: 15px; font-weight: 700; }
+    .slab-count { font-size: 11px; font-weight: 600; opacity: 0.72; margin-top: 2px; }
+
+    /* 4) Crisp High-Contrast Triage Card (Reference Right Screen Bottom White Card) */
+    .triage-sheet {
+      border-radius: 28px;
+      padding: 18px 16px;
+      background: #FFFFFF;
+      color: #0B0B0D;
+      border: 1px solid rgba(11, 11, 13, 0.08);
+      margin-bottom: 14px;
+    }
+    .triage-sheet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .triage-sheet-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #0B0B0D;
+    }
+    .triage-sheet .pill-chip {
+      background: #F2F2F5 !important;
+      color: #55555A !important;
+      border: 0 !important;
+    }
+    .triage-sheet .pill-chip.active {
+      background: #0B0B0D !important;
+      color: #B8FF00 !important;
+    }
+    .triage-sheet .pnl-row {
+      background: #F5F5F7 !important;
+      border: 0 !important;
+      border-radius: 22px !important;
+      padding: 12px 14px !important;
+      color: #0B0B0D !important;
+    }
+    .triage-sheet .pnl-row.is-loss { background: #F5F5F7 !important; border-left: 4px solid #E03E36 !important; }
+    .triage-sheet .pnl-row.is-win { background: #B8FF00 !important; border-left: 0 !important; }
+    .triage-sheet .pnl-row-sym { color: #0B0B0D !important; }
+    .triage-sheet .pnl-row-price { color: rgba(11, 11, 13, 0.62) !important; }
+    .triage-sheet .pnl-row-sub { color: rgba(11, 11, 13, 0.66) !important; }
+    .triage-sheet .text-pos { color: #1E6B00 !important; }
+    .triage-sheet .text-neg { color: #D93025 !important; }
+    .triage-sheet .pnl-be-tag.loss { background: rgba(217, 48, 37, 0.12) !important; color: #C5221F !important; }
+    .triage-sheet .pnl-be-tag.win { background: rgba(11, 11, 13, 0.10) !important; color: #0B0B0D !important; }
+    .triage-sheet .buy-log-sym {
+      border-radius: 50% !important;
+      background: #FFFFFF !important;
+      color: #0B0B0D !important;
+      border: 1px solid rgba(11, 11, 13, 0.08) !important;
+      font-weight: 800 !important;
+    }
+
+    /* Clean Stock List (Tab 2 Portfolio) — Monochrome Capsules */
+    .stock-list > .stock-card:nth-child(n) {
+      background: var(--surface) !important;
+      color: var(--text) !important;
+      border: 1px solid var(--border) !important;
+      margin-top: 0 !important;
+      padding: 16px !important;
+      box-shadow: var(--shadow-card) !important;
+    }
+    .stock-list { gap: 10px !important; }
+    .alloc-glass-drawer {
+      background: var(--bg) !important;
+      border: 1px solid var(--border) !important;
+      color: var(--text) !important;
+    }
+    .alloc-glass-sym, .alloc-glass-val { color: var(--text) !important; }
+    .buy-log-row {
+      background: var(--bg) !important;
+      border: 1px solid var(--border) !important;
+      border-radius: 18px !important;
+      padding: 10px 12px !important;
+    }
+    .black-ribbon-cutout {
+      background: var(--bg) !important;
+      color: var(--text) !important;
+      border: 1px solid var(--border) !important;
+    }
+    /* Stock Modal clean monochrome */
+    .modal-sheet .bento-hero {
+      background: #B8FF00 !important;
+      color: #0B0B0D !important;
+      --text: #0B0B0D;
+      --text-muted: rgba(11, 11, 13, 0.68);
+    }
+    .modal-sheet .bento-hero .mini-stat-label { color: rgba(11, 11, 13, 0.68) !important; }
+    .modal-sheet .bento-hero .mini-stat-val { color: #0B0B0D !important; }
+    .dca-card {
+      background: var(--surface) !important;
+      border: 1px solid var(--border) !important;
+      border-radius: 22px !important;
+    }
+    .dca-btn.active { background: #B8FF00 !important; color: #0B0B0D !important; border-color: #B8FF00 !important; }
+    /* Light-mode legibility fixes for mini-stats & modal settings card */
+    .bento-card .mini-stat-label { color: var(--text-muted) !important; }
+    .bento-card .mini-stat-val { color: var(--text) !important; }
+    .bento-card .kv-row { color: var(--text) !important; }
+    .modal-sheet .settings-card { background: var(--surface) !important; color: var(--text) !important; border: 1px solid var(--border) !important; }
+    .modal-sheet .settings-card .form-input { background: var(--bg) !important; color: var(--text) !important; border-color: var(--border) !important; }
+    .modal-sheet .settings-card .btn-secondary { background: var(--bg) !important; color: var(--text) !important; border-color: var(--border) !important; }
+    /* Invisible hit-area expansion
+ (>=32px tall) without changing visual size */
     .tf-btn, .ticker-mini, .draw-tool-btn, .help-tip, .radar-season-mode button, #btn-radar-quick-buy { position: relative; }
     .tf-btn::after, .ticker-mini::after, .draw-tool-btn::after, .radar-season-mode button::after, #btn-radar-quick-buy::after { content: ""; position: absolute; inset: -6px -2px; }
     .help-tip::after { content: ""; position: absolute; inset: -9px; border-radius: 50%; }
@@ -4713,7 +5097,7 @@
       function buildFutureGaugeSvg({ pct = 50, label = '', valueText = '', shape = 'circle', sizeClass = 'hero-gauge-svg' }) {
         const clamped = Math.max(0, Math.min(100, Number(pct) || 0));
         const isOct = shape === 'octagon';
-        const bgFill = isOct ? '#FF5D22' : '#8CFF00';
+        const bgFill = isOct ? '#FF5D22' : '#B8FF00';
         const fgText = isOct ? '#FFFFFF' : '#060B11';
         const subText = isOct ? 'rgba(255,255,255,0.84)' : 'rgba(6,11,17,0.72)';
         const trackStroke = isOct ? 'rgba(0,0,0,0.22)' : 'rgba(6,11,17,0.16)';
@@ -4770,7 +5154,7 @@
           const bh = Math.max(36, Math.round((h.weightPct / maxW) * maxBarH));
           const y = H - 16 - bh;
           const isOrange = i % 2 === 1;
-          const fillCol = isOrange ? '#FF5D22' : '#8CFF00';
+          const fillCol = isOrange ? '#78787C' : '#B8FF00';
           const badgeBg = i === 0 ? '#FFFFFF' : 'rgba(6,11,17,0.88)';
           const badgeFg = i === 0 ? '#060B11' : '#FFFFFF';
           const r = barW / 2;
@@ -4784,7 +5168,7 @@
         }).join('');
 
         const drawerRows = active.map((h, i) => {
-          const dotCol = i % 2 === 1 ? '#FF5D22' : '#8CFF00';
+          const dotCol = i % 2 === 1 ? '#78787C' : '#B8FF00';
           return `
             <div class="alloc-glass-row" data-open-sym="${h.symbol}">
               <span class="alloc-glass-sym"><span class="legend-dot" style="background:${dotCol};"></span>${h.symbol}</span>
@@ -4821,100 +5205,145 @@
         const isEn = state.settings.lang === 'en';
         const filterSyms = getActiveFilterSymbols();
 
-        // Build Multi-Portfolio Bucket stats across all lots (respecting symbol filter if active)
+        // Multi-Portfolio Bucket stats
         const bucketNames = [...new Set(state.lots.map((l) => getLotBucket(l)))];
         if (activeBucketFilter !== 'ALL' && !bucketNames.includes(activeBucketFilter)) activeBucketFilter = 'ALL';
         const allAnalysis = analyzeSubset(filterSyms, 'ALL', false, 'ALL');
         const bucketStats = bucketNames.map((bn) => {
           const ba = analyzeSubset(filterSyms, 'ALL', false, bn);
           return { name: bn, val: ba.totalNetSell, pnl: ba.netPnL, pct: ba.absReturnPct, today: ba.totalTodayPnL, count: ba.holdings.filter((h) => h.qty > 0).length };
-        }).filter((b) => b.count > 0 || b.val > 0);
+        }).filter((b) => b.count > 0 || b.val > 0).sort((x, y) => y.pct - x.pct);
 
         const a = activeBucketFilter === 'ALL' ? allAnalysis : analyzeSubset(filterSyms, 'ALL', false, activeBucketFilter);
         const scopeLabel = activeBucketFilter !== 'ALL'
-          ? `${isEn ? 'Bucket' : 'Danh mục'}: ${activeBucketFilter}`
+          ? `${activeBucketFilter}`
           : (filterSyms
             ? (filterSyms.length === 1 ? t('singleScope', filterSyms[0]) : t('basketScope', filterSyms.join(' + ')))
             : t('allPortfolio'));
 
         const activeHoldings = a.holdings.filter((h) => h.qty > 0);
+        const benchRate = Number(state.settings.benchmarkRatePct || 6.0);
+        const benchName = state.settings.benchmarkName || (isEn ? 'Bank Savings' : 'Tiết kiệm NH');
+        const isShortTerm = a.avgHeldDays < 30;
+        const xirrValText = isShortTerm ? fmtPct(a.absReturnPct) : (a.xirr !== null ? fmtPct(a.xirr) : fmtPct(a.absReturnPct));
+        const isNegTotal = a.netPnL < 0;
 
-        // 1) PORTFOLIO WATCHDOG & DAILY DIGEST
+        // 1) DIRECT-ON-CANVAS HERO (Reference Center Screen: "$176.02 ↙")
+        const heroArrow = isNegTotal ? '↙' : '↗';
+        const canvasHeroHtml = `
+          <div class="canvas-hero">
+            <div class="canvas-hero-eyebrow">
+              <span>${escapeHTML(scopeLabel)}</span>
+              <span class="num">${activeHoldings.length} ${isEn ? 'STOCKS' : 'MÃ'} · ${t('totalCostLabel')} ${fmtVND(a.totalCost, true)}</span>
+            </div>
+            <div class="canvas-hero-val num">
+              <span id="hero-netsell-num">${fmtVND(a.totalNetSell)}</span>
+              <span class="canvas-hero-arrow">${heroArrow}</span>
+            </div>
+            <div class="canvas-hero-sub num">
+              <span class="${isNegTotal ? 'text-neg' : 'text-pos'}">${fmtSignedVND(a.netPnL, true)} (${fmtPct(a.absReturnPct)})</span>
+              <span class="canvas-hero-chip">${isEn ? 'Today' : 'Hôm nay'}: <strong class="${a.totalTodayPnL >= 0 ? 'text-pos' : 'text-neg'}">${fmtSignedVND(a.totalTodayPnL, true)} (${fmtPct(a.totalTodayPct)})</strong></span>
+            </div>
+          </div>`;
+
+        // 2) PORTFOLIO WATCHDOG & DAILY DIGEST
         const lossLim = Number(state.settings.lossAlertPct ?? 7);
         const gainLim = Number(state.settings.gainAlertPct ?? 15);
         const breachLoss = activeHoldings.filter((h) => h.pnlPct <= -lossLim).sort((x, y) => x.pnlPct - y.pnlPct);
         const breachGain = activeHoldings.filter((h) => h.pnlPct >= gainLim).sort((x, y) => y.pnlPct - x.pnlPct);
         const hasBreach = breachLoss.length > 0 || breachGain.length > 0;
         const biggestMover = [...activeHoldings].sort((x, y) => Math.abs(y.todayPnL || 0) - Math.abs(x.todayPnL || 0))[0];
-        const todayDirText = a.totalTodayPnL >= 0
-          ? (isEn ? `Today +${fmtVND(a.totalTodayPnL, true)} (${fmtPct(a.totalTodayPct)})` : `Hôm nay ${fmtSignedVND(a.totalTodayPnL, true)} (${fmtPct(a.totalTodayPct)})`)
-          : (isEn ? `Today ${fmtSignedVND(a.totalTodayPnL, true)} (${fmtPct(a.totalTodayPct)})` : `Hôm nay ${fmtSignedVND(a.totalTodayPnL, true)} (${fmtPct(a.totalTodayPct)})`);
         const moverText = biggestMover && Math.abs(biggestMover.todayPnL || 0) >= 1000
           ? (isEn
             ? `Top mover: ${biggestMover.symbol} ${fmtSignedVND(biggestMover.todayPnL, true)}`
             : `${biggestMover.todayPnL >= 0 ? 'Kéo tăng' : 'Kéo giảm'}: ${biggestMover.symbol} (${fmtSignedVND(biggestMover.todayPnL, true)})`)
-          : '';
+          : (isEn ? 'No intraday move yet' : 'Chưa có biến động phiên');
         const watchdogChipsHtml = [
           ...breachLoss.map((h) => `<button type="button" class="wd-chip loss num" data-open-sym="${h.symbol}">⚠️ ${h.symbol} ${fmtPct(h.pnlPct)} (${fmtSignedVND(h.pnl, true)})</button>`),
           ...breachGain.map((h) => `<button type="button" class="wd-chip gain num" data-open-sym="${h.symbol}">🎯 ${h.symbol} ${fmtPct(h.pnlPct)} (${fmtSignedVND(h.pnl, true)})</button>`)
         ].join('');
         const watchdogHtml = `
-          <div class="watchdog-strip ${hasBreach ? '' : 'ok'}">
+          <div class="watchdog-strip ${hasBreach ? 'has-breach' : ''}">
             <div class="watchdog-digest">
-              <span class="num ${a.totalTodayPnL >= 0 ? 'text-pos' : 'text-neg'}">${todayDirText}</span>
-              ${moverText ? `<span style="font-size:11.5px; opacity:0.82;">${moverText}</span>` : ''}
+              <span style="font-size:11.5px; color:var(--text-muted);">${moverText}</span>
+              <span style="font-size:11px; color:var(--text-muted);" class="num">${a.winCount} ${isEn ? 'win' : 'lãi'} · ${a.lossCount} ${isEn ? 'loss' : 'lỗ'}</span>
             </div>
-            ${hasBreach
-              ? `<div class="watchdog-chips">${watchdogChipsHtml}</div>`
-              : `<div style="font-size:11px; color:var(--text-muted); font-weight:600;">${isEn ? `All holdings within -${lossLim}% / +${gainLim}% guardrails` : `Chưa có mã nào vượt ngưỡng lỗ -${lossLim}% / chốt +${gainLim}%`}</div>`}
+            ${hasBreach ? `<div class="watchdog-chips">${watchdogChipsHtml}</div>` : ''}
           </div>`;
 
-        // 2) MULTI-PORTFOLIO BUCKET STRIP
-        const bucketStripHtml = bucketStats.length > 1 ? `
-          <div class="bucket-strip" id="bucket-strip">
-            <button type="button" class="bucket-pill ${activeBucketFilter === 'ALL' ? 'active' : ''}" data-bucket="ALL">
-              <div class="bucket-pill-name"><span>${isEn ? 'All Buckets' : 'Tất cả nhóm'}</span><span>${allAnalysis.holdings.filter((h) => h.qty > 0).length}</span></div>
-              <div class="bucket-pill-val num">${fmtVND(allAnalysis.totalNetSell, true)}</div>
-              <div class="bucket-pill-pnl num ${allAnalysis.netPnL >= 0 ? 'text-pos' : 'text-neg'}">${fmtSignedVND(allAnalysis.netPnL, true)} (${fmtPct(allAnalysis.absReturnPct)})</div>
-            </button>
-            ${bucketStats.map((b) => `
-              <button type="button" class="bucket-pill ${activeBucketFilter === b.name ? 'active' : ''}" data-bucket="${escapeHTML(b.name)}">
-                <div class="bucket-pill-name"><span>${escapeHTML(b.name)}</span><span>${b.count}</span></div>
-                <div class="bucket-pill-val num">${fmtVND(b.val, true)}</div>
-                <div class="bucket-pill-pnl num ${b.pnl >= 0 ? 'text-pos' : 'text-neg'}">${fmtSignedVND(b.pnl, true)} (${fmtPct(b.pct)})</div>
+        // 3) LINE CHART (Lime Area Chart + Circular Timeframe Pills)
+        const chartData = buildLineChartData(a, filterSyms);
+        const lineChartHtml = renderStockLineChartHTML(chartData);
+
+        // 4) 2-COLUMN DUO STAT CARDS (Reference Center Screen: Lime + Neutral)
+        const duoCardsHtml = `
+          <div class="duo-stat-grid">
+            <div class="duo-card lime" id="duo-pnl-card">
+              <div>
+                <div class="duo-val num">${fmtSignedVND(a.netPnL, true)}</div>
+                <div class="duo-sub num">${fmtPct(a.absReturnPct)} · ${a.winCount} ${isEn ? 'win' : 'lãi'} / ${a.lossCount} ${isEn ? 'loss' : 'lỗ'}</div>
+              </div>
+              <div class="duo-foot">
+                <span class="duo-lbl">${isEn ? 'Total P/L\n(after fees)' : 'Tổng Lãi / Lỗ\n(sau phí thuế)'}</span>
+                <span class="duo-arrow-btn">›</span>
+              </div>
+            </div>
+            <div class="duo-card neutral" id="duo-today-card">
+              <div>
+                <div class="duo-val num ${a.totalTodayPnL >= 0 ? 'text-pos' : 'text-neg'}">${fmtSignedVND(a.totalTodayPnL, true)}</div>
+                <div class="duo-sub num">${fmtPct(a.totalTodayPct)} · XIRR ${xirrValText}</div>
+              </div>
+              <div class="duo-foot">
+                <span class="duo-lbl">${isEn ? 'Today move\n& XIRR' : 'Hôm nay &\nXIRR thực tế'}</span>
+                <span class="duo-arrow-btn">›</span>
+              </div>
+            </div>
+          </div>`;
+
+        // 5) OVERLAPPING STACKED RATING SLABS (Reference Right Screen: 65% BUY / 31% HOLD / 2% SELL)
+        const slabItems = bucketStats.length > 1
+          ? bucketStats.map((b) => ({
+              key: b.name,
+              big: fmtPct(b.pct),
+              label: b.name,
+              val: fmtVND(b.val, true),
+              sub: `${fmtSignedVND(b.pnl, true)} · ${b.count} ${isEn ? 'stocks' : 'mã'}`,
+              isActive: activeBucketFilter === b.name
+            }))
+          : [
+              { key: 'ALL', big: `${a.winCount}`, label: isEn ? 'WINNING' : 'ĐANG LÃI', val: fmtSignedVND(a.winPnL, true), sub: isEn ? 'In profit' : 'Có lãi ròng', isActive: false },
+              { key: 'ALL', big: `${a.lossCount}`, label: isEn ? 'LOSING' : 'ĐANG LỖ', val: fmtSignedVND(a.lossPnL, true), sub: isEn ? 'Below cost' : 'Đang âm vốn', isActive: false }
+            ];
+        const ratingStackHtml = `
+          <div class="slab-section-head">
+            <div class="slab-section-title">${isEn ? 'PORTFOLIO\nBUCKETS ↗' : 'NHÓM DANH MỤC ↗'}</div>
+            ${activeBucketFilter !== 'ALL' ? `<button type="button" class="pill-chip active" data-bucket="ALL" style="min-height:30px; padding:4px 12px;">${isEn ? 'Show all' : 'Xem tất cả'}</button>` : ''}
+          </div>
+          <div class="rating-stack">
+            ${slabItems.map((it, idx) => `
+              <button type="button" class="rating-slab tier-${Math.min(3, idx)} ${it.isActive ? 'is-active' : ''}" data-bucket="${escapeHTML(it.isActive ? 'ALL' : it.key)}">
+                <div class="slab-left">
+                  <span class="slab-big num">${it.big}</span>
+                  <span class="slab-label">${escapeHTML(it.label)}</span>
+                </div>
+                <div class="slab-right">
+                  <div class="slab-val num">${it.val}</div>
+                  <div class="slab-count num">${it.sub}</div>
+                </div>
               </button>`).join('')}
-          </div>` : '';
+          </div>`;
 
-        // 3) HERO 3-SECOND PULSE METRICS
-        const benchRate = Number(state.settings.benchmarkRatePct || 6.0);
-        const benchName = state.settings.benchmarkName || (isEn ? 'Bank Savings' : 'Tiết kiệm NH');
-        const isShortTerm = a.avgHeldDays < 30;
-        const xirrValText = isShortTerm ? fmtPct(a.absReturnPct) : (a.xirr !== null ? fmtPct(a.xirr) : fmtPct(a.absReturnPct));
-        const displayRate = (!isShortTerm && a.xirr !== null) ? a.xirr : a.absReturnPct;
-        const isNegTotal = a.netPnL < 0;
-        const heroGaugePct = Math.max(4, Math.min(96, 50 + (a.absReturnPct / 30) * 50));
-        const heroGaugeHtml = buildFutureGaugeSvg({
-          pct: heroGaugePct,
-          label: isEn ? 'Net P/L' : 'Tổng L/L',
-          valueText: `${a.absReturnPct >= 0 ? '+' : ''}${a.absReturnPct.toFixed(1)}%`,
-          shape: isNegTotal ? 'octagon' : 'circle',
-          sizeClass: 'hero-gauge-svg'
-        });
-        const totalWL = Math.max(1, a.winCount + a.lossCount);
-        const winBarPct = (a.winCount / totalWL) * 100;
-        const lossBarPct = (a.lossCount / totalWL) * 100;
-
-        // 4) HOME WINNERS / LOSERS TRIAGE LIST
+        // 6) CRISP WHITE HIGH-CONTRAST TRIAGE SHEET (Reference Right Screen Bottom White Card)
         const sortedTriage = [...activeHoldings].sort((x, y) => {
           if (homePnlSort === 'gain') return y.pnl - x.pnl;
           if (homePnlSort === 'today') return x.todayPnL - y.todayPnL;
-          return x.pnl - y.pnl; // worst loss first
+          return x.pnl - y.pnl;
         });
         const triageRowsHtml = sortedTriage.map((h) => {
           const isLoss = h.pnl < 0;
           const bName = h.lots && h.lots[0] ? getLotBucket(h.lots[0]) : '';
           const beTag = isLoss && h.toBreakEvenPct > 0
-            ? `<span class="pnl-be-tag loss num">${isEn ? `Need +${h.toBreakEvenPct.toFixed(1)}% to break even` : `Cần +${h.toBreakEvenPct.toFixed(1)}% về bờ`}</span>`
+            ? `<span class="pnl-be-tag loss num">${isEn ? `Need +${h.toBreakEvenPct.toFixed(1)}%` : `Cần +${h.toBreakEvenPct.toFixed(1)}% về bờ`}</span>`
             : (h.distToBE < 0
               ? `<span class="pnl-be-tag win num">${isEn ? `Net win (rem ${fmtPct(h.distToBE)})` : `Lãi tổng (lô còn ${fmtPct(h.distToBE)})`}</span>`
               : `<span class="pnl-be-tag win num">${isEn ? `Above cost ${fmtPct(h.distToBE)}` : `Trên giá vốn ${fmtPct(h.distToBE)}`}</span>`);
@@ -4922,7 +5351,7 @@
             <div class="pnl-row ${isLoss ? 'is-loss' : 'is-win'}" data-open-sym="${h.symbol}">
               <div class="pnl-row-top">
                 <div class="pnl-row-left">
-                  <div class="buy-log-sym" style="${getSymbolColor(h.symbol)}">${h.symbol}</div>
+                  <div class="buy-log-sym">${h.symbol}</div>
                   <div>
                     <div class="pnl-row-sym num">${fmtPrice(h.curPrice)} đ <span class="${h.changePct >= 0 ? 'text-pos' : 'text-neg'}" style="font-size:12px;">${fmtPct(h.changePct)}</span></div>
                     <div class="pnl-row-price num">${h.qty.toLocaleString('vi-VN')} CP${bName ? ` · ${escapeHTML(bName)}` : ''}</div>
@@ -4940,10 +5369,21 @@
             </div>`;
         }).join('');
 
-        const allocFutureHtml = buildStripedPillAllocHtml(a.holdings);
-        const chartData = buildLineChartData(a, filterSyms);
-        const lineChartHtml = renderStockLineChartHTML(chartData);
+        const triageSheetHtml = `
+          <div class="triage-sheet" id="home-triage-sheet">
+            <div class="triage-sheet-head">
+              <div class="triage-sheet-title">${isEn ? 'Winners & Losers' : 'Mã đang Lỗ & Đang Lãi'}</div>
+              <span class="num" style="font-size:11.5px; color:#76767C; font-weight:700;">${a.lossCount} ${isEn ? 'loss' : 'lỗ'} · ${a.winCount} ${isEn ? 'win' : 'lãi'}</span>
+            </div>
+            <div class="pnl-sort-row">
+              <button type="button" class="pill-chip ${homePnlSort === 'loss' ? 'active' : ''}" data-pnlsort="loss">${isEn ? 'Worst Loss' : 'Lỗ nặng nhất'}</button>
+              <button type="button" class="pill-chip ${homePnlSort === 'gain' ? 'active' : ''}" data-pnlsort="gain">${isEn ? 'Top Gain' : 'Lãi mạnh nhất'}</button>
+              <button type="button" class="pill-chip ${homePnlSort === 'today' ? 'active' : ''}" data-pnlsort="today">${isEn ? 'Today' : 'Hôm nay'}</button>
+            </div>
+            <div class="pnl-triage-list">${triageRowsHtml || `<div style="font-size:12.5px; color:#76767C;">${isEn ? 'No active holdings' : 'Chưa có mã đang nắm giữ'}</div>`}</div>
+          </div>`;
 
+        const allocFutureHtml = buildStripedPillAllocHtml(a.holdings);
         const buyLogHtml = a.txLog.map((tx) => {
           if (tx.kind === 'SELL') {
             return `
@@ -4981,7 +5421,7 @@
         }).join('');
 
         const riskHtml = a.overweightHoldings.length > 0 ? `
-          <div class="bento-card bento-alert span-full ${foldedFiles.has('dash-risk') ? 'file-folded' : ''}">
+          <div class="bento-card span-full ${foldedFiles.has('dash-risk') ? 'file-folded' : ''}">
             ${fileFolderBarHtml('dash-risk', t('riskTitle'), t('riskLimit', state.settings.concentrationLimitPct))}
             <div class="file-body" style="font-size:13px; font-weight:600;">
               ${t('riskBody', a.overweightHoldings.map((h) => t('occupies', h.symbol, h.weightPct.toFixed(1))).join(' · '))}
@@ -4997,97 +5437,32 @@
 
         container.innerHTML = `
           ${staleBannerHtml}
+          ${canvasHeroHtml}
           ${watchdogHtml}
-          ${bucketStripHtml}
+          ${duoCardsHtml}
+          ${ratingStackHtml}
+          ${triageSheetHtml}
           <div class="bento-grid">
-            <!-- FILE 01: 3-SECOND PORTFOLIO PULSE (NET VALUE + TODAY P/L + TOTAL P/L + W/L BAR) -->
-            <div class="bento-card bento-hero span-hero ${foldedFiles.has('dash-val') ? 'file-folded' : ''}">
-              ${fileFolderBarHtml('dash-val', `${scopeLabel}${state.settings.includeSellTax ? helpTipHtml('helpTax') : ''}`, fmtVND(a.totalNetSell, true))}
-              <div class="file-body">
-                <div class="hero-gauge-row">
-                  <div class="hero-gauge-left">
-                    <div style="font-size:11.5px; color:rgba(255,255,255,0.72); font-weight:600;">${t('sellAllToday')}</div>
-                    <div class="big-num num" id="hero-netsell-num" style="font-size:30px; color:#FFFFFF; letter-spacing:-0.02em; margin:4px 0 4px;">${fmtVND(a.totalNetSell)}</div>
-                    <div class="med-num num ${isNegTotal ? 'text-neg' : 'text-pos'}" style="font-size:15px; font-weight:800;">${fmtSignedVND(a.netPnL)} (${fmtPct(a.absReturnPct)})</div>
-                  </div>
-                  ${heroGaugeHtml}
-                </div>
-                <div class="pulse-today-row">
-                  <span class="pulse-badge num ${a.totalTodayPnL >= 0 ? 'pos' : 'neg'}">${isEn ? 'Today' : 'Hôm nay'}: ${fmtSignedVND(a.totalTodayPnL, true)} (${fmtPct(a.totalTodayPct)})</span>
-                  <span class="pulse-badge num">XIRR: ${xirrValText}</span>
-                </div>
-                <div class="wl-bar-wrap">
-                  <div class="wl-bar">
-                    ${a.winCount > 0 ? `<div class="wl-seg-win" style="width:${winBarPct.toFixed(1)}%"></div>` : ''}
-                    ${a.lossCount > 0 ? `<div class="wl-seg-loss" style="width:${lossBarPct.toFixed(1)}%"></div>` : ''}
-                  </div>
-                  <div class="wl-meta num">
-                    <span class="text-pos">${a.winCount} ${isEn ? 'winning' : 'mã lãi'} (${fmtSignedVND(a.winPnL, true)})</span>
-                    <span class="text-neg">${a.lossCount} ${isEn ? 'losing' : 'mã lỗ'} (${fmtSignedVND(a.lossPnL, true)})</span>
-                  </div>
-                </div>
-                <div class="mini-stats-row">
-                  <div><div class="mini-stat-label">${t('totalCostLabel')}</div><div class="mini-stat-val num">${fmtVND(a.totalCost, true)}</div></div>
-                  <div><div class="mini-stat-label">${a.sellCount > 0 ? t('realizedPnLLabel') : t('cashDivsLabel')}</div><div class="mini-stat-val num">${a.sellCount > 0 ? fmtSignedVND(a.totalRealizedPnL, true) : `+${fmtVND(a.totalCashDivs, true)}`}</div></div>
-                  <div><div class="mini-stat-label">${t('estSellCost')}</div><div class="mini-stat-val num">-${fmtVND(a.totalSellFees + a.totalSellTax, true)}</div></div>
-                </div>
-              </div>
-            </div>
-
-            <!-- FILE 02: WINNERS & LOSERS TRIAGE RIGHT ON HOME -->
-            <div class="bento-card bento-value span-side ${foldedFiles.has('dash-pnl') ? 'file-folded' : ''}">
-              ${fileFolderBarHtml('dash-pnl', isEn ? 'Profit & Loss by Stock' : 'Mã đang Lỗ & Đang Lãi', `${a.lossCount} ${isEn ? 'loss' : 'lỗ'} · ${a.winCount} ${isEn ? 'win' : 'lãi'}`)}
-              <div class="file-body">
-                <div class="pnl-sort-row">
-                  <button type="button" class="pill-chip ${homePnlSort === 'loss' ? 'active' : ''}" data-pnlsort="loss">${isEn ? 'Worst Loss' : 'Lỗ nặng nhất'}</button>
-                  <button type="button" class="pill-chip ${homePnlSort === 'gain' ? 'active' : ''}" data-pnlsort="gain">${isEn ? 'Top Gain' : 'Lãi mạnh nhất'}</button>
-                  <button type="button" class="pill-chip ${homePnlSort === 'today' ? 'active' : ''}" data-pnlsort="today">${isEn ? 'Today Drop' : 'Biến động hôm nay'}</button>
-                </div>
-                <div class="pnl-triage-list">${triageRowsHtml || `<div style="font-size:12.5px; opacity:0.7;">${isEn ? 'No active holdings' : 'Chưa có mã đang nắm giữ'}</div>`}</div>
-              </div>
-            </div>
-
-            <!-- FILE 03: PORTFOLIO LINE CHART -->
             ${lineChartHtml}
-
-            <!-- FILE 04: ALLOCATION STRIPED PILL BARS -->
-            <div class="bento-card tile-mint span-half ${foldedFiles.has('dash-alloc') ? 'file-folded' : ''}">
+            <div class="bento-card span-half ${foldedFiles.has('dash-alloc') ? 'file-folded' : ''}">
               ${fileFolderBarHtml('dash-alloc', t('allocTitle'), t('tickersCount', activeHoldings.length))}
-              <div class="file-body">
-                ${allocFutureHtml}
-              </div>
+              <div class="file-body">${allocFutureHtml}</div>
             </div>
-
-            <!-- FILE 05: OPPORTUNITY COST VS BANK -->
-            <div class="bento-card tile-pink span-half ${foldedFiles.has('dash-opp') ? 'file-folded' : ''}">
+            <div class="bento-card span-half ${foldedFiles.has('dash-opp') ? 'file-folded' : ''}">
               ${fileFolderBarHtml('dash-opp', `${t('oppTag')}${helpTipHtml('helpOpp')}`, fmtPct(a.proratedBankPct))}
               <div class="file-body">
-                <div class="black-ribbon-cutout num">
-                  ${benchName} (${benchRate.toFixed(2)}% × ${Math.round(a.avgHeldDays)}/365 ${t('daysUnit')})
-                </div>
+                <div class="black-ribbon-cutout num">${benchName} (${benchRate.toFixed(2)}% × ${Math.round(a.avgHeldDays)}/365 ${t('daysUnit')})</div>
                 <div class="big-num num">${fmtVND(a.bankCompareValue)}</div>
                 <div class="mini-stats-row" style="margin-top:10px;">
-                  <div>
-                    <div class="mini-stat-label">${isEn ? 'Bank Gain' : 'Lãi NH'}</div>
-                    <div class="mini-stat-val num">+${fmtVND(a.totalBankInterest, true)}</div>
-                  </div>
-                  <div style="grid-column: span 2; text-align:right;">
-                    <div class="mini-stat-label">${a.beatBankVND >= 0 ? t('aheadBank') : t('behindBank')}</div>
-                    <div class="mini-stat-val num">${fmtSignedVND(a.beatBankVND, true)} (${fmtPct(a.beatBankPct)})</div>
-                  </div>
+                  <div><div class="mini-stat-label">${isEn ? 'Bank Gain' : 'Lãi NH'}</div><div class="mini-stat-val num">+${fmtVND(a.totalBankInterest, true)}</div></div>
+                  <div style="grid-column: span 2; text-align:right;"><div class="mini-stat-label">${a.beatBankVND >= 0 ? t('aheadBank') : t('behindBank')}</div><div class="mini-stat-val num">${fmtSignedVND(a.beatBankVND, true)} (${fmtPct(a.beatBankPct)})</div></div>
                 </div>
               </div>
             </div>
-
-            <!-- FILE 06: CONCENTRATION RISK -->
             ${riskHtml}
-
-            <!-- FILE 07: TRANSACTION LOG -->
-            <div class="bento-card tile-pink span-full ${foldedFiles.has('dash-tx') ? 'file-folded' : ''}">
+            <div class="bento-card span-full ${foldedFiles.has('dash-tx') ? 'file-folded' : ''}">
               ${fileFolderBarHtml('dash-tx', t('txLogTitle'), t('txLogSub', a.enrichedLots.length, a.enrichedSells.length))}
-              <div class="file-body">
-                <div class="buy-log-list">${buyLogHtml}</div>
-              </div>
+              <div class="file-body"><div class="buy-log-list">${buyLogHtml}</div></div>
             </div>
           </div>
         `;
@@ -5103,6 +5478,10 @@
         container.querySelectorAll('[data-pnlsort]').forEach((btn) => {
           btn.onclick = () => { homePnlSort = btn.getAttribute('data-pnlsort'); renderDashboard(); };
         });
+        const duoPnl = document.getElementById('duo-pnl-card');
+        if (duoPnl) duoPnl.onclick = () => document.getElementById('home-triage-sheet')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const duoToday = document.getElementById('duo-today-card');
+        if (duoToday) duoToday.onclick = () => switchTab('portfolio');
 
         const netEl = document.getElementById('hero-netsell-num');
         if (netEl && !state.settings.privacyMode && a.totalNetSell > 0) animateNumber(netEl, a.totalNetSell, (v) => fmtVND(v), 240);
@@ -5567,7 +5946,7 @@
       function applyTheme() {
         const theme = state.settings.theme === 'light' ? 'light' : 'dark';
         document.documentElement.setAttribute('data-theme', theme);
-        document.getElementById('meta-theme-color').setAttribute('content', theme === 'dark' ? '#060B11' : '#EEF2F6');
+        document.getElementById('meta-theme-color').setAttribute('content', theme === 'dark' ? '#0B0B0D' : '#FFFFFF');
       }
 
       // ===== TAB 5: VN30 MARKET WATCH, DRAWING STUDIO & SEASONALITY RADAR =====
