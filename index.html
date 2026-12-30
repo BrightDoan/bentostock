@@ -3565,6 +3565,48 @@
       border-radius: 999px !important;
       font-weight: 800 !important;
     }
+    /* ===== V44 UX/UI AUDIT FIXES (LIGHT-MODE CONTRAST + DARK BUTTONS + TAP TARGETS) ===== */
+    html[data-theme="light"] .stock-card,
+    html[data-theme="light"] .settings-card {
+      --text: #0B0B0D !important;
+      --text-muted: #5E5E64 !important;
+      --border: rgba(11, 11, 13, 0.10) !important;
+      --pos: #1E7A00 !important;
+      --neg: #D93025 !important;
+      color: #0B0B0D !important;
+    }
+    html[data-theme="light"] #view-portfolio .stock-sym,
+    html[data-theme="light"] #view-portfolio .stock-val,
+    html[data-theme="light"] #view-portfolio .stock-bottom-val { color: #0B0B0D !important; }
+    html[data-theme="light"] #view-portfolio .stock-meta,
+    html[data-theme="light"] #view-portfolio .stock-bottom-label { color: #5E5E64 !important; }
+    html[data-theme="light"] #view-portfolio .text-pos { color: #1E7A00 !important; }
+    html[data-theme="light"] #view-portfolio .text-neg { color: #D93025 !important; }
+    html[data-theme="light"] .help-tip {
+      color: #5E5E64 !important;
+      border-color: rgba(11, 11, 13, 0.24) !important;
+    }
+    html[data-theme="light"] #view-settings h3,
+    html[data-theme="light"] #view-settings .form-label,
+    html[data-theme="light"] #view-settings .toggle-row,
+    html[data-theme="light"] #view-settings .platform-fee-row strong,
+    html[data-theme="light"] #view-settings .form-input,
+    html[data-theme="light"] #view-settings .btn-secondary { color: #0B0B0D !important; }
+    html[data-theme="light"] #view-settings p,
+    html[data-theme="light"] #view-settings .platform-fee-row span,
+    html[data-theme="light"] #view-settings #backup-status-note { color: #5E5E64 !important; }
+    .forecast-dir-btn.active-up {
+      background: #B8FF00 !important;
+      color: #0B0B0D !important;
+      border-color: #B8FF00 !important;
+    }
+    .forecast-dir-btn.active-down {
+      background: #FF453A !important;
+      color: #FFFFFF !important;
+      border-color: #FF453A !important;
+    }
+    .ref-alert-inline { min-height: 30px !important; padding: 5px 11px !important; }
+    .ref-sort-btn { min-height: 30px !important; padding: 6px 12px !important; }
     /* Invisible hit-area expansion
 
 
