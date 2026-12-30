@@ -2962,7 +2962,352 @@
     .modal-sheet .settings-card { background: var(--surface) !important; color: var(--text) !important; border: 1px solid var(--border) !important; }
     .modal-sheet .settings-card .form-input { background: var(--bg) !important; color: var(--text) !important; border-color: var(--border) !important; }
     .modal-sheet .settings-card .btn-secondary { background: var(--bg) !important; color: var(--text) !important; border-color: var(--border) !important; }
+    /* ===== V42 PIXEL-FAITHFUL REFERENCE UX/UI (MONOCHROME + #B8FF00 LIME) ===== */
+    .app-shell { padding: calc(10px + env(safe-area-inset-top)) 16px calc(120px + env(safe-area-inset-bottom)) !important; }
+    .topbar {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 8px !important;
+      margin-bottom: 10px !important;
+      padding: 2px 0 !important;
+    }
+    .topbar-left h1 {
+      font-size: 16px !important;
+      font-weight: 600 !important;
+      letter-spacing: -0.02em !important;
+      margin: 0 !important;
+      line-height: 1.2 !important;
+    }
+    .topbar-date {
+      font-size: 11px !important;
+      color: var(--text-muted) !important;
+      margin-top: 1px !important;
+    }
+    .price-status { display: none !important; }
+    .topbar-actions { gap: 6px !important; }
+    .icon-btn {
+      width: 38px !important;
+      height: 38px !important;
+      border-radius: 50% !important;
+      background: var(--surface) !important;
+      border: 0 !important;
+      color: var(--text) !important;
+      box-shadow: none !important;
+    }
+    #btn-lang { font-size: 11px !important; font-weight: 600 !important; }
+    #btn-theme { background: #B8FF00 !important; color: #0B0B0D !important; }
+
+    /* Ultra-subtle demo link & hide cluttered top strips on Home */
+    #demo-banner {
+      background: transparent !important;
+      border: 0 !important;
+      padding: 0 2px 8px !important;
+      margin: 0 !important;
+      font-size: 11.5px !important;
+      color: var(--text-muted) !important;
+      justify-content: space-between !important;
+    }
+    #demo-banner button {
+      background: var(--surface) !important;
+      color: var(--text) !important;
+      border: 0 !important;
+      padding: 4px 10px !important;
+      font-size: 11px !important;
+      border-radius: 999px !important;
+    }
+    #dashboard-scope-strip { display: none !important; }
+
+    /* Direct-on-canvas Hero — Exact Center Screen ("$176.02 ↙") */
+    .ref-hero {
+      padding: 4px 0 2px;
+    }
+    .ref-hero-val {
+      font-size: 40px;
+      font-weight: 400;
+      letter-spacing: -0.04em;
+      line-height: 1.06;
+      color: var(--text);
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .ref-hero-arrow {
+      font-size: 32px;
+      font-weight: 300;
+      line-height: 1;
+      color: var(--text);
+    }
+    .ref-hero-sub {
+      margin-top: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ref-alert-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 0;
+      cursor: pointer;
+      font-family: inherit;
+      background: rgba(255, 69, 58, 0.13);
+      color: var(--neg);
+    }
+    .ref-alert-inline.gain { background: #B8FF00; color: #0B0B0D; }
+
+    /* Full-Bleed Borderless Lime Area Chart — Exact Center Screen */
+    .ref-chart-wrap {
+      margin: 8px -16px 4px;
+      position: relative;
+      user-select: none;
+      touch-action: pan-y;
+    }
+    .ref-chart-svg {
+      display: block;
+      width: 100%;
+      height: 172px;
+      overflow: visible;
+    }
+    .ref-tf-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin: 10px 0 18px;
+    }
+    .ref-tf-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 0;
+      background: var(--surface);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.18s, color 0.18s;
+    }
+    .ref-tf-btn.active {
+      background: #B8FF00;
+      color: #0B0B0D;
+      font-weight: 700;
+    }
+
+    /* 2-Column Duo Stat Cards — Exact Center Screen (29.40 P/E Ratio > | +243.03% 5 years gain >) */
+    .ref-duo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 0 0 22px;
+    }
+    .ref-duo-card {
+      border-radius: 30px;
+      padding: 18px 16px 16px;
+      min-height: 132px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      border: 0;
+      text-align: left;
+      font-family: inherit;
+      transition: transform 0.15s ease;
+    }
+    .ref-duo-card:active { transform: scale(0.98); }
+    .ref-duo-card.lime { background: #B8FF00; color: #0B0B0D; }
+    .ref-duo-card.soft { background: var(--surface); color: var(--text); }
+    .ref-duo-val {
+      font-size: 21px;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+    .ref-duo-foot {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .ref-duo-lbl {
+      font-size: 12.5px;
+      font-weight: 400;
+      opacity: 0.72;
+      line-height: 1.25;
+    }
+    .ref-duo-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      font-weight: 400;
+      flex-shrink: 0;
+    }
+    .ref-duo-card.lime .ref-duo-circle { background: #FFFFFF; color: #0B0B0D; }
+    .ref-duo-card.soft .ref-duo-circle { background: var(--bg); color: var(--text); }
+
+    /* Overlapping 3-Tier Stacked Slabs — Exact Right Screen ("ANALYST AAPL RATINGS ↗") */
+    .ref-stack-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin: 6px 2px 12px;
+    }
+    .ref-stack-title {
+      font-size: 26px;
+      font-weight: 400;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+    .ref-rating-stack {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 18px;
+    }
+    .ref-slab {
+      border-radius: 28px;
+      padding: 18px 22px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border: 0;
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.16s ease;
+    }
+    .ref-slab:not(:first-child) {
+      margin-top: -18px;
+      box-shadow: 0 -10px 26px rgba(0, 0, 0, 0.30);
+    }
+    .ref-slab:last-child { padding-bottom: 20px; }
+    .ref-slab.t0 { background: #B8FF00; color: #0B0B0D; z-index: 1; }
+    .ref-slab.t1 { background: #7A7A7E; color: #FFFFFF; z-index: 2; }
+    .ref-slab.t2 { background: #232326; color: #FFFFFF; z-index: 3; }
+    .ref-slab.t3 { background: #141416; color: #FFFFFF; z-index: 4; }
+    .ref-slab.active { outline: 2px solid var(--text); outline-offset: -2px; }
+    .ref-slab-big { font-size: 34px; font-weight: 400; letter-spacing: -0.035em; line-height: 1.02; display: block; }
+    .ref-slab-lbl { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.78; margin-top: 4px; display: block; }
+    .ref-slab-right { text-align: right; }
+    .ref-slab-num { font-size: 16px; font-weight: 500; }
+    .ref-slab-sub { font-size: 11px; opacity: 0.72; margin-top: 2px; }
+
+    /* Clean Capsule Stock List — Exact Left Screen Option Capsules + Right Screen White Sheet */
+    .ref-list-card {
+      border-radius: 30px;
+      padding: 18px 14px 16px;
+      background: #FFFFFF;
+      color: #0B0B0D;
+      margin-bottom: 16px;
+    }
+    html[data-theme="light"] .ref-list-card {
+      background: #F4F4F6;
+    }
+    .ref-list-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 4px 12px;
+    }
+    .ref-list-title {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: #0B0B0D;
+    }
+    .ref-sort-tabs {
+      display: flex;
+      gap: 4px;
+    }
+    .ref-sort-btn {
+      border: 0;
+      background: transparent;
+      color: #76767C;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .ref-sort-btn.active {
+      background: #0B0B0D;
+      color: #B8FF00;
+    }
+    .ref-caps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ref-cap-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px 10px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      border: 0;
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+      transition: transform 0.14s ease;
+    }
+    .ref-cap-row:active { transform: scale(0.985); }
+    .ref-cap-row.win { background: #B8FF00; color: #0B0B0D; }
+    .ref-cap-row.loss { background: #232326; color: #FFFFFF; }
+    html[data-theme="light"] .ref-cap-row.loss { background: #FFFFFF; color: #0B0B0D; }
+    .ref-cap-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .ref-cap-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .ref-cap-row.win .ref-cap-badge { background: #FFFFFF; color: #0B0B0D; }
+    .ref-cap-row.loss .ref-cap-badge { background: rgba(255, 255, 255, 0.12); color: #FFFFFF; }
+    html[data-theme="light"] .ref-cap-row.loss .ref-cap-badge { background: #F0F0F3; color: #0B0B0D; }
+    .ref-cap-main { min-width: 0; }
+    .ref-cap-top { font-size: 14px; font-weight: 600; line-height: 1.2; white-space: nowrap; }
+    .ref-cap-sub { font-size: 11px; opacity: 0.68; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ref-cap-right { text-align: right; flex-shrink: 0; }
+    .ref-cap-pnl { font-size: 14.5px; font-weight: 600; line-height: 1.2; }
+    .ref-cap-pct { font-size: 11px; opacity: 0.72; margin-top: 2px; }
+    .ref-cap-row.loss .ref-cap-pnl { color: #FF6961; }
+    html[data-theme="light"] .ref-cap-row.loss .ref-cap-pnl { color: #D93025; }
+
+    /* Bottom nav — exact solid black pill with #B8FF00 circular active button */
+    .bottom-nav {
+      background: #0B0B0D !important;
+      border: 1px solid rgba(255, 255, 255, 0.08) !important;
+      padding: 6px !important;
+    }
     /* Invisible hit-area expansion
+
  (>=32px tall) without changing visual size */
     .tf-btn, .ticker-mini, .draw-tool-btn, .help-tip, .radar-season-mode button, #btn-radar-quick-buy { position: relative; }
     .tf-btn::after, .ticker-mini::after, .draw-tool-btn::after, .radar-season-mode button::after, #btn-radar-quick-buy::after { content: ""; position: absolute; inset: -6px -2px; }
@@ -5193,6 +5538,61 @@
       let activeBucketFilter = 'ALL';
       let homePnlSort = 'loss'; // 'loss' | 'gain' | 'today'
 
+      function renderMinimalLimeChartHtml(chartData, a) {
+        const pts = (chartData && Array.isArray(chartData.points) && chartData.points.length >= 2)
+          ? chartData.points
+          : [{ date: '', val: a.totalCost || 100 }, { date: '', val: a.totalNetSell || 100 }];
+        const W = 390, H = 172, padTop = 30, padBot = 14;
+        const vals = pts.map((p) => Number(p.value ?? p.val ?? 0));
+        let minV = Math.min(...vals), maxV = Math.max(...vals);
+        if (maxV - minV < 1) { minV *= 0.95; maxV *= 1.05; }
+        const span = Math.max(1, maxV - minV);
+        const coords = vals.map((v, i) => {
+          const x = pts.length > 1 ? (i / (pts.length - 1)) * W : W / 2;
+          const y = padTop + (1 - (v - minV) / span) * (H - padTop - padBot);
+          return [x, y, v];
+        });
+        // Smooth path
+        let lineD = `M ${coords[0][0].toFixed(1)} ${coords[0][1].toFixed(1)}`;
+        for (let i = 1; i < coords.length; i++) {
+          const [x0, y0] = coords[i - 1];
+          const [x1, y1] = coords[i];
+          const cx = ((x0 + x1) / 2).toFixed(1);
+          lineD += ` C ${cx} ${y0.toFixed(1)}, ${cx} ${y1.toFixed(1)}, ${x1.toFixed(1)} ${y1.toFixed(1)}`;
+        }
+        const areaD = `${lineD} L ${W} ${H} L 0 ${H} Z`;
+        // Highlight peak or midpoint pin (exact center screen style)
+        let pinIdx = Math.floor(coords.length * 0.55);
+        if (coords.length === 2) pinIdx = 1;
+        const [px, py] = coords[Math.min(coords.length - 1, Math.max(0, pinIdx))];
+        const pillX = Math.max(44, Math.min(W - 44, px));
+        const pillTxt = fmtPct(a.absReturnPct);
+        const tfs = ['1M', '3M', '6M', '1Y', 'ALL'];
+
+        return `
+          <div class="ref-chart-wrap">
+            <svg class="ref-chart-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-label="Portfolio Value Chart">
+              <defs>
+                <linearGradient id="ref-lime-fill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#B8FF00" stop-opacity="0.88" />
+                  <stop offset="72%" stop-color="#B8FF00" stop-opacity="0.22" />
+                  <stop offset="100%" stop-color="#B8FF00" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <line x1="0" y1="${(H * 0.56).toFixed(1)}" x2="${W}" y2="${(H * 0.56).toFixed(1)}" stroke="var(--grid-line)" stroke-width="1" stroke-dasharray="3 4" />
+              <path d="${areaD}" fill="url(#ref-lime-fill)" />
+              <path d="${lineD}" fill="none" stroke="#B8FF00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              <line x1="${px.toFixed(1)}" y1="${py.toFixed(1)}" x2="${px.toFixed(1)}" y2="${H}" stroke="var(--text-muted)" stroke-width="1" opacity="0.55" />
+              <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4.5" fill="var(--bg)" stroke="var(--text)" stroke-width="2" />
+              <rect x="${(pillX - 30).toFixed(1)}" y="${Math.max(2, py - 26).toFixed(1)}" width="60" height="19" rx="9.5" fill="var(--bg)" opacity="0.92" />
+              <text x="${pillX.toFixed(1)}" y="${Math.max(15, py - 13).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--text)">${pillTxt}</text>
+            </svg>
+          </div>
+          <div class="ref-tf-row">
+            ${tfs.map((tf) => `<button type="button" class="ref-tf-btn ${chartTimeframe === tf ? 'active' : ''}" data-reftf="${tf}">${tf}</button>`).join('')}
+          </div>`;
+      }
+
       function renderDashboard() {
         renderDashboardScopeStrip();
         const container = document.getElementById('dashboard-content');
@@ -5215,262 +5615,132 @@
         }).filter((b) => b.count > 0 || b.val > 0).sort((x, y) => y.pct - x.pct);
 
         const a = activeBucketFilter === 'ALL' ? allAnalysis : analyzeSubset(filterSyms, 'ALL', false, activeBucketFilter);
-        const scopeLabel = activeBucketFilter !== 'ALL'
-          ? `${activeBucketFilter}`
-          : (filterSyms
-            ? (filterSyms.length === 1 ? t('singleScope', filterSyms[0]) : t('basketScope', filterSyms.join(' + ')))
-            : t('allPortfolio'));
-
         const activeHoldings = a.holdings.filter((h) => h.qty > 0);
-        const benchRate = Number(state.settings.benchmarkRatePct || 6.0);
-        const benchName = state.settings.benchmarkName || (isEn ? 'Bank Savings' : 'Tiết kiệm NH');
         const isShortTerm = a.avgHeldDays < 30;
         const xirrValText = isShortTerm ? fmtPct(a.absReturnPct) : (a.xirr !== null ? fmtPct(a.xirr) : fmtPct(a.absReturnPct));
         const isNegTotal = a.netPnL < 0;
 
-        // 1) DIRECT-ON-CANVAS HERO (Reference Center Screen: "$176.02 ↙")
-        const heroArrow = isNegTotal ? '↙' : '↗';
-        const canvasHeroHtml = `
-          <div class="canvas-hero">
-            <div class="canvas-hero-eyebrow">
-              <span>${escapeHTML(scopeLabel)}</span>
-              <span class="num">${activeHoldings.length} ${isEn ? 'STOCKS' : 'MÃ'} · ${t('totalCostLabel')} ${fmtVND(a.totalCost, true)}</span>
-            </div>
-            <div class="canvas-hero-val num">
-              <span id="hero-netsell-num">${fmtVND(a.totalNetSell)}</span>
-              <span class="canvas-hero-arrow">${heroArrow}</span>
-            </div>
-            <div class="canvas-hero-sub num">
-              <span class="${isNegTotal ? 'text-neg' : 'text-pos'}">${fmtSignedVND(a.netPnL, true)} (${fmtPct(a.absReturnPct)})</span>
-              <span class="canvas-hero-chip">${isEn ? 'Today' : 'Hôm nay'}: <strong class="${a.totalTodayPnL >= 0 ? 'text-pos' : 'text-neg'}">${fmtSignedVND(a.totalTodayPnL, true)} (${fmtPct(a.totalTodayPct)})</strong></span>
-            </div>
-          </div>`;
-
-        // 2) PORTFOLIO WATCHDOG & DAILY DIGEST
+        // Watchdog inline alerts (only if breaching user thresholds)
         const lossLim = Number(state.settings.lossAlertPct ?? 7);
         const gainLim = Number(state.settings.gainAlertPct ?? 15);
         const breachLoss = activeHoldings.filter((h) => h.pnlPct <= -lossLim).sort((x, y) => x.pnlPct - y.pnlPct);
         const breachGain = activeHoldings.filter((h) => h.pnlPct >= gainLim).sort((x, y) => y.pnlPct - x.pnlPct);
-        const hasBreach = breachLoss.length > 0 || breachGain.length > 0;
-        const biggestMover = [...activeHoldings].sort((x, y) => Math.abs(y.todayPnL || 0) - Math.abs(x.todayPnL || 0))[0];
-        const moverText = biggestMover && Math.abs(biggestMover.todayPnL || 0) >= 1000
-          ? (isEn
-            ? `Top mover: ${biggestMover.symbol} ${fmtSignedVND(biggestMover.todayPnL, true)}`
-            : `${biggestMover.todayPnL >= 0 ? 'Kéo tăng' : 'Kéo giảm'}: ${biggestMover.symbol} (${fmtSignedVND(biggestMover.todayPnL, true)})`)
-          : (isEn ? 'No intraday move yet' : 'Chưa có biến động phiên');
-        const watchdogChipsHtml = [
-          ...breachLoss.map((h) => `<button type="button" class="wd-chip loss num" data-open-sym="${h.symbol}">⚠️ ${h.symbol} ${fmtPct(h.pnlPct)} (${fmtSignedVND(h.pnl, true)})</button>`),
-          ...breachGain.map((h) => `<button type="button" class="wd-chip gain num" data-open-sym="${h.symbol}">🎯 ${h.symbol} ${fmtPct(h.pnlPct)} (${fmtSignedVND(h.pnl, true)})</button>`)
+        const alertPills = [
+          ...breachLoss.slice(0, 2).map((h) => `<button type="button" class="ref-alert-inline num" data-open-sym="${h.symbol}">! ${h.symbol} ${fmtPct(h.pnlPct)}</button>`),
+          ...breachGain.slice(0, 2).map((h) => `<button type="button" class="ref-alert-inline gain num" data-open-sym="${h.symbol}">★ ${h.symbol} ${fmtPct(h.pnlPct)}</button>`)
         ].join('');
-        const watchdogHtml = `
-          <div class="watchdog-strip ${hasBreach ? 'has-breach' : ''}">
-            <div class="watchdog-digest">
-              <span style="font-size:11.5px; color:var(--text-muted);">${moverText}</span>
-              <span style="font-size:11px; color:var(--text-muted);" class="num">${a.winCount} ${isEn ? 'win' : 'lãi'} · ${a.lossCount} ${isEn ? 'loss' : 'lỗ'}</span>
+
+        // 1) DIRECT-ON-CANVAS HERO (Exact Center Screen: "$176.02 ↙")
+        const heroHtml = `
+          <div class="ref-hero">
+            <div class="ref-hero-val num">
+              <span id="hero-netsell-num">${fmtVND(a.totalNetSell)}</span>
+              <span class="ref-hero-arrow">${isNegTotal ? '↙' : '↗'}</span>
             </div>
-            ${hasBreach ? `<div class="watchdog-chips">${watchdogChipsHtml}</div>` : ''}
+            <div class="ref-hero-sub num">
+              <span>${fmtSignedVND(a.netPnL, true)} (${fmtPct(a.absReturnPct)})</span>
+              ${alertPills}
+            </div>
           </div>`;
 
-        // 3) LINE CHART (Lime Area Chart + Circular Timeframe Pills)
+        // 2) FULL-BLEED BORDERLESS LIME AREA CHART + CIRCULAR TF BUTTONS
         const chartData = buildLineChartData(a, filterSyms);
-        const lineChartHtml = renderStockLineChartHTML(chartData);
+        const chartHtml = renderMinimalLimeChartHtml(chartData, a);
 
-        // 4) 2-COLUMN DUO STAT CARDS (Reference Center Screen: Lime + Neutral)
-        const duoCardsHtml = `
-          <div class="duo-stat-grid">
-            <div class="duo-card lime" id="duo-pnl-card">
-              <div>
-                <div class="duo-val num">${fmtSignedVND(a.netPnL, true)}</div>
-                <div class="duo-sub num">${fmtPct(a.absReturnPct)} · ${a.winCount} ${isEn ? 'win' : 'lãi'} / ${a.lossCount} ${isEn ? 'loss' : 'lỗ'}</div>
+        // 3) 2-COLUMN DUO STAT CARDS (Exact Center Screen: Lime + Soft Neutral)
+        const duoHtml = `
+          <div class="ref-duo-grid">
+            <button type="button" class="ref-duo-card lime" id="duo-pnl-card">
+              <div class="ref-duo-val num">${fmtSignedVND(a.netPnL, true)}</div>
+              <div class="ref-duo-foot">
+                <span class="ref-duo-lbl">${isEn ? 'Total P/L' : 'Tổng Lãi / Lỗ'}</span>
+                <span class="ref-duo-circle">›</span>
               </div>
-              <div class="duo-foot">
-                <span class="duo-lbl">${isEn ? 'Total P/L\n(after fees)' : 'Tổng Lãi / Lỗ\n(sau phí thuế)'}</span>
-                <span class="duo-arrow-btn">›</span>
+            </button>
+            <button type="button" class="ref-duo-card soft" id="duo-today-card">
+              <div class="ref-duo-val num">${fmtSignedVND(a.totalTodayPnL, true)}</div>
+              <div class="ref-duo-foot">
+                <span class="ref-duo-lbl">${isEn ? `Today · ${xirrValText}` : `Hôm nay · ${fmtPct(a.totalTodayPct)}`}</span>
+                <span class="ref-duo-circle">›</span>
               </div>
-            </div>
-            <div class="duo-card neutral" id="duo-today-card">
-              <div>
-                <div class="duo-val num ${a.totalTodayPnL >= 0 ? 'text-pos' : 'text-neg'}">${fmtSignedVND(a.totalTodayPnL, true)}</div>
-                <div class="duo-sub num">${fmtPct(a.totalTodayPct)} · XIRR ${xirrValText}</div>
-              </div>
-              <div class="duo-foot">
-                <span class="duo-lbl">${isEn ? 'Today move\n& XIRR' : 'Hôm nay &\nXIRR thực tế'}</span>
-                <span class="duo-arrow-btn">›</span>
-              </div>
-            </div>
+            </button>
           </div>`;
 
-        // 5) OVERLAPPING STACKED RATING SLABS (Reference Right Screen: 65% BUY / 31% HOLD / 2% SELL)
+        // 4) OVERLAPPING 3-TIER STACKED SLABS (Exact Right Screen: "ANALYST AAPL RATINGS ↗")
         const slabItems = bucketStats.length > 1
           ? bucketStats.map((b) => ({
               key: b.name,
               big: fmtPct(b.pct),
               label: b.name,
               val: fmtVND(b.val, true),
-              sub: `${fmtSignedVND(b.pnl, true)} · ${b.count} ${isEn ? 'stocks' : 'mã'}`,
+              sub: `${fmtSignedVND(b.pnl, true)}`,
               isActive: activeBucketFilter === b.name
             }))
           : [
-              { key: 'ALL', big: `${a.winCount}`, label: isEn ? 'WINNING' : 'ĐANG LÃI', val: fmtSignedVND(a.winPnL, true), sub: isEn ? 'In profit' : 'Có lãi ròng', isActive: false },
-              { key: 'ALL', big: `${a.lossCount}`, label: isEn ? 'LOSING' : 'ĐANG LỖ', val: fmtSignedVND(a.lossPnL, true), sub: isEn ? 'Below cost' : 'Đang âm vốn', isActive: false }
+              { key: 'ALL', big: `${a.winCount}`, label: isEn ? 'WINNING' : 'ĐANG LÃI', val: fmtSignedVND(a.winPnL, true), sub: isEn ? 'Profit' : 'Lãi ròng', isActive: false },
+              { key: 'ALL', big: `${a.lossCount}`, label: isEn ? 'LOSING' : 'ĐANG LỖ', val: fmtSignedVND(a.lossPnL, true), sub: isEn ? 'Loss' : 'Âm vốn', isActive: false }
             ];
-        const ratingStackHtml = `
-          <div class="slab-section-head">
-            <div class="slab-section-title">${isEn ? 'PORTFOLIO\nBUCKETS ↗' : 'NHÓM DANH MỤC ↗'}</div>
-            ${activeBucketFilter !== 'ALL' ? `<button type="button" class="pill-chip active" data-bucket="ALL" style="min-height:30px; padding:4px 12px;">${isEn ? 'Show all' : 'Xem tất cả'}</button>` : ''}
+        const stackHtml = `
+          <div class="ref-stack-head">
+            <div class="ref-stack-title">${isEn ? 'PORTFOLIO\nBUCKETS ↗' : 'NHÓM DANH MỤC ↗'}</div>
+            ${activeBucketFilter !== 'ALL' ? `<button type="button" class="ref-sort-btn active" data-bucket="ALL">${isEn ? 'All' : 'Tất cả'}</button>` : ''}
           </div>
-          <div class="rating-stack">
+          <div class="ref-rating-stack">
             ${slabItems.map((it, idx) => `
-              <button type="button" class="rating-slab tier-${Math.min(3, idx)} ${it.isActive ? 'is-active' : ''}" data-bucket="${escapeHTML(it.isActive ? 'ALL' : it.key)}">
-                <div class="slab-left">
-                  <span class="slab-big num">${it.big}</span>
-                  <span class="slab-label">${escapeHTML(it.label)}</span>
+              <button type="button" class="ref-slab t${Math.min(3, idx)} ${it.isActive ? 'active' : ''}" data-bucket="${escapeHTML(it.isActive ? 'ALL' : it.key)}">
+                <div>
+                  <span class="ref-slab-big num">${it.big}</span>
+                  <span class="ref-slab-lbl">${escapeHTML(it.label)}</span>
                 </div>
-                <div class="slab-right">
-                  <div class="slab-val num">${it.val}</div>
-                  <div class="slab-count num">${it.sub}</div>
+                <div class="ref-slab-right">
+                  <div class="ref-slab-num num">${it.val}</div>
+                  <div class="ref-slab-sub num">${it.sub}</div>
                 </div>
               </button>`).join('')}
           </div>`;
 
-        // 6) CRISP WHITE HIGH-CONTRAST TRIAGE SHEET (Reference Right Screen Bottom White Card)
+        // 5) CLEAN CAPSULE STOCK LIST (Exact Left Screen Capsules inside Right Screen Sheet)
         const sortedTriage = [...activeHoldings].sort((x, y) => {
           if (homePnlSort === 'gain') return y.pnl - x.pnl;
           if (homePnlSort === 'today') return x.todayPnL - y.todayPnL;
           return x.pnl - y.pnl;
         });
-        const triageRowsHtml = sortedTriage.map((h) => {
-          const isLoss = h.pnl < 0;
-          const bName = h.lots && h.lots[0] ? getLotBucket(h.lots[0]) : '';
-          const beTag = isLoss && h.toBreakEvenPct > 0
-            ? `<span class="pnl-be-tag loss num">${isEn ? `Need +${h.toBreakEvenPct.toFixed(1)}%` : `Cần +${h.toBreakEvenPct.toFixed(1)}% về bờ`}</span>`
-            : (h.distToBE < 0
-              ? `<span class="pnl-be-tag win num">${isEn ? `Net win (rem ${fmtPct(h.distToBE)})` : `Lãi tổng (lô còn ${fmtPct(h.distToBE)})`}</span>`
-              : `<span class="pnl-be-tag win num">${isEn ? `Above cost ${fmtPct(h.distToBE)}` : `Trên giá vốn ${fmtPct(h.distToBE)}`}</span>`);
+        const capsHtml = sortedTriage.map((h) => {
+          const isWin = h.pnl >= 0;
+          const subLine = !isWin && h.toBreakEvenPct > 0
+            ? (isEn ? `Need +${h.toBreakEvenPct.toFixed(1)}% to break even` : `Cần +${h.toBreakEvenPct.toFixed(1)}% về bờ`)
+            : (isEn ? `Today ${fmtSignedVND(h.todayPnL, true)}` : `Hôm nay ${fmtSignedVND(h.todayPnL, true)}`);
           return `
-            <div class="pnl-row ${isLoss ? 'is-loss' : 'is-win'}" data-open-sym="${h.symbol}">
-              <div class="pnl-row-top">
-                <div class="pnl-row-left">
-                  <div class="buy-log-sym">${h.symbol}</div>
-                  <div>
-                    <div class="pnl-row-sym num">${fmtPrice(h.curPrice)} đ <span class="${h.changePct >= 0 ? 'text-pos' : 'text-neg'}" style="font-size:12px;">${fmtPct(h.changePct)}</span></div>
-                    <div class="pnl-row-price num">${h.qty.toLocaleString('vi-VN')} CP${bName ? ` · ${escapeHTML(bName)}` : ''}</div>
-                  </div>
-                </div>
-                <div class="pnl-row-right">
-                  <div class="pnl-row-money num ${isLoss ? 'text-neg' : 'text-pos'}">${fmtSignedVND(h.pnl, true)}</div>
-                  <div class="pnl-row-pct num ${isLoss ? 'text-neg' : 'text-pos'}">${fmtPct(h.pnlPct)}</div>
+            <button type="button" class="ref-cap-row ${isWin ? 'win' : 'loss'}" data-open-sym="${h.symbol}">
+              <div class="ref-cap-left">
+                <span class="ref-cap-badge">${h.symbol}</span>
+                <div class="ref-cap-main">
+                  <div class="ref-cap-top num">${fmtPrice(h.curPrice)} đ · ${fmtPct(h.changePct)}</div>
+                  <div class="ref-cap-sub num">${subLine}</div>
                 </div>
               </div>
-              <div class="pnl-row-sub">
-                <span class="num">${isEn ? 'Avg' : 'Vốn'} ${fmtPrice(h.breakEvenPrice)} đ · ${isEn ? 'Today' : 'Hôm nay'} <strong class="${h.todayPnL >= 0 ? 'text-pos' : 'text-neg'}">${fmtSignedVND(h.todayPnL, true)}</strong></span>
-                ${beTag}
+              <div class="ref-cap-right">
+                <div class="ref-cap-pnl num">${fmtSignedVND(h.pnl, true)}</div>
+                <div class="ref-cap-pct num">${fmtPct(h.pnlPct)}</div>
               </div>
-            </div>`;
+            </button>`;
         }).join('');
 
-        const triageSheetHtml = `
-          <div class="triage-sheet" id="home-triage-sheet">
-            <div class="triage-sheet-head">
-              <div class="triage-sheet-title">${isEn ? 'Winners & Losers' : 'Mã đang Lỗ & Đang Lãi'}</div>
-              <span class="num" style="font-size:11.5px; color:#76767C; font-weight:700;">${a.lossCount} ${isEn ? 'loss' : 'lỗ'} · ${a.winCount} ${isEn ? 'win' : 'lãi'}</span>
+        const listCardHtml = `
+          <div class="ref-list-card" id="home-triage-sheet">
+            <div class="ref-list-head">
+              <div class="ref-list-title">${isEn ? 'Holdings P/L' : 'Mã Lỗ & Lãi'}</div>
+              <div class="ref-sort-tabs">
+                <button type="button" class="ref-sort-btn ${homePnlSort === 'loss' ? 'active' : ''}" data-pnlsort="loss">${isEn ? 'Loss' : 'Lỗ nhất'}</button>
+                <button type="button" class="ref-sort-btn ${homePnlSort === 'gain' ? 'active' : ''}" data-pnlsort="gain">${isEn ? 'Gain' : 'Lãi nhất'}</button>
+                <button type="button" class="ref-sort-btn ${homePnlSort === 'today' ? 'active' : ''}" data-pnlsort="today">${isEn ? 'Today' : 'Hôm nay'}</button>
+              </div>
             </div>
-            <div class="pnl-sort-row">
-              <button type="button" class="pill-chip ${homePnlSort === 'loss' ? 'active' : ''}" data-pnlsort="loss">${isEn ? 'Worst Loss' : 'Lỗ nặng nhất'}</button>
-              <button type="button" class="pill-chip ${homePnlSort === 'gain' ? 'active' : ''}" data-pnlsort="gain">${isEn ? 'Top Gain' : 'Lãi mạnh nhất'}</button>
-              <button type="button" class="pill-chip ${homePnlSort === 'today' ? 'active' : ''}" data-pnlsort="today">${isEn ? 'Today' : 'Hôm nay'}</button>
-            </div>
-            <div class="pnl-triage-list">${triageRowsHtml || `<div style="font-size:12.5px; color:#76767C;">${isEn ? 'No active holdings' : 'Chưa có mã đang nắm giữ'}</div>`}</div>
+            <div class="ref-caps-list">${capsHtml}</div>
           </div>`;
 
-        const allocFutureHtml = buildStripedPillAllocHtml(a.holdings);
-        const buyLogHtml = a.txLog.map((tx) => {
-          if (tx.kind === 'SELL') {
-            return `
-              <div class="buy-log-row" data-open-sym="${tx.symbol}">
-                <div class="buy-log-left">
-                  <div class="buy-log-sym" style="${getSymbolColor(tx.symbol)}">${tx.symbol}</div>
-                  <div class="buy-log-info">
-                    <div class="buy-log-title num" style="white-space:normal;"><span class="tx-tag tx-tag-sell">${t('tagSell')}</span>${fmtDateVN(tx.date)} · <span style="white-space:nowrap;">${tx.qty.toLocaleString('vi-VN')} ${t('sharesUnit')}</span></div>
-                    <div class="buy-log-meta">${tx.platform} (${tx.feePct}%) · ${fmtVND(tx.netProceeds, true)}</div>
-                  </div>
-                </div>
-                <div class="buy-log-right">
-                  <div class="buy-log-price num">${t('sellAt')} ${fmtPrice(tx.price)} đ</div>
-                  <div class="buy-log-pnl num ${tx.pnl >= 0 ? 'text-pos' : 'text-neg'}">${fmtSignedVND(tx.pnl, true)} (${fmtPct(tx.pnlPct)})</div>
-                </div>
-              </div>`;
-          }
-          const remBadge = tx.remainingQty < tx.qty
-            ? ` · ${tx.remainingQty === 0 ? t('soldOutTag') : t('remainingNote', tx.remainingQty.toLocaleString('vi-VN'), tx.qty.toLocaleString('vi-VN'))}`
-            : '';
-          return `
-            <div class="buy-log-row" data-open-sym="${tx.symbol}">
-              <div class="buy-log-left">
-                <div class="buy-log-sym" style="${getSymbolColor(tx.symbol)}">${tx.symbol}</div>
-                <div class="buy-log-info">
-                  <div class="buy-log-title num" style="white-space:normal;"><span class="tx-tag tx-tag-buy">${t('tagBuy')}</span>${fmtDateVN(tx.date)} · <span style="white-space:nowrap;">${tx.qty.toLocaleString('vi-VN')} ${t('sharesUnit')}</span></div>
-                  <div class="buy-log-meta">${tx.platform} (${tx.feePct}%) · ${Math.round(tx.heldDays)} ${t('daysUnit')}${remBadge}</div>
-                </div>
-              </div>
-              <div class="buy-log-right">
-                <div class="buy-log-price num">${t('buyAt')} ${fmtPrice(tx.price)} đ</div>
-                <div class="buy-log-pnl num ${tx.pnl >= 0 ? 'text-pos' : 'text-neg'}">${tx.remainingQty === 0 ? t('soldOutTag') : `${fmtSignedVND(tx.pnl, true)} (${fmtPct(tx.pnlPct)})`}</div>
-              </div>
-            </div>`;
-        }).join('');
+        container.innerHTML = `${heroHtml}${chartHtml}${duoHtml}${stackHtml}${listCardHtml}`;
 
-        const riskHtml = a.overweightHoldings.length > 0 ? `
-          <div class="bento-card span-full ${foldedFiles.has('dash-risk') ? 'file-folded' : ''}">
-            ${fileFolderBarHtml('dash-risk', t('riskTitle'), t('riskLimit', state.settings.concentrationLimitPct))}
-            <div class="file-body" style="font-size:13px; font-weight:600;">
-              ${t('riskBody', a.overweightHoldings.map((h) => t('occupies', h.symbol, h.weightPct.toFixed(1))).join(' · '))}
-            </div>
-          </div>` : '';
-
-        const isStaleSync = !state.isDemo && state.lastSyncDate && daysBetween(state.lastSyncDate, todayISO()) > 2;
-        const staleBannerHtml = (priceSyncError || isStaleSync) ? `
-          <div class="stale-banner">
-            <span>${t('stalePriceBanner', state.lastSyncDate ? fmtDateVN(state.lastSyncDate) : '')}</span>
-            <button id="btn-retry-sync">${t('retryBtn')}</button>
-          </div>` : '';
-
-        container.innerHTML = `
-          ${staleBannerHtml}
-          ${canvasHeroHtml}
-          ${watchdogHtml}
-          ${duoCardsHtml}
-          ${ratingStackHtml}
-          ${triageSheetHtml}
-          <div class="bento-grid">
-            ${lineChartHtml}
-            <div class="bento-card span-half ${foldedFiles.has('dash-alloc') ? 'file-folded' : ''}">
-              ${fileFolderBarHtml('dash-alloc', t('allocTitle'), t('tickersCount', activeHoldings.length))}
-              <div class="file-body">${allocFutureHtml}</div>
-            </div>
-            <div class="bento-card span-half ${foldedFiles.has('dash-opp') ? 'file-folded' : ''}">
-              ${fileFolderBarHtml('dash-opp', `${t('oppTag')}${helpTipHtml('helpOpp')}`, fmtPct(a.proratedBankPct))}
-              <div class="file-body">
-                <div class="black-ribbon-cutout num">${benchName} (${benchRate.toFixed(2)}% × ${Math.round(a.avgHeldDays)}/365 ${t('daysUnit')})</div>
-                <div class="big-num num">${fmtVND(a.bankCompareValue)}</div>
-                <div class="mini-stats-row" style="margin-top:10px;">
-                  <div><div class="mini-stat-label">${isEn ? 'Bank Gain' : 'Lãi NH'}</div><div class="mini-stat-val num">+${fmtVND(a.totalBankInterest, true)}</div></div>
-                  <div style="grid-column: span 2; text-align:right;"><div class="mini-stat-label">${a.beatBankVND >= 0 ? t('aheadBank') : t('behindBank')}</div><div class="mini-stat-val num">${fmtSignedVND(a.beatBankVND, true)} (${fmtPct(a.beatBankPct)})</div></div>
-                </div>
-              </div>
-            </div>
-            ${riskHtml}
-            <div class="bento-card span-full ${foldedFiles.has('dash-tx') ? 'file-folded' : ''}">
-              ${fileFolderBarHtml('dash-tx', t('txLogTitle'), t('txLogSub', a.enrichedLots.length, a.enrichedSells.length))}
-              <div class="file-body"><div class="buy-log-list">${buyLogHtml}</div></div>
-            </div>
-          </div>
-        `;
-
-        bindFileFolderToggles(container);
-        bindStockLineChartEvents(chartData);
-        const retryBtn = document.getElementById('btn-retry-sync');
-        if (retryBtn) retryBtn.onclick = () => fetchLivePrices(null, false);
         container.querySelectorAll('[data-open-sym]').forEach((el) => el.onclick = () => openStockModal(el.getAttribute('data-open-sym')));
         container.querySelectorAll('[data-bucket]').forEach((btn) => {
           btn.onclick = () => { activeBucketFilter = btn.getAttribute('data-bucket'); renderDashboard(); };
@@ -5478,13 +5748,16 @@
         container.querySelectorAll('[data-pnlsort]').forEach((btn) => {
           btn.onclick = () => { homePnlSort = btn.getAttribute('data-pnlsort'); renderDashboard(); };
         });
+        container.querySelectorAll('[data-reftf]').forEach((btn) => {
+          btn.onclick = () => { chartTimeframe = btn.getAttribute('data-reftf'); renderDashboard(); };
+        });
         const duoPnl = document.getElementById('duo-pnl-card');
         if (duoPnl) duoPnl.onclick = () => document.getElementById('home-triage-sheet')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         const duoToday = document.getElementById('duo-today-card');
         if (duoToday) duoToday.onclick = () => switchTab('portfolio');
 
         const netEl = document.getElementById('hero-netsell-num');
-        if (netEl && !state.settings.privacyMode && a.totalNetSell > 0) animateNumber(netEl, a.totalNetSell, (v) => fmtVND(v), 240);
+        if (netEl && !state.settings.privacyMode && a.totalNetSell > 0) animateNumber(netEl, a.totalNetSell, (v) => fmtVND(v), 220);
       }
 
       function animateNumber(el, target, formatter, duration = 260) {
