@@ -2357,6 +2357,228 @@
     .cmp-link { position: relative; background: none; border: 0; color: #8CFF00; font: inherit; font-size: 12px; font-weight: 700; padding: 8px 2px; cursor: pointer; }
     .cmp-link:disabled { opacity: .4; }
     .cmp-note { font-size: 10.5px; line-height: 1.45; color: rgba(255,255,255,0.5); margin-top: 4px; }
+    /* ===== 3-SECOND PORTFOLIO PULSE (WATCHDOG, BUCKETS, P/L TRIAGE, DCA) ===== */
+    .watchdog-strip {
+      border-radius: 20px;
+      padding: 11px 13px;
+      margin-bottom: 10px;
+      background: linear-gradient(135deg, rgba(255, 93, 34, 0.16), rgba(6, 11, 17, 0.78));
+      border: 1px solid rgba(255, 93, 34, 0.34);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .watchdog-strip.ok {
+      background: linear-gradient(135deg, rgba(140, 255, 0, 0.12), rgba(6, 11, 17, 0.78));
+      border-color: rgba(140, 255, 0, 0.28);
+    }
+    [data-theme="light"] .watchdog-strip {
+      background: linear-gradient(135deg, rgba(255, 93, 34, 0.12), #FFFFFF);
+      border-color: rgba(224, 67, 16, 0.28);
+    }
+    [data-theme="light"] .watchdog-strip.ok {
+      background: linear-gradient(135deg, rgba(140, 255, 0, 0.16), #FFFFFF);
+      border-color: rgba(46, 139, 0, 0.25);
+    }
+    .watchdog-digest {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .watchdog-chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .wd-chip {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 0;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+    .wd-chip.loss { background: rgba(255, 93, 34, 0.22); color: #FF7B4A; }
+    .wd-chip.gain { background: rgba(140, 255, 0, 0.20); color: #8CFF00; }
+    [data-theme="light"] .wd-chip.loss { background: rgba(224, 67, 16, 0.14); color: #C93508; }
+    [data-theme="light"] .wd-chip.gain { background: rgba(46, 139, 0, 0.14); color: #246E00; }
+
+    .bucket-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 0 10px;
+      margin-bottom: 4px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .bucket-strip::-webkit-scrollbar { display: none; }
+    .bucket-pill {
+      flex: 0 0 auto;
+      min-width: 118px;
+      padding: 9px 12px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--text);
+      transition: border-color 0.2s, transform 0.15s;
+    }
+    .bucket-pill.active {
+      border-color: #8CFF00;
+      background: rgba(140, 255, 0, 0.12);
+    }
+    [data-theme="light"] .bucket-pill.active {
+      background: #060B11;
+      color: #FFFFFF;
+      border-color: #060B11;
+    }
+    .bucket-pill-name {
+      font-size: 11px;
+      font-weight: 800;
+      opacity: 0.78;
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .bucket-pill-val { font-size: 13.5px; font-weight: 800; margin-top: 2px; }
+    .bucket-pill-pnl { font-size: 11px; font-weight: 800; margin-top: 1px; }
+
+    .pulse-today-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 6px 0 10px;
+    }
+    .pulse-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      background: rgba(6, 11, 17, 0.44);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+    }
+    .pulse-badge.pos { border-color: rgba(140, 255, 0, 0.4); color: #B8FF5C; }
+    .pulse-badge.neg { border-color: rgba(255, 93, 34, 0.45); color: #FF9A70; }
+
+    .wl-bar-wrap { margin: 8px 0 10px; }
+    .wl-bar {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      display: flex;
+      gap: 2px;
+    }
+    .wl-seg-win { background: #8CFF00; height: 100%; border-radius: 999px 0 0 999px; }
+    .wl-seg-loss { background: #FF5D22; height: 100%; border-radius: 0 999px 999px 0; }
+    .wl-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      margin-top: 5px;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .pnl-sort-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .pnl-sort-row::-webkit-scrollbar { display: none; }
+    .pnl-triage-list { display: flex; flex-direction: column; gap: 8px; }
+    .pnl-row {
+      padding: 11px 12px;
+      border-radius: 18px;
+      background: rgba(6, 11, 17, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      cursor: pointer;
+    }
+    .pnl-row.is-loss { border-left: 3px solid #FF5D22; }
+    .pnl-row.is-win { border-left: 3px solid #8CFF00; }
+    .pnl-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .pnl-row-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .pnl-row-sym { font-size: 15px; font-weight: 800; color: #FFFFFF; }
+    .pnl-row-price { font-size: 11.5px; color: rgba(255, 255, 255, 0.72); font-weight: 600; }
+    .pnl-row-right { text-align: right; flex-shrink: 0; }
+    .pnl-row-money { font-size: 15px; font-weight: 800; }
+    .pnl-row-pct { font-size: 11.5px; font-weight: 700; opacity: 0.9; }
+    .pnl-row-sub {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.68);
+      flex-wrap: wrap;
+    }
+    .pnl-be-tag {
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10.5px;
+    }
+    .pnl-be-tag.loss { background: rgba(255, 93, 34, 0.18); color: #FF9A70; }
+    .pnl-be-tag.win { background: rgba(140, 255, 0, 0.16); color: #B8FF5C; }
+
+    /* DCA Breakeven Calculator in Stock Modal */
+    .dca-card {
+      padding: 13px;
+      border-radius: 18px;
+      background: rgba(255, 93, 34, 0.08);
+      border: 1px solid rgba(255, 93, 34, 0.28);
+      margin-bottom: 13px;
+    }
+    .dca-card.is-win {
+      background: rgba(140, 255, 0, 0.08);
+      border-color: rgba(140, 255, 0, 0.28);
+    }
+    .dca-quick-row { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
+    .dca-btn {
+      position: relative;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .dca-btn.active { background: #8CFF00; color: #060B11; border-color: #8CFF00; }
+    .dca-result {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .dca-stat-lbl { font-size: 10.5px; color: var(--text-muted); font-weight: 600; }
+    .dca-stat-val { font-size: 13px; font-weight: 800; color: var(--text); margin-top: 2px; }
     /* Invisible hit-area expansion (>=32px tall) without changing visual size */
     .tf-btn, .ticker-mini, .draw-tool-btn, .help-tip, .radar-season-mode button, #btn-radar-quick-buy { position: relative; }
     .tf-btn::after, .ticker-mini::after, .draw-tool-btn::after, .radar-season-mode button::after, #btn-radar-quick-buy::after { content: ""; position: absolute; inset: -6px -2px; }
@@ -2491,6 +2713,17 @@
             </div>
 
             <div class="form-group full">
+              <label class="form-label" for="inp-group" id="lbl-group">Nhóm danh mục</label>
+              <input id="inp-group" class="form-input" list="group-presets" placeholder="Tích sản / Lướt sóng / Cổ tức..." maxlength="24" />
+              <datalist id="group-presets">
+                <option value="Tích sản"></option>
+                <option value="Lướt sóng"></option>
+                <option value="Cổ tức"></option>
+                <option value="Dài hạn"></option>
+              </datalist>
+            </div>
+
+            <div class="form-group full">
               <label class="form-label" for="inp-thesis" id="lbl-thesis"></label>
               <input id="inp-thesis" class="form-input" maxlength="140" />
             </div>
@@ -2619,6 +2852,14 @@
             <label class="form-label" for="set-risk-limit" id="lbl-risk-limit"></label>
             <input id="set-risk-limit" class="form-input num" type="number" min="10" max="100" step="5" />
           </div>
+          <div class="form-group">
+            <label class="form-label" for="set-loss-alert" id="lbl-loss-alert">Cảnh báo lỗ (%)</label>
+            <input id="set-loss-alert" class="form-input num" type="number" min="1" max="80" step="1" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="set-gain-alert" id="lbl-gain-alert">Mục tiêu lãi (%)</label>
+            <input id="set-gain-alert" class="form-input num" type="number" min="1" max="200" step="1" />
+          </div>
         </div>
 
         <div class="toggle-row">
@@ -2663,20 +2904,13 @@
       </div>
     </section>
 
-    <!-- TAB 5: VN30 MARKET WATCH, DRAWING STUDIO & SEASONALITY RADAR -->
+    <!-- TAB 5: PRICE CHART & WATCHLIST -->
     <section id="view-market" class="view-section">
-      <div class="market-mode-tabs" id="market-mode-tabs">
-        <button type="button" class="market-mode-btn active" id="btn-mode-chart" data-mmode="chart">Biểu đồ & Dự báo</button>
-        <button type="button" class="market-mode-btn" id="btn-mode-radar" data-mmode="radar">Radar Mùa vụ</button>
-      </div>
       <div id="market-mode-chart">
         <div id="market-alerts-wrap"></div>
         <div id="vn30-hero-wrap"></div>
         <div id="market-chart-card-wrap"></div>
         <div id="vn30-board-wrap"></div>
-      </div>
-      <div id="market-mode-radar" style="display:none;">
-        <div id="radar-root"></div>
       </div>
     </section>
   </div>
@@ -3205,13 +3439,13 @@
       function createSampleState() {
         return {
           isDemo: true,
-          demoVersion: 2,
+          demoVersion: 3,
           lots: [
-            { id: 'lot-1', symbol: 'FPT', qty: 600, buyPrice: 57400, buyDate: '2026-07-22', platform: 'TCBS', buyFeePct: 0.15, thesis: 'Tăng trưởng AI & xuất khẩu phần mềm, nắm giữ dài hạn' },
-            { id: 'lot-2', symbol: 'FPT', qty: 400, buyPrice: 44700, buyDate: '2026-11-19', platform: 'TCBS', buyFeePct: 0.15, thesis: 'Mua gia tăng nhịp điều chỉnh tháng 11' },
-            { id: 'lot-3', symbol: 'HPG', qty: 1500, buyPrice: 20700, buyDate: '2026-07-22', platform: 'VPS', buyFeePct: 0.15, thesis: 'Chu kỳ phục hồi ngành thép & Dung Quất 2' },
-            { id: 'lot-4', symbol: 'VCB', qty: 300, buyPrice: 54050, buyDate: '2026-07-22', platform: 'SSI', buyFeePct: 0.15, thesis: 'Cổ phiếu phòng thủ, chất lượng tài sản đầu ngành' },
-            { id: 'lot-5', symbol: 'MWG', qty: 500, buyPrice: 68600, buyDate: '2026-07-22', platform: 'VPS', buyFeePct: 0.15, thesis: 'Bách Hoá Xanh có lãi ổn định, kỳ vọng tăng biên lợi nhuận' }
+            { id: 'lot-1', symbol: 'FPT', qty: 600, buyPrice: 57400, buyDate: '2026-07-22', platform: 'TCBS', group: 'Tích sản', buyFeePct: 0.15, thesis: 'Tăng trưởng AI & xuất khẩu phần mềm, nắm giữ dài hạn' },
+            { id: 'lot-2', symbol: 'FPT', qty: 400, buyPrice: 44700, buyDate: '2026-11-19', platform: 'TCBS', group: 'Tích sản', buyFeePct: 0.15, thesis: 'Mua gia tăng nhịp điều chỉnh tháng 11' },
+            { id: 'lot-3', symbol: 'HPG', qty: 1500, buyPrice: 20700, buyDate: '2026-07-22', platform: 'VPS', group: 'Lướt sóng', buyFeePct: 0.15, thesis: 'Chu kỳ phục hồi ngành thép & Dung Quất 2' },
+            { id: 'lot-4', symbol: 'VCB', qty: 300, buyPrice: 54050, buyDate: '2026-07-22', platform: 'SSI', group: 'Cổ tức', buyFeePct: 0.15, thesis: 'Cổ phiếu phòng thủ, chất lượng tài sản đầu ngành' },
+            { id: 'lot-5', symbol: 'MWG', qty: 500, buyPrice: 68600, buyDate: '2026-07-22', platform: 'VPS', group: 'Lướt sóng', buyFeePct: 0.15, thesis: 'Bách Hoá Xanh có lãi ổn định, kỳ vọng tăng biên lợi nhuận' }
           ],
           sells: [
             { id: 'sell-1', symbol: 'FPT', qty: 300, sellPrice: 65600, sellDate: '2026-09-16', platform: 'TCBS', sellFeePct: 0.15, sellTaxPct: 0.1, note: 'Chốt lời 50% lô đầu khi FPT tăng mạnh tháng 9' },
@@ -3239,6 +3473,8 @@
             includeSellTax: true,
             sellTaxPct: 0.1,
             concentrationLimitPct: 35,
+            lossAlertPct: 7,
+            gainAlertPct: 15,
             platforms: JSON.parse(JSON.stringify(DEFAULT_PLATFORMS))
           }
         };
@@ -3248,7 +3484,7 @@
 
       function normalizeLoadedState(parsed) {
         const def = createSampleState();
-        if (parsed.isDemo && parsed.demoVersion !== 2) {
+        if (parsed.isDemo && parsed.demoVersion !== 3) {
           const upgraded = createSampleState();
           upgraded.settings = { ...upgraded.settings, ...(parsed.settings || {}) };
           return upgraded;
@@ -3454,7 +3690,11 @@
         return lots.length ? lots[lots.length - 1].buyPrice : 0;
       }
 
-      function analyzeSubset(filterSymbols = null, platformFilter = 'ALL', useSimulated = false) {
+      function getLotBucket(lot) {
+        return (lot && lot.group && String(lot.group).trim()) || (lot && lot.platform) || 'Mặc định';
+      }
+
+      function analyzeSubset(filterSymbols = null, platformFilter = 'ALL', useSimulated = false, groupFilter = 'ALL') {
         const today = todayISO();
         const sellTaxPct = state.settings.includeSellTax ? Number(state.settings.sellTaxPct || 0.1) : 0;
         const benchRate = Number(state.settings.benchmarkRatePct || 6.0) / 100;
@@ -3462,17 +3702,19 @@
         const filteredLots = state.lots.filter((l) => {
           if (filterSymbols && !filterSymbols.includes(l.symbol)) return false;
           if (platformFilter !== 'ALL' && l.platform !== platformFilter) return false;
+          if (groupFilter !== 'ALL' && getLotBucket(l) !== groupFilter) return false;
           return true;
         });
         const symsInLots = [...new Set(filteredLots.map((l) => l.symbol))];
         const filteredSells = (state.sells || []).filter((s) => {
           if (filterSymbols && !filterSymbols.includes(s.symbol)) return false;
           if (platformFilter !== 'ALL' && s.platform !== platformFilter) return false;
+          if (groupFilter !== 'ALL' && !symsInLots.includes(s.symbol)) return false;
           return true;
         });
         const filteredDivs = state.dividends.filter((d) => {
           if (filterSymbols && !filterSymbols.includes(d.symbol)) return false;
-          if (platformFilter !== 'ALL' && !symsInLots.includes(d.symbol)) return false;
+          if ((platformFilter !== 'ALL' || groupFilter !== 'ALL') && !symsInLots.includes(d.symbol)) return false;
           return true;
         });
 
@@ -3698,13 +3940,22 @@
           const weightPct = totalNetSell > 0 ? (s.netSell / totalNetSell) * 100 : 0;
           const distToBE = breakEvenPrice > 0 ? ((curPrice - breakEvenPrice) / breakEvenPrice) * 100 : 0;
           const priceInfo = state.prices[s.symbol] || {};
+          const chgPct = Number(priceInfo.changePct || 0);
+          const refPrice = Number(priceInfo.refPrice || 0) || (chgPct !== 0 && curPrice > 0 ? curPrice / (1 + chgPct / 100) : curPrice);
+          const todayPnL = s.qty > 0 && refPrice > 0 ? (curPrice - refPrice) * s.qty : 0;
+          const todayPrevVal = s.qty > 0 && refPrice > 0 ? refPrice * s.qty : 0;
+          const toBreakEvenPct = s.qty > 0 && curPrice > 0 && breakEvenPrice > curPrice ? ((breakEvenPrice - curPrice) / curPrice) * 100 : 0;
           return {
             ...s,
             curPrice,
-            changePct: priceInfo.changePct || 0,
+            refPrice,
+            changePct: chgPct,
+            todayPnL,
+            todayPrevVal,
             priceSource: priceInfo.source || t('manualSource'),
             breakEvenPrice,
             distToBE,
+            toBreakEvenPct,
             netValue: symNetValue,
             pnl: symPnL,
             pnlPct: symPnLPct,
@@ -3718,6 +3969,15 @@
 
         const riskLimit = Number(state.settings.concentrationLimitPct || 35);
         const activeOnly = holdings.filter((h) => h.qty > 0);
+        const totalTodayPnL = activeOnly.reduce((sum, h) => sum + (h.todayPnL || 0), 0);
+        const totalTodayPrevVal = activeOnly.reduce((sum, h) => sum + (h.todayPrevVal || 0), 0);
+        const totalTodayPct = totalTodayPrevVal > 0 ? (totalTodayPnL / totalTodayPrevVal) * 100 : 0;
+        const winHoldings = activeOnly.filter((h) => h.pnl >= 0);
+        const lossHoldings = activeOnly.filter((h) => h.pnl < 0);
+        const winCount = winHoldings.length;
+        const lossCount = lossHoldings.length;
+        const winPnL = winHoldings.reduce((sum, h) => sum + h.pnl, 0);
+        const lossPnL = lossHoldings.reduce((sum, h) => sum + h.pnl, 0);
         const overweightHoldings = activeOnly.length > 1 ? activeOnly.filter((h) => h.weightPct > riskLimit) : [];
         enrichedLots.sort((a, b) => b.buyDate.localeCompare(a.buyDate));
         enrichedSells.sort((a, b) => b.sellDate.localeCompare(a.sellDate));
@@ -3747,6 +4007,12 @@
           totalNetValue,
           netPnL,
           absReturnPct,
+          totalTodayPnL,
+          totalTodayPct,
+          winCount,
+          lossCount,
+          winPnL,
+          lossPnL,
           avgHeldDays,
           firstBuyDays,
           xirr,
@@ -4540,6 +4806,9 @@
           </div>`;
       }
 
+      let activeBucketFilter = 'ALL';
+      let homePnlSort = 'loss'; // 'loss' | 'gain' | 'today'
+
       function renderDashboard() {
         renderDashboardScopeStrip();
         const container = document.getElementById('dashboard-content');
@@ -4549,36 +4818,129 @@
           return;
         }
 
+        const isEn = state.settings.lang === 'en';
         const filterSyms = getActiveFilterSymbols();
-        const a = analyzeSubset(filterSyms, 'ALL', false);
-        const scopeLabel = filterSyms
-          ? (filterSyms.length === 1 ? t('singleScope', filterSyms[0]) : t('basketScope', filterSyms.join(' + ')))
-          : t('allPortfolio');
 
+        // Build Multi-Portfolio Bucket stats across all lots (respecting symbol filter if active)
+        const bucketNames = [...new Set(state.lots.map((l) => getLotBucket(l)))];
+        if (activeBucketFilter !== 'ALL' && !bucketNames.includes(activeBucketFilter)) activeBucketFilter = 'ALL';
+        const allAnalysis = analyzeSubset(filterSyms, 'ALL', false, 'ALL');
+        const bucketStats = bucketNames.map((bn) => {
+          const ba = analyzeSubset(filterSyms, 'ALL', false, bn);
+          return { name: bn, val: ba.totalNetSell, pnl: ba.netPnL, pct: ba.absReturnPct, today: ba.totalTodayPnL, count: ba.holdings.filter((h) => h.qty > 0).length };
+        }).filter((b) => b.count > 0 || b.val > 0);
+
+        const a = activeBucketFilter === 'ALL' ? allAnalysis : analyzeSubset(filterSyms, 'ALL', false, activeBucketFilter);
+        const scopeLabel = activeBucketFilter !== 'ALL'
+          ? `${isEn ? 'Bucket' : 'Danh mục'}: ${activeBucketFilter}`
+          : (filterSyms
+            ? (filterSyms.length === 1 ? t('singleScope', filterSyms[0]) : t('basketScope', filterSyms.join(' + ')))
+            : t('allPortfolio'));
+
+        const activeHoldings = a.holdings.filter((h) => h.qty > 0);
+
+        // 1) PORTFOLIO WATCHDOG & DAILY DIGEST
+        const lossLim = Number(state.settings.lossAlertPct ?? 7);
+        const gainLim = Number(state.settings.gainAlertPct ?? 15);
+        const breachLoss = activeHoldings.filter((h) => h.pnlPct <= -lossLim).sort((x, y) => x.pnlPct - y.pnlPct);
+        const breachGain = activeHoldings.filter((h) => h.pnlPct >= gainLim).sort((x, y) => y.pnlPct - x.pnlPct);
+        const hasBreach = breachLoss.length > 0 || breachGain.length > 0;
+        const biggestMover = [...activeHoldings].sort((x, y) => Math.abs(y.todayPnL || 0) - Math.abs(x.todayPnL || 0))[0];
+        const todayDirText = a.totalTodayPnL >= 0
+          ? (isEn ? `Today +${fmtVND(a.totalTodayPnL, true)} (${fmtPct(a.totalTodayPct)})` : `Hôm nay ${fmtSignedVND(a.totalTodayPnL, true)} (${fmtPct(a.totalTodayPct)})`)
+          : (isEn ? `Today ${fmtSignedVND(a.totalTodayPnL, true)} (${fmtPct(a.totalTodayPct)})` : `Hôm nay ${fmtSignedVND(a.totalTodayPnL, true)} (${fmtPct(a.totalTodayPct)})`);
+        const moverText = biggestMover && Math.abs(biggestMover.todayPnL || 0) >= 1000
+          ? (isEn
+            ? `Top mover: ${biggestMover.symbol} ${fmtSignedVND(biggestMover.todayPnL, true)}`
+            : `${biggestMover.todayPnL >= 0 ? 'Kéo tăng' : 'Kéo giảm'}: ${biggestMover.symbol} (${fmtSignedVND(biggestMover.todayPnL, true)})`)
+          : '';
+        const watchdogChipsHtml = [
+          ...breachLoss.map((h) => `<button type="button" class="wd-chip loss num" data-open-sym="${h.symbol}">⚠️ ${h.symbol} ${fmtPct(h.pnlPct)} (${fmtSignedVND(h.pnl, true)})</button>`),
+          ...breachGain.map((h) => `<button type="button" class="wd-chip gain num" data-open-sym="${h.symbol}">🎯 ${h.symbol} ${fmtPct(h.pnlPct)} (${fmtSignedVND(h.pnl, true)})</button>`)
+        ].join('');
+        const watchdogHtml = `
+          <div class="watchdog-strip ${hasBreach ? '' : 'ok'}">
+            <div class="watchdog-digest">
+              <span class="num ${a.totalTodayPnL >= 0 ? 'text-pos' : 'text-neg'}">${todayDirText}</span>
+              ${moverText ? `<span style="font-size:11.5px; opacity:0.82;">${moverText}</span>` : ''}
+            </div>
+            ${hasBreach
+              ? `<div class="watchdog-chips">${watchdogChipsHtml}</div>`
+              : `<div style="font-size:11px; color:var(--text-muted); font-weight:600;">${isEn ? `All holdings within -${lossLim}% / +${gainLim}% guardrails` : `Chưa có mã nào vượt ngưỡng lỗ -${lossLim}% / chốt +${gainLim}%`}</div>`}
+          </div>`;
+
+        // 2) MULTI-PORTFOLIO BUCKET STRIP
+        const bucketStripHtml = bucketStats.length > 1 ? `
+          <div class="bucket-strip" id="bucket-strip">
+            <button type="button" class="bucket-pill ${activeBucketFilter === 'ALL' ? 'active' : ''}" data-bucket="ALL">
+              <div class="bucket-pill-name"><span>${isEn ? 'All Buckets' : 'Tất cả nhóm'}</span><span>${allAnalysis.holdings.filter((h) => h.qty > 0).length}</span></div>
+              <div class="bucket-pill-val num">${fmtVND(allAnalysis.totalNetSell, true)}</div>
+              <div class="bucket-pill-pnl num ${allAnalysis.netPnL >= 0 ? 'text-pos' : 'text-neg'}">${fmtSignedVND(allAnalysis.netPnL, true)} (${fmtPct(allAnalysis.absReturnPct)})</div>
+            </button>
+            ${bucketStats.map((b) => `
+              <button type="button" class="bucket-pill ${activeBucketFilter === b.name ? 'active' : ''}" data-bucket="${escapeHTML(b.name)}">
+                <div class="bucket-pill-name"><span>${escapeHTML(b.name)}</span><span>${b.count}</span></div>
+                <div class="bucket-pill-val num">${fmtVND(b.val, true)}</div>
+                <div class="bucket-pill-pnl num ${b.pnl >= 0 ? 'text-pos' : 'text-neg'}">${fmtSignedVND(b.pnl, true)} (${fmtPct(b.pct)})</div>
+              </button>`).join('')}
+          </div>` : '';
+
+        // 3) HERO 3-SECOND PULSE METRICS
         const benchRate = Number(state.settings.benchmarkRatePct || 6.0);
-        const benchName = state.settings.benchmarkName || (state.settings.lang === 'en' ? 'Bank Savings' : 'Tiết kiệm NH');
+        const benchName = state.settings.benchmarkName || (isEn ? 'Bank Savings' : 'Tiết kiệm NH');
         const isShortTerm = a.avgHeldDays < 30;
-        const heroValText = isShortTerm ? fmtPct(a.absReturnPct) : (a.xirr !== null ? fmtPct(a.xirr) : fmtPct(a.absReturnPct));
-        const heroUnitText = isShortTerm ? t('shortUnit') : t('perYear');
-        const alphaText = (!isShortTerm && a.alphaPct !== null)
-          ? (a.alphaPct >= 0 ? t('beatBench', benchName, fmtPct(a.alphaPct)) : t('lagBench', benchName, fmtPct(Math.abs(a.alphaPct), false)))
-          : (isShortTerm ? t('shortTermNote', Math.round(a.avgHeldDays)) : t('avgHoldNote', Math.round(a.avgHeldDays)));
-
+        const xirrValText = isShortTerm ? fmtPct(a.absReturnPct) : (a.xirr !== null ? fmtPct(a.xirr) : fmtPct(a.absReturnPct));
         const displayRate = (!isShortTerm && a.xirr !== null) ? a.xirr : a.absReturnPct;
-        const isNegRate = displayRate < 0;
-        const barPct = isNegRate ? 0 : Math.max(24, Math.min(82, (displayRate / (displayRate + benchRate)) * 100));
-        // Gauge sweeps 0% (-30%) -> 50% (0%) -> 100% (+30%+)
-        const heroGaugePct = Math.max(4, Math.min(96, 50 + (displayRate / 30) * 50));
+        const isNegTotal = a.netPnL < 0;
+        const heroGaugePct = Math.max(4, Math.min(96, 50 + (a.absReturnPct / 30) * 50));
         const heroGaugeHtml = buildFutureGaugeSvg({
           pct: heroGaugePct,
-          label: isShortTerm ? (state.settings.lang === 'en' ? 'Net Rate' : 'Lãi ròng') : 'XIRR',
-          valueText: `${displayRate >= 0 ? '+' : ''}${displayRate.toFixed(1)}%`,
-          shape: isNegRate ? 'octagon' : 'circle',
+          label: isEn ? 'Net P/L' : 'Tổng L/L',
+          valueText: `${a.absReturnPct >= 0 ? '+' : ''}${a.absReturnPct.toFixed(1)}%`,
+          shape: isNegTotal ? 'octagon' : 'circle',
           sizeClass: 'hero-gauge-svg'
         });
+        const totalWL = Math.max(1, a.winCount + a.lossCount);
+        const winBarPct = (a.winCount / totalWL) * 100;
+        const lossBarPct = (a.lossCount / totalWL) * 100;
+
+        // 4) HOME WINNERS / LOSERS TRIAGE LIST
+        const sortedTriage = [...activeHoldings].sort((x, y) => {
+          if (homePnlSort === 'gain') return y.pnl - x.pnl;
+          if (homePnlSort === 'today') return x.todayPnL - y.todayPnL;
+          return x.pnl - y.pnl; // worst loss first
+        });
+        const triageRowsHtml = sortedTriage.map((h) => {
+          const isLoss = h.pnl < 0;
+          const bName = h.lots && h.lots[0] ? getLotBucket(h.lots[0]) : '';
+          const beTag = isLoss && h.toBreakEvenPct > 0
+            ? `<span class="pnl-be-tag loss num">${isEn ? `Need +${h.toBreakEvenPct.toFixed(1)}% to break even` : `Cần +${h.toBreakEvenPct.toFixed(1)}% về bờ`}</span>`
+            : (h.distToBE < 0
+              ? `<span class="pnl-be-tag win num">${isEn ? `Net win (rem ${fmtPct(h.distToBE)})` : `Lãi tổng (lô còn ${fmtPct(h.distToBE)})`}</span>`
+              : `<span class="pnl-be-tag win num">${isEn ? `Above cost ${fmtPct(h.distToBE)}` : `Trên giá vốn ${fmtPct(h.distToBE)}`}</span>`);
+          return `
+            <div class="pnl-row ${isLoss ? 'is-loss' : 'is-win'}" data-open-sym="${h.symbol}">
+              <div class="pnl-row-top">
+                <div class="pnl-row-left">
+                  <div class="buy-log-sym" style="${getSymbolColor(h.symbol)}">${h.symbol}</div>
+                  <div>
+                    <div class="pnl-row-sym num">${fmtPrice(h.curPrice)} đ <span class="${h.changePct >= 0 ? 'text-pos' : 'text-neg'}" style="font-size:12px;">${fmtPct(h.changePct)}</span></div>
+                    <div class="pnl-row-price num">${h.qty.toLocaleString('vi-VN')} CP${bName ? ` · ${escapeHTML(bName)}` : ''}</div>
+                  </div>
+                </div>
+                <div class="pnl-row-right">
+                  <div class="pnl-row-money num ${isLoss ? 'text-neg' : 'text-pos'}">${fmtSignedVND(h.pnl, true)}</div>
+                  <div class="pnl-row-pct num ${isLoss ? 'text-neg' : 'text-pos'}">${fmtPct(h.pnlPct)}</div>
+                </div>
+              </div>
+              <div class="pnl-row-sub">
+                <span class="num">${isEn ? 'Avg' : 'Vốn'} ${fmtPrice(h.breakEvenPrice)} đ · ${isEn ? 'Today' : 'Hôm nay'} <strong class="${h.todayPnL >= 0 ? 'text-pos' : 'text-neg'}">${fmtSignedVND(h.todayPnL, true)}</strong></span>
+                ${beTag}
+              </div>
+            </div>`;
+        }).join('');
 
         const allocFutureHtml = buildStripedPillAllocHtml(a.holdings);
-
         const chartData = buildLineChartData(a, filterSyms);
         const lineChartHtml = renderStockLineChartHTML(chartData);
 
@@ -4597,8 +4959,7 @@
                   <div class="buy-log-price num">${t('sellAt')} ${fmtPrice(tx.price)} đ</div>
                   <div class="buy-log-pnl num ${tx.pnl >= 0 ? 'text-pos' : 'text-neg'}">${fmtSignedVND(tx.pnl, true)} (${fmtPct(tx.pnlPct)})</div>
                 </div>
-              </div>
-            `;
+              </div>`;
           }
           const remBadge = tx.remainingQty < tx.qty
             ? ` · ${tx.remainingQty === 0 ? t('soldOutTag') : t('remainingNote', tx.remainingQty.toLocaleString('vi-VN'), tx.qty.toLocaleString('vi-VN'))}`
@@ -4616,8 +4977,7 @@
                 <div class="buy-log-price num">${t('buyAt')} ${fmtPrice(tx.price)} đ</div>
                 <div class="buy-log-pnl num ${tx.pnl >= 0 ? 'text-pos' : 'text-neg'}">${tx.remainingQty === 0 ? t('soldOutTag') : `${fmtSignedVND(tx.pnl, true)} (${fmtPct(tx.pnlPct)})`}</div>
               </div>
-            </div>
-          `;
+            </div>`;
         }).join('');
 
         const riskHtml = a.overweightHoldings.length > 0 ? `
@@ -4637,53 +4997,68 @@
 
         container.innerHTML = `
           ${staleBannerHtml}
+          ${watchdogHtml}
+          ${bucketStripHtml}
           <div class="bento-grid">
-            <!-- FILE 01: HERO XIRR (SOLAR ORANGE / ACID LIME ANALOG GAUGE FILE) -->
-            <div class="bento-card bento-hero span-hero ${foldedFiles.has('dash-hero') ? 'file-folded' : ''}">
-              ${fileFolderBarHtml('dash-hero', `${isShortTerm ? t('shortTag') : t('xirrTag')}${helpTipHtml(isShortTerm ? 'helpShortTerm' : 'helpXirr')}`, `${heroValText} · ${Math.round(a.avgHeldDays)}d`)}
+            <!-- FILE 01: 3-SECOND PORTFOLIO PULSE (NET VALUE + TODAY P/L + TOTAL P/L + W/L BAR) -->
+            <div class="bento-card bento-hero span-hero ${foldedFiles.has('dash-val') ? 'file-folded' : ''}">
+              ${fileFolderBarHtml('dash-val', `${scopeLabel}${state.settings.includeSellTax ? helpTipHtml('helpTax') : ''}`, fmtVND(a.totalNetSell, true))}
               <div class="file-body">
                 <div class="hero-gauge-row">
                   <div class="hero-gauge-left">
-                    <div style="font-size:11.5px; color:rgba(255,255,255,0.72); font-weight:500;">${scopeLabel}</div>
-                    <div class="hero-metric num" style="font-size:38px; margin:6px 0 4px;"><span id="hero-xirr-num">${heroValText}</span><span class="hero-unit">${heroUnitText}</span></div>
-                    <div class="hero-sub" style="margin-bottom:0;">${alphaText}</div>
+                    <div style="font-size:11.5px; color:rgba(255,255,255,0.72); font-weight:600;">${t('sellAllToday')}</div>
+                    <div class="big-num num" id="hero-netsell-num" style="font-size:30px; color:#FFFFFF; letter-spacing:-0.02em; margin:4px 0 4px;">${fmtVND(a.totalNetSell)}</div>
+                    <div class="med-num num ${isNegTotal ? 'text-neg' : 'text-pos'}" style="font-size:15px; font-weight:800;">${fmtSignedVND(a.netPnL)} (${fmtPct(a.absReturnPct)})</div>
                   </div>
                   ${heroGaugeHtml}
                 </div>
-                <div class="hero-compare-bar">
-                  <div class="hero-compare-fill num ${isNegRate ? 'neg' : ''}" ${isNegRate ? '' : `style="width:${barPct}%;"`}>${t('portfolioShort')} ${fmtPct(displayRate)}</div>
-                  <div class="hero-compare-bench num">${benchName} +${benchRate.toFixed(1)}%</div>
+                <div class="pulse-today-row">
+                  <span class="pulse-badge num ${a.totalTodayPnL >= 0 ? 'pos' : 'neg'}">${isEn ? 'Today' : 'Hôm nay'}: ${fmtSignedVND(a.totalTodayPnL, true)} (${fmtPct(a.totalTodayPct)})</span>
+                  <span class="pulse-badge num">XIRR: ${xirrValText}</span>
+                </div>
+                <div class="wl-bar-wrap">
+                  <div class="wl-bar">
+                    ${a.winCount > 0 ? `<div class="wl-seg-win" style="width:${winBarPct.toFixed(1)}%"></div>` : ''}
+                    ${a.lossCount > 0 ? `<div class="wl-seg-loss" style="width:${lossBarPct.toFixed(1)}%"></div>` : ''}
+                  </div>
+                  <div class="wl-meta num">
+                    <span class="text-pos">${a.winCount} ${isEn ? 'winning' : 'mã lãi'} (${fmtSignedVND(a.winPnL, true)})</span>
+                    <span class="text-neg">${a.lossCount} ${isEn ? 'losing' : 'mã lỗ'} (${fmtSignedVND(a.lossPnL, true)})</span>
+                  </div>
                 </div>
                 <div class="mini-stats-row">
-                  <div><div class="mini-stat-label">${t('totalRetAfterFee')}</div><div class="mini-stat-val num">${fmtPct(a.absReturnPct)}</div></div>
-                  <div><div class="mini-stat-label">${t('avgHeld')}</div><div class="mini-stat-val num">${Math.round(a.avgHeldDays)} ${t('daysUnit')}</div></div>
-                  <div><div class="mini-stat-label">${t('buyLotsCount')}${helpTipHtml('helpLot')}</div><div class="mini-stat-val num">${a.lotCount} ${t('lotUnit')}</div></div>
+                  <div><div class="mini-stat-label">${t('totalCostLabel')}</div><div class="mini-stat-val num">${fmtVND(a.totalCost, true)}</div></div>
+                  <div><div class="mini-stat-label">${a.sellCount > 0 ? t('realizedPnLLabel') : t('cashDivsLabel')}</div><div class="mini-stat-val num">${a.sellCount > 0 ? fmtSignedVND(a.totalRealizedPnL, true) : `+${fmtVND(a.totalCashDivs, true)}`}</div></div>
+                  <div><div class="mini-stat-label">${t('estSellCost')}</div><div class="mini-stat-val num">-${fmtVND(a.totalSellFees + a.totalSellTax, true)}</div></div>
                 </div>
               </div>
             </div>
 
-            <!-- FILE 02: SELL ALL TODAY (ACID LIME AURA FILE) -->
-            <div class="bento-card bento-value span-side ${foldedFiles.has('dash-val') ? 'file-folded' : ''}">
-              ${fileFolderBarHtml('dash-val', `${t('sellAllToday')}${state.settings.includeSellTax ? helpTipHtml('helpTax') : ''}`, fmtVND(a.totalNetSell, true))}
+            <!-- FILE 02: WINNERS & LOSERS TRIAGE RIGHT ON HOME -->
+            <div class="bento-card bento-value span-side ${foldedFiles.has('dash-pnl') ? 'file-folded' : ''}">
+              ${fileFolderBarHtml('dash-pnl', isEn ? 'Profit & Loss by Stock' : 'Mã đang Lỗ & Đang Lãi', `${a.lossCount} ${isEn ? 'loss' : 'lỗ'} · ${a.winCount} ${isEn ? 'win' : 'lãi'}`)}
               <div class="file-body">
-                <div style="display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-bottom:4px;">
-                  <div class="big-num num" id="hero-netsell-num" style="font-size:32px; color:#FFFFFF; letter-spacing:-0.015em; margin:2px 0 0;">${fmtVND(a.totalNetSell)}</div>
-                  <span class="outline-pill-btn num" style="color:#8CFF00; border-color:rgba(140,255,0,0.40);">${fmtPct(a.absReturnPct)}</span>
+                <div class="pnl-sort-row">
+                  <button type="button" class="pill-chip ${homePnlSort === 'loss' ? 'active' : ''}" data-pnlsort="loss">${isEn ? 'Worst Loss' : 'Lỗ nặng nhất'}</button>
+                  <button type="button" class="pill-chip ${homePnlSort === 'gain' ? 'active' : ''}" data-pnlsort="gain">${isEn ? 'Top Gain' : 'Lãi mạnh nhất'}</button>
+                  <button type="button" class="pill-chip ${homePnlSort === 'today' ? 'active' : ''}" data-pnlsort="today">${isEn ? 'Today Drop' : 'Biến động hôm nay'}</button>
                 </div>
-                <div class="med-num num" style="margin-bottom:10px; color:rgba(255,255,255,0.88);">${fmtSignedVND(a.netPnL)} <span style="font-size:11px; font-weight:500; color:rgba(255,255,255,0.68);">· ${t('netTakeHome', state.settings.includeSellTax)}</span></div>
-                <div class="kv-list" style="border-top:1px solid rgba(255,255,255,0.16); padding-top:10px;">
-                  <div class="kv-row"><span>${t('totalCostLabel')}</span><span class="num">${fmtVND(a.totalCost, true)}</span></div>
-                  <div class="kv-row"><span>${t('estSellCost')}</span><span class="num">-${fmtVND(a.totalSellFees + a.totalSellTax, true)}</span></div>
-                  ${a.sellCount > 0 ? `<div class="kv-row"><span>${t('realizedPnLLabel')}</span><span class="num">${fmtSignedVND(a.totalRealizedPnL, true)}</span></div>` : ''}
-                  ${a.totalCashDivs > 0 ? `<div class="kv-row"><span>${t('cashDivsLabel')}</span><span class="num">+${fmtVND(a.totalCashDivs, true)}</span></div>` : ''}
-                </div>
+                <div class="pnl-triage-list">${triageRowsHtml || `<div style="font-size:12.5px; opacity:0.7;">${isEn ? 'No active holdings' : 'Chưa có mã đang nắm giữ'}</div>`}</div>
               </div>
             </div>
 
-            <!-- FILE 03: STOCK-STYLE LINE CHART (OBSIDIAN STEEL FILE) -->
+            <!-- FILE 03: PORTFOLIO LINE CHART -->
             ${lineChartHtml}
 
-            <!-- FILE 04: OPPORTUNITY COST (SOLAR-LIME MIX FILE) -->
+            <!-- FILE 04: ALLOCATION STRIPED PILL BARS -->
+            <div class="bento-card tile-mint span-half ${foldedFiles.has('dash-alloc') ? 'file-folded' : ''}">
+              ${fileFolderBarHtml('dash-alloc', t('allocTitle'), t('tickersCount', activeHoldings.length))}
+              <div class="file-body">
+                ${allocFutureHtml}
+              </div>
+            </div>
+
+            <!-- FILE 05: OPPORTUNITY COST VS BANK -->
             <div class="bento-card tile-pink span-half ${foldedFiles.has('dash-opp') ? 'file-folded' : ''}">
               ${fileFolderBarHtml('dash-opp', `${t('oppTag')}${helpTipHtml('helpOpp')}`, fmtPct(a.proratedBankPct))}
               <div class="file-body">
@@ -4693,7 +5068,7 @@
                 <div class="big-num num">${fmtVND(a.bankCompareValue)}</div>
                 <div class="mini-stats-row" style="margin-top:10px;">
                   <div>
-                    <div class="mini-stat-label">${state.settings.lang === 'en' ? 'Bank Gain' : 'Lãi NH'}</div>
+                    <div class="mini-stat-label">${isEn ? 'Bank Gain' : 'Lãi NH'}</div>
                     <div class="mini-stat-val num">+${fmtVND(a.totalBankInterest, true)}</div>
                   </div>
                   <div style="grid-column: span 2; text-align:right;">
@@ -4704,15 +5079,7 @@
               </div>
             </div>
 
-            <!-- FILE 05: ALLOCATION (STRIPED PILL BARS + FROSTED GLASS DRAWER) -->
-            <div class="bento-card tile-mint span-half ${foldedFiles.has('dash-alloc') ? 'file-folded' : ''}">
-              ${fileFolderBarHtml('dash-alloc', t('allocTitle'), t('tickersCount', a.holdings.filter((h) => h.qty > 0).length))}
-              <div class="file-body">
-                ${allocFutureHtml}
-              </div>
-            </div>
-
-            <!-- FILE 06: RISK RADAR -->
+            <!-- FILE 06: CONCENTRATION RISK -->
             ${riskHtml}
 
             <!-- FILE 07: TRANSACTION LOG -->
@@ -4730,13 +5097,15 @@
         const retryBtn = document.getElementById('btn-retry-sync');
         if (retryBtn) retryBtn.onclick = () => fetchLivePrices(null, false);
         container.querySelectorAll('[data-open-sym]').forEach((el) => el.onclick = () => openStockModal(el.getAttribute('data-open-sym')));
+        container.querySelectorAll('[data-bucket]').forEach((btn) => {
+          btn.onclick = () => { activeBucketFilter = btn.getAttribute('data-bucket'); renderDashboard(); };
+        });
+        container.querySelectorAll('[data-pnlsort]').forEach((btn) => {
+          btn.onclick = () => { homePnlSort = btn.getAttribute('data-pnlsort'); renderDashboard(); };
+        });
 
-        // Smooth native number roll-up animation
-        const xirrEl = document.getElementById('hero-xirr-num');
         const netEl = document.getElementById('hero-netsell-num');
-        const targetRate = isShortTerm ? a.absReturnPct : (a.xirr !== null ? a.xirr : a.absReturnPct);
-        if (xirrEl && isFinite(targetRate)) animateNumber(xirrEl, targetRate, (v) => fmtPct(v), 260);
-        if (netEl && !state.settings.privacyMode && a.totalNetSell > 0) animateNumber(netEl, a.totalNetSell, (v) => fmtVND(v), 280);
+        if (netEl && !state.settings.privacyMode && a.totalNetSell > 0) animateNumber(netEl, a.totalNetSell, (v) => fmtVND(v), 240);
       }
 
       function animateNumber(el, target, formatter, duration = 260) {
@@ -4942,6 +5311,23 @@
             </div>
             ${isSim ? `<div style="margin-top:6px; font-size:12px; color:var(--pos); display:flex; justify-content:space-between;"><span>${t('simActiveNote', fmtPrice(h.curPrice))}</span><a href="#" id="btn-reset-whatif" style="color:inherit; font-weight:700;">${t('backLivePrice')}</a></div>` : ''}
           </div>
+          ${h.qty > 0 && h.curPrice > 0 ? `
+          <div class="dca-card ${h.pnl >= 0 ? 'is-win' : ''}">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <div style="font-size:12.5px; font-weight:800;">${state.settings.lang === 'en' ? 'DCA / Breakeven Calculator' : 'Tính Trung bình giá & Về bờ (DCA)'}</div>
+              <span class="num" style="font-size:11px; color:var(--text-muted);">@ ${fmtPrice(h.curPrice)} đ</span>
+            </div>
+            <div class="dca-quick-row">
+              <button type="button" class="dca-btn" data-dca-amt="5000000">+5 tr</button>
+              <button type="button" class="dca-btn active" data-dca-amt="10000000">+10 tr</button>
+              <button type="button" class="dca-btn" data-dca-amt="20000000">+20 tr</button>
+              <button type="button" class="dca-btn" data-dca-amt="50000000">+50 tr</button>
+            </div>
+            <div class="input-row">
+              <input id="inp-dca-cash" class="form-input num" type="number" step="1000000" min="0" value="10000000" style="padding:8px 10px; height:40px;" placeholder="10000000" />
+            </div>
+            <div class="dca-result" id="dca-result-box"></div>
+          </div>` : ''}
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:6px; flex-wrap:wrap;">
             <div style="font-size:13.5px; font-weight:700;">${t('lotHistoryTitle', h.lots.length)}</div>
             <div style="display:flex; gap:6px;">
@@ -4972,6 +5358,38 @@
             saveState(); renderAll(); renderStockModalBody(); showToast(t('savedManualPrice', sym, fmtPrice(v)));
           }
         };
+        const dcaInp = document.getElementById('inp-dca-cash');
+        const dcaBox = document.getElementById('dca-result-box');
+        if (dcaInp && dcaBox && h.qty > 0 && h.curPrice > 0) {
+          const isEnModal = state.settings.lang === 'en';
+          const effRate = h.grossSell > 0 ? (h.sellFees + h.sellTax) / h.grossSell : ((0.15 + (state.settings.includeSellTax ? Number(state.settings.sellTaxPct || 0.1) : 0)) / 100);
+          const updateDca = () => {
+            const rawCash = Math.max(0, Number(dcaInp.value || 0));
+            const cash = rawCash > 0 && rawCash < 10000 ? rawCash * 1000000 : rawCash;
+            const addQty = Math.floor(cash / (h.curPrice * 1.0015));
+            const addCost = addQty * h.curPrice * 1.0015;
+            const newQty = h.qty + addQty;
+            const newRemCost = h.remainingCost + addCost;
+            const newBE = newQty > 0 ? newRemCost / (newQty * (1 - effRate)) : 0;
+            const newNeedPct = newBE > h.curPrice ? ((newBE - h.curPrice) / h.curPrice) * 100 : 0;
+            const oldNeedTxt = h.toBreakEvenPct > 0 ? `+${h.toBreakEvenPct.toFixed(1)}%` : (isEnModal ? 'In profit' : 'Đang lãi');
+            const newNeedTxt = newNeedPct > 0 ? `+${newNeedPct.toFixed(1)}%` : (isEnModal ? 'In profit' : 'Đang lãi');
+            dcaBox.innerHTML = `
+              <div><div class="dca-stat-lbl">${isEnModal ? 'Extra shares' : 'Mua thêm'}</div><div class="dca-stat-val num">+${addQty.toLocaleString('vi-VN')} CP</div></div>
+              <div><div class="dca-stat-lbl">${isEnModal ? 'New breakeven' : 'Hòa vốn mới'}</div><div class="dca-stat-val num">${fmtPrice(newBE)} đ</div></div>
+              <div><div class="dca-stat-lbl">${isEnModal ? 'To break even' : 'Cần về bờ'}</div><div class="dca-stat-val num ${newNeedPct > 0 ? 'text-neg' : 'text-pos'}">${oldNeedTxt} → ${newNeedTxt}</div></div>`;
+          };
+          dcaInp.oninput = () => { document.querySelectorAll('[data-dca-amt]').forEach((b) => b.classList.remove('active')); updateDca(); };
+          document.querySelectorAll('[data-dca-amt]').forEach((b) => {
+            b.onclick = () => {
+              document.querySelectorAll('[data-dca-amt]').forEach((x) => x.classList.remove('active'));
+              b.classList.add('active');
+              dcaInp.value = b.getAttribute('data-dca-amt');
+              updateDca();
+            };
+          });
+          updateDca();
+        }
         const resetWhatIf = document.getElementById('btn-reset-whatif');
         if (resetWhatIf) resetWhatIf.onclick = (e) => { e.preventDefault(); delete simulatedPrices[sym]; renderStockModalBody(); };
         document.querySelectorAll('[data-del-lot]').forEach((btn) => btn.onclick = () => { state.lots = state.lots.filter((l) => l.id !== btn.getAttribute('data-del-lot')); saveState(); showToast(t('deletedLot')); renderAll(); renderStockModalBody(); });
@@ -4983,6 +5401,17 @@
         document.getElementById('set-bench-rate').value = state.settings.benchmarkRatePct;
         document.getElementById('set-bench-name').value = state.settings.benchmarkName;
         document.getElementById('set-risk-limit').value = state.settings.concentrationLimitPct;
+        const lossEl = document.getElementById('set-loss-alert');
+        const gainEl = document.getElementById('set-gain-alert');
+        if (lossEl) lossEl.value = state.settings.lossAlertPct ?? 7;
+        if (gainEl) gainEl.value = state.settings.gainAlertPct ?? 15;
+        const isEn = state.settings.lang === 'en';
+        const lblG = document.getElementById('lbl-group');
+        if (lblG) lblG.textContent = isEn ? 'Portfolio Bucket' : 'Nhóm danh mục';
+        const lblLA = document.getElementById('lbl-loss-alert');
+        if (lblLA) lblLA.textContent = isEn ? 'Loss alert (%)' : 'Cảnh báo lỗ (%)';
+        const lblGA = document.getElementById('lbl-gain-alert');
+        if (lblGA) lblGA.textContent = isEn ? 'Gain target (%)' : 'Mục tiêu lãi (%)';
         document.getElementById('set-include-tax').checked = !!state.settings.includeSellTax;
         document.getElementById('platform-fees-list').innerHTML = Object.entries(state.settings.platforms).map(([name, fees]) => `
           <div class="platform-fee-row">
@@ -6083,1807 +6512,6 @@
         });
       }
 
-      // ===== RADAR (MÙA VỤ · TREND · LEVEL) ENGINE INSIDE TAB 5 =====
-      const VN30_PROFILES = {
-        VN30: {
-          name: 'Chỉ số VN30 (30 vốn hóa lớn)', nameEn: 'VN30 Large-Cap Index',
-          sector: 'Chỉ số thị trường', sectorEn: 'Market Index',
-          levelType: 'compounder', levelLabel: 'Nâng Level dài hạn', levelLabelEn: 'Long-term Compounder',
-          peakMonths: [1, 2, 7, 11], weakMonths: [4, 9, 10],
-          seasonNote: 'Thường có sóng đầu năm (T1–T2 trước ĐHCĐ), nhịp KQKD bán niên (T7) và sóng chốt NAV cuối năm (T11–T12); hay rung lắc T4 & T9–T10.',
-          seasonNoteEn: 'Typically rallies in Jan–Feb (pre-AGM), Jul (H1 earnings), and Nov–Dec (year-end NAV); volatile in Apr and Sep–Oct.',
-          tags: ['rate'],
-          events: ['Chu kỳ lãi suất NHNN & Fed, tỷ giá USD/VND', 'Tiến độ nâng hạng thị trường FTSE / MSCI & dòng vốn ngoại', 'Tăng trưởng tín dụng toàn hệ thống (Ngân hàng chiếm >45% tỷ trọng)'],
-          marketLag: '0 – 1 phiên', marketLagNote: 'Phản ánh tức thì dòng tiền ETF, khối ngoại & biến động vĩ mô toàn cầu.',
-          earningsLag: '1 Quý', earningsLagNote: 'BCTC quý nhóm Ngân hàng & vốn hóa lớn công bố sau 20–30 ngày kết thúc quý.',
-          strategy: 'Tích sản đều khi chỉ số điều chỉnh về vùng chiết khấu so với MA200; hạ tỷ trọng hưng phấn khi kéo xa trên MA200.'
-        },
-        // --- NGÂN HÀNG (13) ---
-        ACB: {
-          name: 'Ngân hàng Á Châu', nameEn: 'Asia Commercial Bank',
-          sector: 'Ngân hàng', sectorEn: 'Banking',
-          levelType: 'compounder', levelLabel: 'Nâng Level bền vững', levelLabelEn: 'Steady Compounder',
-          peakMonths: [1, 2, 5, 11], weakMonths: [4, 9],
-          seasonNote: 'Đều đặn tăng trước mùa ĐHCĐ & chia cổ tức tiền mặt + cổ phiếu (T4–T6), tích lũy cuối năm.',
-          seasonNoteEn: 'Consistent pre-AGM & dividend season strength (Apr–Jun) and Q4 credit push.',
-          tags: ['rate'],
-          events: ['Tăng trưởng tín dụng bán lẻ & SME, chất lượng tài sản sạch nhất khối tư nhân', 'Biên lãi ròng NIM & chi phí vốn CASA', 'Cổ tức tiền mặt + cổ phiếu đều đặn hằng năm'],
-          marketLag: '1 – 3 phiên', marketLagNote: 'Phản ứng nhanh với room tín dụng NHNN & mặt bằng lãi suất huy động.',
-          earningsLag: '1 – 2 Quý', earningsLagNote: 'Lãi suất huy động giảm thấm vào NIM sau 1–2 quý tái định giá khoản vay.',
-          strategy: 'Cổ phiếu lõi tích sản dài hạn; ưu tiên gom khi điều chỉnh về gần MA200 hoặc vùng chiết khấu xu hướng.'
-        },
-        BID: {
-          name: 'Ngân hàng BIDV', nameEn: 'BIDV',
-          sector: 'Ngân hàng', sectorEn: 'Banking',
-          levelType: 'event', levelLabel: 'Nhạy sóng chính sách', levelLabelEn: 'Policy & Event Driven',
-          peakMonths: [1, 2, 7, 12], weakMonths: [4, 10],
-          seasonNote: 'Thường bứt tốc mạnh đầu năm (sóng giải ngân đầu tư công & ngân hàng quốc doanh) và cuối năm.',
-          seasonNoteEn: 'Strong early-year SOE banking waves and year-end credit expansion.',
-          tags: ['rate'],
-          events: ['Nhạy sóng chính sách DNNN (Nghị quyết 79) & định hướng tăng vốn Big 4', 'Kế hoạch tăng vốn điều lệ & chia cổ tức cổ phiếu', 'Lưu ý mốc mở khóa cổ phiếu phát hành riêng lẻ (Q1/2027) có thể tạo áp lực cung ngắn hạn'],
-          marketLag: '0 – 3 phiên', marketLagNote: 'Phản ứng rất nhạy ngay khi có tin chính sách DNNN hoặc kế hoạch tăng vốn.',
-          earningsLag: '2 – 3 Quý', earningsLagNote: 'Tăng vốn & giảm trích lập dự phòng thấm dần vào ROE sau 2–3 quý.',
-          strategy: 'Đánh theo nhịp chính sách & chu kỳ tăng vốn; thận trọng quản trị tỷ trọng trước mốc mở khóa cung Q1/2027.'
-        },
-        CTG: {
-          name: 'VietinBank', nameEn: 'VietinBank',
-          sector: 'Ngân hàng', sectorEn: 'Banking',
-          levelType: 'compounder', levelLabel: 'Nâng Level phục hồi', levelLabelEn: 'Re-rating Compounder',
-          peakMonths: [1, 2, 7, 11], weakMonths: [4, 9],
-          seasonNote: 'Mạnh vào T1–T2 (đầu năm) và T7–T8 khi công bố KQKD bán niên giảm trích lập.',
-          seasonNoteEn: 'Strong in Jan–Feb and Jul–Aug on lower provisioning catalysts.',
-          tags: ['rate'],
-          events: ['Hoàn thành chu kỳ trích lập dự phòng → lợi nhuận bứt tốc', 'Tăng vốn từ lợi nhuận giữ lại & mở rộng tín dụng doanh nghiệp lớn', 'Sóng chính sách nhóm Big 4'],
-          marketLag: '1 – 3 phiên', marketLagNote: 'Bám sát dòng tiền nhóm ngân hàng quốc doanh và tin room tín dụng.',
-          earningsLag: '1 – 2 Quý', earningsLagNote: 'Chi phí dự phòng giảm phản ánh rõ qua từng BCTC quý.',
-          strategy: 'Nắm giữ theo xu hướng trung–dài hạn khi duy trì trên MA50/MA200; mua thêm ở các nhịp điều chỉnh.'
-        },
-        HDB: {
-          name: 'HDBank', nameEn: 'HDBank',
-          sector: 'Ngân hàng', sectorEn: 'Banking',
-          levelType: 'compounder', levelLabel: 'Nâng Level tăng trưởng', levelLabelEn: 'Growth Compounder',
-          peakMonths: [1, 5, 7, 11], weakMonths: [4, 9],
-          seasonNote: 'Tăng trưởng ROE cao ổn định, thường có sóng tốt vào T5–T7 và cuối năm.',
-          seasonNoteEn: 'High-ROE compounder with strong May–Jul and Q4 seasonal runs.',
-          tags: ['rate'],
-          events: ['Hạn mức tăng trưởng tín dụng cao nhờ tham gia tái cơ cấu ngân hàng yếu kém', 'Hệ sinh thái tiêu dùng HD SAISON & tín dụng nông thôn', 'Cổ tức kết hợp tiền mặt và cổ phiếu'],
-          marketLag: '1 – 3 phiên', marketLagNote: 'Phản ứng theo thông tin cấp room tín dụng & KQKD quý.',
-          earningsLag: '1 – 2 Quý', earningsLagNote: 'Tăng trưởng dư nợ cao chuyển hóa thành thu nhập lãi thuần sau 1–2 quý.',
-          strategy: 'Ưu tiên nắm giữ theo xu hướng Uptrend; mua gom khi giá lùi về vùng cân bằng MA200.'
-        },
-        LPB: {
-          name: 'LPBank', nameEn: 'LPBank',
-          sector: 'Ngân hàng', sectorEn: 'Banking',
-          levelType: 'event', levelLabel: 'Tái cơ cấu & Sự kiện', levelLabelEn: 'Restructuring & Event',
-          peakMonths: [1, 5, 6, 11], weakMonths: [3, 9],
-          seasonNote: 'Thường chạy mạnh theo từng nhịp sự kiện tăng vốn, chia cổ tức và KQKD đột biến.',
-          seasonNoteEn: 'Moves in event-driven waves around capital raises and earnings surprises.',
-          tags: ['rate'],
-          events: ['Tối ưu chi phí hoạt động CIR & chuyển đổi số mạnh', 'Tăng trưởng tín dụng doanh nghiệp và mở rộng mạng lưới', 'Biến động cung cầu cổ phiếu cô đặc'],
-          marketLag: '0 – 2 phiên', marketLagNote: 'Biến động nhanh theo tin tăng vốn và dòng tiền nội bộ.',
-          earningsLag: '1 – 2 Quý', earningsLagNote: 'Hiệu quả cắt giảm chi phí thấm nhanh vào lợi nhuận quý.',
-          strategy: 'Theo sát cấu trúc Trend MA50; tránh mua đuổi khi giá đã kéo quá xa vùng cân bằng.'
-        },
-        MBB: {
-          name: 'Ngân hàng Quân đội', nameEn: 'MB Bank',
-          sector: 'Ngân hàng', sectorEn: 'Banking',
-          levelType: 'compounder', levelLabel: 'Nâng Level cốt lõi', levelLabelEn: 'Core Compounder',
-          peakMonths: [1, 2, 7, 11], weakMonths: [4, 9],
-          seasonNote: 'Mạnh vào T1–T2 (đầu năm) và mùa KQKD Q2/Q4 nhờ lợi thế CASA đầu ngành.',
-          seasonNoteEn: 'Leads bank rallies in Jan–Feb and Q2/Q4 earnings via top-tier CASA.',
-          tags: ['rate'],
-          events: ['Tỷ lệ CASA top đầu giúp chi phí vốn thấp bền vững', 'Hạn mức tăng trưởng tín dụng ưu tiên cao', 'Chất lượng nợ nhóm BĐS & năng lượng tái tạo'],
-          marketLag: '0 – 2 phiên', marketLagNote: 'Thanh khoản lớn, phản ánh ngay dòng tiền tổ chức vào nhóm ngân hàng.',
-          earningsLag: '1 – 2 Quý', earningsLagNote: 'Dư nợ tăng trưởng mạnh phản ánh rõ trong 1–2 quý tiếp theo.',
-          strategy: 'Cổ phiếu lõi cho danh mục dài hạn; tích lũy dần mỗi khi có nhịp điều chỉnh trong Uptrend.'
-        },
-        SHB: {
-          name: 'Ngân hàng SHB', nameEn: 'SHB',
-          sector: 'Ngân hàng', sectorEn: 'Banking',
-          levelType: 'cyclical', levelLabel: 'Chu kỳ dòng tiền', levelLabelEn: 'Liquidity Cyclical',
-          peakMonths: [1, 3, 7, 11], weakMonths: [4, 9, 10],
-          seasonNote: 'Hay tạo sóng ngắn theo dòng tiền thị trường đầu năm và mùa ĐHCĐ chia cổ tức.',
-          seasonNoteEn: 'Beta-heavy bank rallying during liquidity surges and AGM dividend windows.',
-          tags: ['rate'],
-          events: ['Dòng tiền đầu cơ & thanh khoản toàn thị trường', 'Kế hoạch bán vốn công ty tài chính tiêu dùng & tìm đối tác chiến lược', 'Tốc độ xử lý nợ xấu & cải thiện bộ đệm dự phòng'],
-          marketLag: '0 – 2 phiên', marketLagNote: 'Nhạy cao với sóng thanh khoản chung và tin tức chia cổ tức.',
-          earningsLag: '2 Quý', earningsLagNote: 'Cải thiện chất lượng tài sản cần 2 quý để thể hiện rõ trên BCTC.',
-          strategy: 'Giao dịch theo vùng Level 5 năm (gom gần P10–P30, chốt dần khi tiếp cận P75–P95).'
-        },
-        SSB: {
-          name: 'SeABank', nameEn: 'SeABank',
-          sector: 'Ngân hàng', sectorEn: 'Banking',
-          levelType: 'defensive', levelLabel: 'Phòng thủ / Đi ngang', levelLabelEn: 'Defensive / Range',
-          peakMonths: [2, 6, 11], weakMonths: [4, 8, 10],
-          seasonNote: 'Biên độ hẹp hơn nhóm ngân hàng beta cao; hay có nhịp tăng quanh kỳ cơ cấu quỹ.',
-          seasonNoteEn: 'Lower-beta bank with occasional moves around ETF rebalancing windows.',
-          tags: ['rate'],
-          events: ['Hợp tác vốn quốc tế (DFC, IFC) & phát hành cổ phiếu cho đối tác', 'Kỳ cơ cấu ETF VN30 (T1, T4, T7, T10)', 'Tăng trưởng tín dụng bán lẻ & doanh nghiệp vừa'],
-          marketLag: '1 – 3 phiên', marketLagNote: 'Phản ứng chủ yếu theo kỳ review ETF và tin hợp tác quốc tế.',
-          earningsLag: '1 – 2 Quý', earningsLagNote: 'Biến động lợi nhuận ổn định theo tăng trưởng tín dụng.',
-          strategy: 'Chỉ giải ngân ở vùng nền tích lũy thấp; không phù hợp lướt sóng ngắn.'
-        },
-        STB: {
-          name: 'Sacombank', nameEn: 'Sacombank',
-          sector: 'Ngân hàng', sectorEn: 'Banking',
-          levelType: 'event', levelLabel: 'Tái cơ cấu tài sản', levelLabelEn: 'Turnaround / Event',
-          peakMonths: [1, 2, 7, 11], weakMonths: [4, 9],
-          seasonNote: 'Thường tăng mạnh đầu năm và mỗi khi có tiến triển đấu giá tài sản bảo đảm (KCN Phong Phú, 32.5% cổ phần).',
-          seasonNoteEn: 'Catalyst-driven rallies on collateral auctions and restructuring milestones.',
-          tags: ['rate'],
-          events: ['Tiến độ xử lý lô 32.5% cổ phần VAMC & hoàn tất đề án tái cơ cấu', 'Thu hồi nợ xấu KCN Phong Phú tạo lợi nhuận đột biến', 'Triển vọng chia cổ tức trở lại sau tái cơ cấu'],
-          marketLag: '0 – 2 phiên', marketLagNote: 'Rất nhạy với tin tiến độ đấu giá tài sản & ĐHCĐ.',
-          earningsLag: '1 – 3 Quý', earningsLagNote: 'Hoàn nhập dự phòng chỉ hạch toán khi dòng tiền thu hồi nợ thực về.',
-          strategy: 'Nắm giữ theo câu chuyện tái cơ cấu; quản trị vị thế khi xuất hiện nhịp rung lắc mạnh.'
-        },
-        TCB: {
-          name: 'Techcombank', nameEn: 'Techcombank',
-          sector: 'Ngân hàng', sectorEn: 'Banking',
-          levelType: 'compounder', levelLabel: 'Nâng Level chu kỳ BĐS', levelLabelEn: 'Compounder + Property Beta',
-          peakMonths: [1, 2, 5, 11], weakMonths: [4, 9, 10],
-          seasonNote: 'Mạnh vào T1–T2 (đầu năm) và T5–T6 (mùa cổ tức tiền mặt), nhạy với chu kỳ phục hồi BĐS.',
-          seasonNoteEn: 'Strong Jan–Feb and May–Jun cash-dividend rallies; closely tied to property recovery.',
-          tags: ['rate'],
-          events: ['Chu kỳ phục hồi thị trường BĐS & trái phiếu doanh nghiệp', 'Tỷ lệ CASA dẫn đầu & chính sách cổ tức tiền mặt đều đặn', 'Động lực từ hệ sinh thái TCBS / wealth management'],
-          marketLag: '0 – 2 phiên', marketLagNote: 'Phản ứng tức thì với lãi suất cho vay mua nhà & tin thị trường BĐS.',
-          earningsLag: '1 – 2 Quý', earningsLagNote: 'Tín dụng mua nhà & phí dịch vụ phản ánh rõ sau 1–2 quý.',
-          strategy: 'Cổ phiếu tăng trưởng chất lượng cao; mua tích lũy khi điều chỉnh về gần MA200.'
-        },
-        VCB: {
-          name: 'Vietcombank', nameEn: 'Vietcombank',
-          sector: 'Ngân hàng', sectorEn: 'Banking',
-          levelType: 'compounder', levelLabel: 'Trụ cột Nâng Level', levelLabelEn: 'Blue-chip Compounder',
-          peakMonths: [1, 2, 7, 12], weakMonths: [4, 9, 10],
-          seasonNote: 'Trụ dẫn sóng chỉ số đầu năm (T1–T2) và giữ nhịp thị trường giai đoạn cuối năm.',
-          seasonNoteEn: 'Index anchor leading early-year rallies and stabilizing Q4 sessions.',
-          tags: ['rate'],
-          events: ['Kế hoạch phát hành riêng lẻ tăng vốn điều lệ', 'Chất lượng tài sản & tỷ lệ bao phủ nợ xấu cao nhất hệ thống', 'Biến động tỷ giá USD/VND & dòng vốn ngoại'],
-          marketLag: '0 – 2 phiên', marketLagNote: 'Thường dẫn dắt tâm lý VN30 ngay khi khối ngoại quay lại mua ròng.',
-          earningsLag: '1 – 2 Quý', earningsLagNote: 'Tăng trưởng lợi nhuận ổn định, ít sốc đột biến.',
-          strategy: 'Tài sản phòng thủ tăng trưởng lõi; mua khi giá lùi về vùng chiết khấu so với MA200.'
-        },
-        VIB: {
-          name: 'Ngân hàng Quốc tế VIB', nameEn: 'VIB',
-          sector: 'Ngân hàng', sectorEn: 'Banking',
-          levelType: 'cyclical', levelLabel: 'Chu kỳ bán lẻ', levelLabelEn: 'Retail Banking Cyclical',
-          peakMonths: [1, 2, 7, 11], weakMonths: [4, 9, 10],
-          seasonNote: 'Nhạy với chu kỳ tiêu dùng, vay mua nhà/ô tô và chính sách cổ tức tiền mặt cao.',
-          seasonNoteEn: 'Tracks consumer credit, auto/mortgage demand, and high cash dividend payouts.',
-          tags: ['rate'],
-          events: ['Phục hồi tín dụng bán lẻ (vay mua nhà, ô tô, thẻ tín dụng)', 'Kiểm soát nợ xấu bán lẻ & chi phí trích lập dự phòng', 'Cổ tức tiền mặt tỷ lệ cao'],
-          marketLag: '1 – 3 phiên', marketLagNote: 'Nhạy với lãi suất cho vay tiêu dùng & KQKD bán lẻ.',
-          earningsLag: '1 – 2 Quý', earningsLagNote: 'Giảm nợ xấu bán lẻ cần 1–2 quý để hạ chi phí dự phòng.',
-          strategy: 'Tích lũy ở vùng nền thấp khi nợ xấu tạo đỉnh; chốt bớt ở vùng kháng cự P75+.'
-        },
-        VPB: {
-          name: 'VPBank', nameEn: 'VPBank',
-          sector: 'Ngân hàng', sectorEn: 'Banking',
-          levelType: 'cyclical', levelLabel: 'Chu kỳ tài chính tiêu dùng', levelLabelEn: 'Consumer Finance Cyclical',
-          peakMonths: [1, 3, 7, 11], weakMonths: [4, 9, 10],
-          seasonNote: 'Thường bứt phá mạnh khi FE Credit tạo đáy lợi nhuận và thanh khoản thị trường dồi dào.',
-          seasonNoteEn: 'Rallies strongly during FE Credit turnaround phases and high market liquidity.',
-          tags: ['rate'],
-          events: ['Đà phục hồi lợi nhuận của FE Credit & thu nhập người lao động', 'Đệm vốn dày sau thương vụ SMBC & cổ tức tiền mặt', 'Tăng trưởng tín dụng tiêu dùng và BĐS'],
-          marketLag: '1 – 3 phiên', marketLagNote: 'Phản ứng theo số liệu phục hồi tiêu dùng & kết quả FE Credit.',
-          earningsLag: '2 Quý', earningsLagNote: 'Chất lượng nợ FE Credit cải thiện cần 2 quý để phản ánh đậm vào hợp nhất.',
-          strategy: 'Đánh theo chu kỳ phục hồi tài chính tiêu dùng; chia lệnh gom ở vùng P10–P35.'
-        },
-        // --- CHỨNG KHOÁN (2) ---
-        SSI: {
-          name: 'Chứng khoán SSI', nameEn: 'SSI Securities',
-          sector: 'Chứng khoán', sectorEn: 'Brokerage',
-          levelType: 'cyclical', levelLabel: 'Chu kỳ thanh khoản', levelLabelEn: 'Liquidity Cyclical',
-          peakMonths: [1, 3, 7, 11], weakMonths: [4, 9, 10],
-          seasonNote: 'Chạy mạnh nhất khi thanh khoản sàn HOSE bùng nổ (T1–T3, T7–T8) và các đợt tăng vốn.',
-          seasonNoteEn: 'Outperforms during HOSE turnover surges (Q1, Q3) and market upgrade catalysts.',
-          tags: ['rate'],
-          events: ['Thanh khoản thị trường (GTGD bình quân phiên) & dư nợ margin toàn ngành', 'Tiến độ nâng hạng thị trường FTSE & hệ thống KRX/Non-prefunding', 'Kế hoạch tăng vốn mở rộng hạn mức cho vay margin'],
-          marketLag: '0 – 1 phiên', marketLagNote: 'Phản ứng gần như tức thì ngay phiên thanh khoản HOSE tăng vọt.',
-          earningsLag: '1 Quý', earningsLagNote: 'Phí môi giới & lãi margin hạch toán thẳng vào BCTC quý đó.',
-          strategy: 'Cổ phiếu chu kỳ beta cao: mua khi thanh khoản tạo đáy ở vùng P10–P30, chốt lời từng phần khi hưng phấn P75–P95.'
-        },
-        TCX: {
-          name: 'Chứng khoán Kỹ thương (TCBS)', nameEn: 'Techcom Securities (TCX)',
-          sector: 'Chứng khoán', sectorEn: 'Brokerage / WealthTech',
-          levelType: 'compounder', levelLabel: 'Nâng Level WealthTech', levelLabelEn: 'WealthTech Compounder',
-          peakMonths: [1, 3, 7, 11], weakMonths: [4, 9],
-          seasonNote: 'Cổ phiếu mới niêm yết (dữ liệu lịch sử ngắn ~1 năm); bám sát thanh khoản chứng khoán & trái phiếu.',
-          seasonNoteEn: 'Recently listed (~1Y history); tracks equity turnover and corporate bond issuance.',
-          tags: ['rate'],
-          events: ['Thị phần trái phiếu doanh nghiệp & dư nợ margin dẫn đầu', 'Mô hình Zero-Fee thu hút tệp khách hàng giàu có (WealthTech)', 'Sóng nâng hạng thị trường & dòng tiền tổ chức'],
-          marketLag: '0 – 2 phiên', marketLagNote: 'Nhạy theo thanh khoản sàn và sóng nhóm chứng khoán.',
-          earningsLag: '1 Quý', earningsLagNote: 'Biên lợi nhuận cao phản ánh trực tiếp vào BCTC hằng quý.',
-          strategy: 'Theo dõi thêm nền giá tích lũy (do lịch sử niêm yết mới); ưu tiên mua khi điều chỉnh về hỗ trợ MA50.'
-        },
-        // --- BĐS & HỆ SINH THÁI VIN (4) ---
-        VIC: {
-          name: 'Tập đoàn Vingroup', nameEn: 'Vingroup',
-          sector: 'BĐS & Đa ngành', sectorEn: 'Real Estate & Conglomerate',
-          levelType: 'event', levelLabel: 'Nhạy sự kiện & Hệ sinh thái', levelLabelEn: 'Event & Ecosystem Driven',
-          peakMonths: [2, 5, 8, 11], weakMonths: [4, 9, 10],
-          seasonNote: 'Biến động chủ yếu theo các mốc sự kiện lớn của VinFast, VHM và cấu trúc vốn hệ sinh thái.',
-          seasonNoteEn: 'Driven primarily by VinFast deliveries, VHM sales, and ecosystem capital events.',
-          tags: ['rate'],
-          events: ['Doanh số bàn giao xe điện VinFast & áp lực dòng tiền đầu tư', 'Tiến độ mở bán đại đô thị VHM & tài trợ vốn quốc tế', 'Lãi suất & tỷ giá ảnh hưởng chi phí nợ vay'],
-          marketLag: '0 – 2 phiên', marketLagNote: 'Phản ứng tức thì theo tin tức VinFast (US/VN) & sự kiện tập đoàn.',
-          earningsLag: '2 – 3 Quý', earningsLagNote: 'Điểm hòa vốn mảng xe điện cần nhiều quý để phản ánh vào hợp nhất.',
-          strategy: 'Phù hợp giao dịch theo sóng sự kiện & cấu trúc Trend rõ ràng; luôn đặt ngưỡng quản trị rủi ro.'
-        },
-        VHM: {
-          name: 'Vinhomes', nameEn: 'Vinhomes',
-          sector: 'Bất động sản', sectorEn: 'Real Estate',
-          levelType: 'cyclical', levelLabel: 'Chu kỳ BĐS & Lãi suất', levelLabelEn: 'Real Estate Cyclical',
-          peakMonths: [2, 6, 10, 12], weakMonths: [4, 8, 9],
-          seasonNote: 'Thường cải thiện mạnh vào mùa mở bán & bàn giao quý 4, hưởng lợi khi lãi suất vay mua nhà hạ.',
-          seasonNoteEn: 'Seasonal handovers peak in Q4; benefits strongly from lower mortgage rates.',
-          tags: ['rate'],
-          events: ['Doanh số bán hàng (presales) các đại đô thị mới & bán buôn (bulk sales)', 'Mặt bằng lãi suất cho vay mua nhà & pháp lý Luật Đất đai', 'Dòng tiền giao dịch cổ phiếu quỹ / khối ngoại'],
-          marketLag: '1 – 3 phiên', marketLagNote: 'Phản ứng nhanh với tin mở bán dự án mới và lãi suất ngân hàng.',
-          earningsLag: '2 – 4 Quý', earningsLagNote: 'Presales hôm nay mất 2–4 quý xây dựng mới bàn giao và ghi nhận doanh thu.',
-          strategy: 'Tích lũy ở vùng Level thấp khi lãi suất tạo đỉnh; kiên nhẫn nắm giữ theo chu kỳ bàn giao.'
-        },
-        VRE: {
-          name: 'Vincom Retail', nameEn: 'Vincom Retail',
-          sector: 'BĐS Bán lẻ', sectorEn: 'Retail Mall Real Estate',
-          levelType: 'cyclical', levelLabel: 'Chu kỳ tiêu dùng & BĐS', levelLabelEn: 'Retail Mall Cyclical',
-          peakMonths: [1, 6, 11, 12], weakMonths: [4, 8, 9],
-          seasonNote: 'Lưu lượng khách & doanh thu cho thuê TTTM cao điểm vào mùa lễ Tết (Q4–Q1) và mùa hè.',
-          seasonNoteEn: 'Mall footfall and leasing peak in Q4–Q1 festive season and summer.',
-          tags: ['rate'],
-          events: ['Tỷ lệ lấp đầy TTTM & mở mới các Vincom Mega Mall', 'Sức mua tiêu dùng nội địa & khách du lịch quốc tế', 'Cơ cấu cổ đông lớn sau chuyển nhượng vốn'],
-          marketLag: '1 – 3 phiên', marketLagNote: 'Diễn biến chậm hơn VHM/VIC, nhạy với số liệu bán lẻ & tin cổ đông.',
-          earningsLag: '1 – 2 Quý', earningsLagNote: 'Mở mới TTTM cần 1–2 quý để lấp đầy và đóng góp lợi nhuận.',
-          strategy: 'Mua gom vùng định giá thấp P10–P30, hưởng lợi đều từ dòng tiền cho thuê.'
-        },
-        VPL: {
-          name: 'Vinpearl', nameEn: 'Vinpearl',
-          sector: 'Du lịch & Nghỉ dưỡng', sectorEn: 'Hospitality & Tourism',
-          levelType: 'event', levelLabel: 'Mùa du lịch & Sự kiện', levelLabelEn: 'Tourism Seasonality & Event',
-          peakMonths: [5, 6, 7, 12], weakMonths: [3, 9, 10],
-          seasonNote: 'Cao điểm du lịch hè (T5–T7) và mùa khách quốc tế cuối năm (T11–T1); nhạy với chi phí di chuyển/xăng dầu.',
-          seasonNoteEn: 'Peaks in summer domestic travel (May–Jul) & Q4 international arrivals; sensitive to travel/fuel costs.',
-          tags: ['oil'],
-          events: ['Lượng khách du lịch quốc tế & công suất phòng hệ thống Vinpearl', 'Giá vé máy bay & giá nhiên liệu/xăng dầu ảnh hưởng trực tiếp nhu cầu du lịch', 'Lịch sử niêm yết mới (~1.6 năm), thanh khoản theo sóng sự kiện'],
-          marketLag: '1 – 3 phiên', marketLagNote: 'Nhạy với số liệu khách quốc tế hằng tháng & sóng ngành du lịch.',
-          earningsLag: '1 – 2 Quý', earningsLagNote: 'Doanh thu mùa cao điểm hè/Tết hạch toán ngay trong Q2–Q3 và Q4.',
-          strategy: 'Đón đầu trước mùa cao điểm hè (T4) và cuối năm (T10); kiểm soát tỷ trọng vì lịch sử giao dịch còn ngắn.'
-        },
-        // --- TIÊU DÙNG & BÁN LẺ (5) ---
-        MCH: {
-          name: 'Masan Consumer', nameEn: 'Masan Consumer',
-          sector: 'Tiêu dùng FMCG', sectorEn: 'Consumer Staples (FMCG)',
-          levelType: 'compounder', levelLabel: 'Nâng Level siêu cổ tức', levelLabelEn: 'High-Dividend Compounder',
-          peakMonths: [1, 6, 11, 12], weakMonths: [3, 9],
-          seasonNote: 'Mùa cao điểm tiêu dùng Tết (Q4–Q1) và sóng chuyển sàn HOSE / chia cổ tức tiền mặt lớn.',
-          seasonNoteEn: 'Festive FMCG demand peak (Q4–Q1) plus HOSE listing & high cash dividend catalysts.',
-          tags: ['commodity'],
-          events: ['Chuyển sàn sang HOSE & lọt rổ VN30 thu hút dòng vốn ETF', 'Chiến lược Go Global & cao cấp hóa danh mục gia vị/đồ uống', 'Chi phí nguyên liệu đầu vào nông sản & chính sách cổ tức tiền mặt cao'],
-          marketLag: '1 – 3 phiên', marketLagNote: 'Phản ứng mạnh với tin chuyển sàn, ETF & cổ tức tiền mặt.',
-          earningsLag: '1 Quý', earningsLagNote: 'Doanh thu FMCG quay vòng nhanh, phản ánh ngay từng quý.',
-          strategy: 'Cổ phiếu phòng thủ tăng trưởng chất lượng cao; ưu tiên nắm giữ ăn cổ tức và gom khi chiết khấu về MA200.'
-        },
-        MSN: {
-          name: 'Tập đoàn Masan', nameEn: 'Masan Group',
-          sector: 'Tiêu dùng & Bán lẻ', sectorEn: 'Consumer & Retail',
-          levelType: 'cyclical', levelLabel: 'Chu kỳ tiêu dùng & Tái cấu trúc', levelLabelEn: 'Consumer & Deleveraging',
-          peakMonths: [1, 7, 11, 12], weakMonths: [4, 9],
-          seasonNote: 'Hưởng lợi mùa mua sắm cuối năm (WinCommerce + MCH) và câu chuyện giảm đòn bẩy nợ vay.',
-          seasonNoteEn: 'Q4 retail/FMCG strength alongside WinCommerce profitability and deleveraging.',
-          tags: ['rate', 'commodity'],
-          events: ['Lợi nhuận WinCommerce vượt điểm hòa vốn & mở rộng chuỗi WinMart+', 'Giảm nợ vay ròng & hưởng lợi từ lãi suất thấp', 'Định giá lại tài sản từ MCH chuyển sàn & mảng khoáng sản MHT'],
-          marketLag: '1 – 3 phiên', marketLagNote: 'Nhạy với dòng vốn ngoại, tỷ giá và tin tức hệ sinh thái MCH/WCM.',
-          earningsLag: '1 – 2 Quý', earningsLagNote: 'Chi phí lãi vay giảm & lãi WCM thấm dần qua từng quý.',
-          strategy: 'Tích lũy khi giá về vùng nền thấp P10–P35; theo dõi đà cải thiện lợi nhuận ròng sau chi phí lãi vay.'
-        },
-        MWG: {
-          name: 'Thế Giới Di Động', nameEn: 'Mobile World Group',
-          sector: 'Bán lẻ', sectorEn: 'Retail',
-          levelType: 'cyclical', levelLabel: 'Chu kỳ bán lẻ & Bách Hóa Xanh', levelLabelEn: 'Retail Recovery Cyclical',
-          peakMonths: [1, 5, 7, 11], weakMonths: [3, 9],
-          seasonNote: 'Cao điểm bán máy lạnh/điện máy mùa nắng nóng (T4–T6) và mùa ra mắt iPhone/Tết (Q4–Q1).',
-          seasonNoteEn: 'Summer AC/electronics peak (Apr–Jun) and Q4–Q1 iPhone & Tet retail surge.',
-          tags: ['rate'],
-          events: ['Bách Hóa Xanh có lãi bền vững & mở mới cửa hàng toàn quốc', 'Chu kỳ thay thế điện thoại/điện máy & sức mua người tiêu dùng', 'Cập nhật doanh thu từng tháng công bố rất minh bạch'],
-          marketLag: '0 – 2 phiên', marketLagNote: 'Phản ứng ngay ngày công bố doanh thu hàng tháng của BHX & TGDĐ/ĐMX.',
-          earningsLag: '1 Quý', earningsLagNote: 'Doanh thu bán lẻ phản ánh trực tiếp vào BCTC quý kế tiếp.',
-          strategy: 'Bám sát tăng trưởng doanh thu/cửa hàng BHX hằng tháng; mua khi điều chỉnh trong Uptrend.'
-        },
-        VNM: {
-          name: 'Vinamilk', nameEn: 'Vinamilk',
-          sector: 'Thực phẩm & Đồ uống', sectorEn: 'Food & Beverage',
-          levelType: 'defensive', levelLabel: 'Phòng thủ cổ tức', levelLabelEn: 'Defensive Dividend',
-          peakMonths: [6, 7, 12], weakMonths: [3, 9, 10],
-          seasonNote: 'Thường hồi phục nhẹ vào mùa hè (nhu cầu sữa tăng) và trước các đợt chốt quyền cổ tức tiền mặt.',
-          seasonNoteEn: 'Modest summer demand lift and pre-dividend cash payout windows.',
-          tags: ['commodity'],
-          events: ['Giá bột sữa nguyên liệu thế giới (GDT) tác động trực tiếp biên lãi gộp', 'Thị phần sữa nội địa & tăng trưởng xuất khẩu Trung Đông/ASEAN', 'Tỷ suất cổ tức tiền mặt ~5–6%/năm ổn định'],
-          marketLag: '2 – 5 phiên', marketLagNote: 'Diễn biến chậm, chủ yếu là nơi trú ẩn khi thị trường chung rung lắc.',
-          earningsLag: '1 – 2 Quý', earningsLagNote: 'Giá sữa bột thế giới giảm thấm vào giá vốn sau 1–2 quý tồn kho.',
-          strategy: 'Phù hợp mục tiêu giữ tiền & nhận cổ tức đều ở vùng P10–P30; không kỳ vọng tăng giá đột biến.'
-        },
-        SAB: {
-          name: 'Sabeco', nameEn: 'Sabeco',
-          sector: 'Đồ uống', sectorEn: 'Beverage',
-          levelType: 'defensive', levelLabel: 'Phòng thủ & Chi phí nguyên liệu', levelLabelEn: 'Defensive Beverage',
-          peakMonths: [5, 6, 11, 12], weakMonths: [2, 9, 10],
-          seasonNote: 'Tiêu thụ bia cao điểm vào mùa nắng nóng (Q2–Q3) và mùa lễ hội cuối năm (Q4).',
-          seasonNoteEn: 'Beer consumption peaks in summer (Q2–Q3) and year-end holidays (Q4).',
-          tags: ['commodity'],
-          events: ['Giá đại mạch (malt) & vỏ lon nhôm ảnh hưởng biên lợi nhuận gộp', 'Tác động Nghị định 100 & lộ trình thuế tiêu thụ đặc biệt', 'Lượng tiền mặt ròng lớn & cổ tức tiền mặt đều'],
-          marketLag: '2 – 5 phiên', marketLagNote: 'Ít biến động ngắn hạn, phản ứng khi có tin chính sách thuế hoặc giá nguyên liệu.',
-          earningsLag: '1 – 2 Quý', earningsLagNote: 'Hợp đồng chốt giá malt/nhôm phản ánh vào biên gộp sau 1–2 quý.',
-          strategy: 'Phòng thủ ăn cổ tức khi giá ở vùng sàn dài hạn; tránh kỳ vọng tăng trưởng nóng.'
-        },
-        // --- DẦU KHÍ & NĂNG LƯỢNG (2) ---
-        BSR: {
-          name: 'Lọc hóa dầu Bình Sơn', nameEn: 'Binh Son Refining (BSR)',
-          sector: 'Dầu khí & Lọc dầu', sectorEn: 'Oil & Gas Refining',
-          levelType: 'cyclical', levelLabel: 'Chu kỳ Crack Spread', levelLabelEn: 'Crack Spread Cyclical',
-          peakMonths: [2, 6, 7, 11], weakMonths: [4, 9, 10],
-          seasonNote: 'Nhạy cực mạnh với biên lọc dầu Châu Á (Crack Spread xăng/diesel) và lịch bảo dưỡng tổng thể nhà máy Dung Quất.',
-          seasonNoteEn: 'Highly sensitive to Asian refining Crack Spreads and Dung Quat turnaround schedules.',
-          tags: ['oil', 'commodity'],
-          events: ['Biên lợi nhuận lọc dầu Crack Spread (xăng Mogas/Diesel vs dầu thô Brent)', 'Giá dầu Brent biến động mạnh gây lãi/lỗ hàng tồn kho ngắn hạn', 'Chuyển sàn HOSE, vào rổ VN30 & dự án nâng cấp mở rộng nhà máy'],
-          marketLag: '0 – 2 phiên', marketLagNote: 'Phản ứng ngay lập tức theo giá dầu Brent & Crack Spread khu vực Châu Á.',
-          earningsLag: '1 Quý', earningsLagNote: 'Crack Spread & biến động tồn kho dầu thô hạch toán trực tiếp trong quý.',
-          strategy: 'Cổ phiếu chu kỳ điển hình: gom mạnh khi Crack Spread tạo đáy ở vùng P10–P30, chốt lời khi biên lọc dầu hưng phấn P75+.'
-        },
-        GAS: {
-          name: 'PV GAS', nameEn: 'PV GAS',
-          sector: 'Dầu khí & Khí đốt', sectorEn: 'Oil & Gas Utilities',
-          levelType: 'defensive', levelLabel: 'Phòng thủ neo giá dầu', levelLabelEn: 'Oil-Linked Defensive',
-          peakMonths: [2, 5, 6, 10], weakMonths: [3, 8, 12],
-          seasonNote: 'Hưởng lợi kép khi giá dầu FO/Brent cao và mùa nắng nóng El Niño tăng huy động điện khí (Q2).',
-          seasonNoteEn: 'Benefits from higher FO/Brent oil prices and Q2 summer / El Niño gas-power dispatch.',
-          tags: ['oil', 'commodity'],
-          events: ['Giá dầu nhiên liệu FO Singapore & dầu Brent (giá bán khí neo theo dầu)', 'Sản lượng khí cấp cho nhà máy điện (hưởng lợi khi thủy điện thiếu nước / El Niño)', 'Mảng LNG nhập khẩu & đường ống Lô B – Ô Môn dài hạn'],
-          marketLag: '0 – 2 phiên', marketLagNote: 'Phản ứng trực tiếp cùng nhịp giá dầu Brent thế giới.',
-          earningsLag: '1 Quý', earningsLagNote: 'Giá bán khí điều chỉnh theo bình quân giá dầu FO hằng tháng/quý.',
-          strategy: 'Phòng thủ tốt khi lạm phát/giá dầu tăng; gom gần vùng hỗ trợ P10–P35 và nhận cổ tức tiền mặt cao.'
-        },
-        // --- CÔNG NGHỆ (1) ---
-        FPT: {
-          name: 'Tập đoàn FPT', nameEn: 'FPT Corporation',
-          sector: 'Công nghệ & Viễn thông', sectorEn: 'Technology & Telecom',
-          levelType: 'compounder', levelLabel: 'Siêu cổ phiếu Nâng Level', levelLabelEn: 'Secular Tech Compounder',
-          peakMonths: [1, 4, 7, 11], weakMonths: [3, 9],
-          seasonNote: 'Tăng trưởng doanh thu CNTT nước ngoài đều quanh năm; hay có sóng mạnh sau ĐHCĐ (T4) và mùa KQKD quý.',
-          seasonNoteEn: 'Consistent global IT services growth; rallies around Apr AGM and quarterly earnings.',
-          tags: ['rate'],
-          events: ['Doanh số ký mới CNTT nước ngoài (Nhật Bản, Mỹ, EU) & tỷ giá JPY/USD', 'Triển khai AI Factory hợp tác NVIDIA & mảng bán dẫn/giáo dục', 'Tăng trưởng lợi nhuận kép ~18–20%/năm rất ổn định'],
-          marketLag: '1 – 2 phiên', marketLagNote: 'Phản ứng nhanh với báo cáo KQKD hằng tháng & xu hướng cổ phiếu công nghệ Mỹ.',
-          earningsLag: '1 – 2 Quý', earningsLagNote: 'Hợp đồng ký mới (backlog) chuyển thành doanh thu đều trong 1–2 quý sau.',
-          strategy: 'Cổ phiếu lõi tích sản dài hạn; KHÔNG dùng đỉnh 5 năm tĩnh để bán non — gom khi chiết khấu so với MA200.'
-        },
-        // --- THÉP & VẬT LIỆU (1) ---
-        HPG: {
-          name: 'Tập đoàn Hòa Phát', nameEn: 'Hoa Phat Group',
-          sector: 'Thép & Vật liệu', sectorEn: 'Steel & Materials',
-          levelType: 'cyclical', levelLabel: 'Chu kỳ Hàng hóa (Steel Spread)', levelLabelEn: 'Commodity Cyclical (Steel Spread)',
-          peakMonths: [1, 2, 5, 11], weakMonths: [4, 8, 9],
-          seasonNote: 'Thường tăng mạnh đầu năm (mùa xây dựng & kỳ vọng đầu tư công) và T11; hay điều chỉnh mùa mưa T8–T9.',
-          seasonNoteEn: 'Strong Q1 construction/public-investment season; softer during rainy Q3 months.',
-          tags: ['commodity'],
-          events: ['Công thức cốt lõi: Steel Spread ≈ HRC − (1.6×Quặng sắt + 0.6×Than cốc)', 'Tiến độ chạy lò cao Dung Quất 2 nâng mạnh công suất thép cuộn cán nóng HRC', 'Thuế chống bán phá giá HRC nhập khẩu Trung Quốc & sản lượng bán hàng hằng tháng'],
-          marketLag: '0 – 3 phiên', marketLagNote: 'Sàn kỳ hạn DCE/SHFE Trung Quốc mở sớm hơn HOSE 1h nên bảng điện phản ứng ngay trong 0–3 phiên (nhịp sóng chính 2–6 tuần).',
-          earningsLag: '1 – 2 Quý', earningsLagNote: 'Do tồn kho quặng sắt & than cốc thường kéo dài 1,5–2,5 tháng nên biến động giá nguyên liệu thấm vào biên lợi nhuận BCTC sau 1–2 quý.',
-          strategy: 'Cổ phiếu chu kỳ quốc dân: mua tích lũy mạnh khi Steel Spread tạo đáy & giá ở P10–P35; chốt dần khi biên thép hưng phấn.'
-        },
-        // --- CAO SU & KCN (1) ---
-        GVR: {
-          name: 'Tập đoàn Công nghiệp Cao su VN', nameEn: 'Vietnam Rubber Group',
-          sector: 'Cao su & KCN', sectorEn: 'Rubber & Industrial Parks',
-          levelType: 'cyclical', levelLabel: 'Chu kỳ Cao su & Chuyển đổi đất KCN', levelLabelEn: 'Rubber + Industrial Land Cyclical',
-          peakMonths: [2, 6, 7, 11], weakMonths: [4, 9, 10],
-          seasonNote: 'Mùa cạo mủ cao điểm Q3–Q4; giá cao su tự nhiên đồng biến với giá dầu (qua cao su tổng hợp).',
-          seasonNoteEn: 'Peak rubber tapping in Q3–Q4; natural rubber tracks crude oil via synthetic rubber.',
-          tags: ['oil', 'commodity'],
-          events: ['Giá cao su tự nhiên thế giới (đồng biến giá dầu do thay thế cao su tổng hợp)', 'Tiến độ chuyển đổi quỹ đất cao su sang Khu công nghiệp & dòng vốn FDI', 'Thu nhập đền bù đất & thoái vốn ngoài ngành'],
-          marketLag: '1 – 3 phiên', marketLagNote: 'Nhạy với giá cao su TOCOM/SHFE, giá dầu và tin phê duyệt KCN.',
-          earningsLag: '1 – 2 Quý', earningsLagNote: 'Giá bán mủ cao su phản ánh nhanh trong 1 quý; chuyển đổi đất KCN cần nhiều quý.',
-          strategy: 'Đánh theo sóng giá cao su + câu chuyện đất KCN; giải ngân khi điều chỉnh về nền MA200.'
-        },
-        // --- HÀNG KHÔNG (1) ---
-        VJC: {
-          name: 'Vietjet Air', nameEn: 'Vietjet Air',
-          sector: 'Hàng không', sectorEn: 'Aviation',
-          levelType: 'cyclical', levelLabel: 'Chu kỳ Du lịch (Nghịch biến Dầu)', levelLabelEn: 'Aviation (Inverse Oil)',
-          peakMonths: [1, 5, 6, 12], weakMonths: [3, 8, 9],
-          seasonNote: 'Cao điểm Tết Nguyên Đán (Q1) và du lịch hè (Q2–Q3); biên lợi nhuận NGHỊCH BIẾN mạnh với giá dầu Jet A1.',
-          seasonNoteEn: 'Peaks in Tet (Q1) & Summer (Q2–Q3); margins move INVERSELY to Jet A1 oil prices.',
-          tags: ['oil', 'rate'],
-          events: ['NGHỊCH BIẾN giá dầu: Nhiên liệu Jet A1 chiếm ~35–40% chi phí vận hành (dầu giảm → VJC hưởng lợi mạnh)', 'Mở rộng đội bay & đường bay quốc tế (Ấn Độ, Úc, Hàn Quốc, Trung Quốc)', 'Biến động tỷ giá USD/VND ảnh hưởng chi phí thuê/mua tàu bay'],
-          marketLag: '0 – 3 phiên', marketLagNote: 'Nhạy ngược chiều khi giá dầu Brent/Jet A1 giảm sâu hoặc số liệu khách bay tăng.',
-          earningsLag: '1 Quý', earningsLagNote: 'Chi phí nhiên liệu bay phản ánh thẳng vào giá vốn ngay trong quý đó.',
-          strategy: 'Theo dõi sát giá dầu Brent & mùa cao điểm bay; thận trọng khi giá dầu tăng sốc.'
-        }
-      };
-
-      let radarSelectedSym = 'HPG';
-      let radarMatrixFilter = 'ALL';
-      let radarHistoryCache = {}; // { sym: [{ date, year, month, close, high, low }] }
-      let radarLoading = false;
-      let radarSelectedPeakIdx = -1;
-      let radarLayers = { peaks: true, level: true, forecast: true };
-      let radarSeasonView = 'chart'; // 'chart' | 'grid'
-
-      const VN_MACRO_TREND_EPOCHS = [
-        {
-          from: '2021-01', to: '2022-04',
-          titleVi: 'Siêu sóng tiền rẻ hậu Covid & Hàng hóa',
-          titleEn: 'Post-Covid Cheap Money & Commodity Boom',
-          macroVi: 'Lãi suất thấp kỷ lục, dòng tiền F0 bùng nổ cùng chu kỳ tăng giá hàng hóa & lợi nhuận đột biến của ngân hàng/thép.',
-          macroEn: 'Record-low interest rates, retail liquidity surge, and commodity/banking profit boom.',
-          reversalVi: 'Fed bắt đầu nâng lãi suất mạnh, Trung Quốc phong tỏa (Zero-Covid) và siết tín dụng/trái phiếu BĐS làm gãy xu hướng.',
-          reversalEn: 'Fed rate hikes, China lockdowns, and domestic bond/credit tightening broke the uptrend.'
-        },
-        {
-          from: '2022-05', to: '2022-12',
-          titleVi: 'Nhịp hồi kỹ thuật trong chu kỳ thắt chặt',
-          titleEn: 'Bear-Market Relief Rally in Tightening Cycle',
-          macroVi: 'Dòng tiền bắt đáy sau nhịp chiết khấu sâu nhờ kỳ vọng hạ nhiệt lạm phát.',
-          macroEn: 'Dip-buying relief rally after steep valuation drawdown.',
-          reversalVi: 'Áp lực tỷ giá USD/VND, tăng lãi suất điều hành và sự kiện thanh khoản trái phiếu khiến đỉnh hồi nhanh chóng đảo chiều.',
-          reversalEn: 'FX pressure, policy rate hikes, and bond liquidity shock capped the relief rally.'
-        },
-        {
-          from: '2023-01', to: '2023-10',
-          titleVi: 'Sóng NHNN hạ lãi suất điều hành 4 lần',
-          titleEn: 'SBV 4x Rate-Cut Liquidity Rally',
-          macroVi: 'NHNN đảo chiều chính sách tiền tệ (hạ lãi suất 4 đợt liên tiếp), kéo định giá P/E thị trường mở rộng mạnh.',
-          macroEn: 'Four consecutive SBV policy rate cuts drove strong P/E multiple expansion.',
-          reversalVi: 'Tỷ giá USD/VND tăng nóng, NHNN phát hành tín phiếu hút tiền & KQKD thực tế phục hồi chậm hơn giá cổ phiếu.',
-          reversalEn: 'USD/VND spike, SBV T-bill liquidity drain, and earnings lagging price triggered a sharp pullback.'
-        },
-        {
-          from: '2023-11', to: '2024-06',
-          titleVi: 'Sóng KRX, AI Công nghệ & Phục hồi lợi nhuận',
-          titleEn: 'KRX, Global AI Tech & Earnings Recovery',
-          macroVi: 'Lợi nhuận ngân hàng/bán lẻ tạo đáy đi lên, kết hợp sóng công nghệ AI toàn cầu và kỳ vọng vận hành hệ thống KRX.',
-          macroEn: 'Earnings trough recovery across banks/retail alongside global AI enthusiasm and KRX catalysts.',
-          reversalVi: 'Khối ngoại bán ròng kỷ lục do chênh lệch lãi suất USD–VND và định giá tiến sát vùng kháng cự trung hạn.',
-          reversalEn: 'Record foreign outflows on USD–VND rate gap and stretched mid-term valuations.'
-        },
-        {
-          from: '2024-07', to: '2025-02',
-          titleVi: 'Xoay tua VN30 & Kỳ vọng Nâng hạng FTSE',
-          titleEn: 'VN30 Rotation & FTSE Upgrade Expectations',
-          macroVi: 'Thông tư bỏ pre-funding cho khối ngoại và kết quả kinh doanh quý cuối năm kéo dòng tiền tập trung vào bluechip VN30.',
-          macroEn: 'Non-prefunding reform and year-end earnings drew capital into VN30 bluechips.',
-          reversalVi: 'Áp lực chốt lời quanh ngưỡng cản tâm lý & lo ngại biến động thuế quan thương mại toàn cầu.',
-          reversalEn: 'Profit-taking at key resistance amid global trade tariff uncertainty.'
-        },
-        {
-          from: '2025-03', to: '2025-12',
-          titleVi: 'Chu kỳ Tăng trưởng Tín dụng & Đầu tư công',
-          titleEn: 'Credit Growth & Public Investment Cycle',
-          macroVi: 'Mục tiêu tăng trưởng GDP cao, đẩy mạnh tín dụng & giải ngân đầu tư công kích hoạt sóng dẫn dắt theo nhóm ngành.',
-          macroEn: 'High GDP growth push, strong credit expansion, and public infrastructure spending.',
-          reversalVi: 'Giá tăng dốc vượt xa nền tích lũy MA200, gặp áp lực cơ cấu danh mục và biến động vĩ mô quốc tế.',
-          reversalEn: 'Steep extension far above MA200 met portfolio rebalancing and global macro volatility.'
-        },
-        {
-          from: '2026-01', to: '2027-12',
-          titleVi: 'Sóng Chính sách DNNN (NQ 79), Nâng hạng & Chu kỳ mới',
-          titleEn: 'SOE Reform (Res. 79), Upgrade & New Cycle',
-          macroVi: 'Kỳ vọng tái định giá nhóm DNNN/Ngân hàng, tăng vốn điều lệ và dòng vốn ngoại đón đầu lộ trình nâng hạng.',
-          macroEn: 'SOE/Bank re-rating, capital raises, and foreign inflows ahead of market upgrade milestones.',
-          reversalVi: 'Nhịp chốt lời sau khi tin chính sách/KQKD phản ánh vào giá và vùng định giá tiến vào Level nóng.',
-          reversalEn: 'Sell-the-news profit-taking as catalysts get priced in near hot Level zones.'
-        }
-      ];
-
-      function getMacroEpochForDate(dateStr) {
-        const ym = String(dateStr || '').slice(0, 7);
-        return VN_MACRO_TREND_EPOCHS.find((ep) => ym >= ep.from && ym <= ep.to) || VN_MACRO_TREND_EPOCHS[VN_MACRO_TREND_EPOCHS.length - 1];
-      }
-
-      function detectMajorPeaks(history, ma200Series, p10, p95) {
-        const n = history.length;
-        if (n < 30) return [];
-        const win = Math.min(40, Math.max(12, Math.floor(n / 18)));
-        const candidates = [];
-        for (let i = win; i < n - 5; i++) {
-          const cur = history[i].close;
-          let isMax = true;
-          for (let j = Math.max(0, i - win); j <= Math.min(n - 1, i + win); j++) {
-            if (history[j].close > cur) { isMax = false; break; }
-          }
-          if (!isMax) continue;
-          // Measure drop after peak until end or next higher close
-          let minAfter = cur;
-          for (let k = i + 1; k < n; k++) {
-            if (history[k].close < minAfter) minAfter = history[k].close;
-            if (history[k].close > cur * 1.03 && k > i + 15) break;
-          }
-          // Measure prior run-up from local trough before peak
-          let minBefore = cur;
-          for (let k = Math.max(0, i - 140); k < i; k++) {
-            if (history[k].close < minBefore) minBefore = history[k].close;
-          }
-          const postDD = cur > 0 ? ((minAfter - cur) / cur) * 100 : 0;
-          const preRun = minBefore > 0 ? ((cur - minBefore) / minBefore) * 100 : 0;
-          const prominence = Math.abs(postDD) + preRun * 0.45;
-          if (postDD <= -7 || preRun >= 15) {
-            candidates.push({ idx: i, date: history[i].date, month: history[i].month, year: history[i].year, price: cur, postDD, preRun, prominence });
-          }
-        }
-        // Always ensure absolute 5Y high is included if not near end
-        let absIdx = 0;
-        for (let i = 1; i < n; i++) if (history[i].close > history[absIdx].close) absIdx = i;
-        if (!candidates.some((c) => Math.abs(c.idx - absIdx) < 30)) {
-          let minAfter = history[absIdx].close;
-          for (let k = absIdx + 1; k < n; k++) if (history[k].close < minAfter) minAfter = history[k].close;
-          const postDD = history[absIdx].close > 0 ? ((minAfter - history[absIdx].close) / history[absIdx].close) * 100 : 0;
-          candidates.push({
-            idx: absIdx, date: history[absIdx].date, month: history[absIdx].month, year: history[absIdx].year,
-            price: history[absIdx].close, postDD, preRun: 25, prominence: 999
-          });
-        }
-        // Sort by prominence & pick up to 4 well-spaced peaks (min 75 trading days apart)
-        candidates.sort((a, b) => b.prominence - a.prominence);
-        const picked = [];
-        for (const c of candidates) {
-          if (picked.every((p) => Math.abs(p.idx - c.idx) >= 70)) {
-            picked.push(c);
-            if (picked.length >= 4) break;
-          }
-        }
-        picked.sort((a, b) => a.idx - b.idx);
-        return picked.map((p, k) => {
-          const m200 = ma200Series[p.idx];
-          const vsMA200 = m200 && m200 > 0 ? ((p.price - m200) / m200) * 100 : null;
-          const lvlPct = p95 > p10 ? Math.max(0, Math.min(100, ((p.price - p10) / (p95 - p10)) * 100)) : 50;
-          return { ...p, num: k + 1, ma200AtPeak: m200, vsMA200, levelAtPeak: lvlPct };
-        });
-      }
-
-      function explainPeakByTrend(sym, peak, prof, isEn) {
-        const ep = getMacroEpochForDate(peak.date);
-        const inPeakSeason = prof?.peakMonths?.includes(peak.month);
-        const mainEvent = prof?.events?.[0] || '';
-        const vsStr = peak.vsMA200 !== null ? `${peak.vsMA200 >= 0 ? '+' : ''}${peak.vsMA200.toFixed(1)}%` : '—';
-        let driver = '';
-        if (isEn) {
-          driver = `${ep.macroEn}${mainEvent ? ` Key stock catalyst: ${mainEvent}.` : ''}`;
-        } else {
-          driver = `${ep.macroVi}${mainEvent ? ` Biến số riêng của ${sym}: ${mainEvent}.` : ''}`;
-        }
-        let reversal = '';
-        if (peak.vsMA200 !== null && peak.vsMA200 >= 18) {
-          reversal = isEn
-            ? `Price stretched ${vsStr} above MA200 (Level ${Math.round(peak.levelAtPeak)}%). ${ep.reversalEn}`
-            : `Giá bị kéo căng ${vsStr} trên MA200 (Level ${Math.round(peak.levelAtPeak)}%), vùng quá mua rõ rệt. ${ep.reversalVi}`;
-        } else if (peak.vsMA200 !== null && peak.vsMA200 < 0) {
-          reversal = isEn
-            ? `Counter-trend peak below MA200 (${vsStr}) — failed breakout under overhead resistance. ${ep.reversalEn}`
-            : `Đỉnh hồi dưới MA200 (${vsStr}) — chạm kháng cự xu hướng giảm không vượt được. ${ep.reversalVi}`;
-        } else {
-          const maPartEn = peak.vsMA200 !== null ? ` (${vsStr} vs MA200)` : '';
-          const maPartVi = peak.vsMA200 !== null ? ` (${vsStr} so với MA200)` : '';
-          reversal = isEn
-            ? `Peak formed at Level ${Math.round(peak.levelAtPeak)}%${maPartEn}. ${ep.reversalEn}`
-            : `Đỉnh hình thành tại Level ${Math.round(peak.levelAtPeak)}%${maPartVi}. ${ep.reversalVi}`;
-        }
-        const seasonTag = inPeakSeason
-          ? (isEn ? `Aligned with Peak Season M${peak.month}` : `Trùng mùa mạnh T${peak.month}`)
-          : (isEn ? `Off-season peak M${peak.month}` : `Đỉnh ngoài mùa vụ (T${peak.month})`);
-        return {
-          epochTitle: isEn ? ep.titleEn : ep.titleVi,
-          driver,
-          reversal,
-          seasonTag,
-          inPeakSeason
-        };
-      }
-
-      function computeRadarForecast(metrics, prof) {
-        if (!metrics) return null;
-        const curMonth = new Date().getMonth() + 1;
-        const next3Months = [0, 1, 2].map((off) => ((curMonth - 1 + off) % 12) + 1);
-        const next3Meds = next3Months.map((m) => metrics.months?.[m - 1]?.medianReturn ?? 0);
-        const season3MPct = next3Meds.reduce((acc, r) => acc * (1 + r / 100), 1) * 100 - 100;
-        const last = metrics.last;
-        const vol3M = (metrics.volatilityAnn ? metrics.volatilityAnn / 2 : 12); // ~sqrt(0.25) = 0.5
-        const trendBias = metrics.trendKey === 'strong_up' ? 3.5
-          : metrics.trendKey === 'pullback_up' ? 1.5
-          : metrics.trendKey === 'recovering' ? 1.0
-          : metrics.trendKey === 'downtrend' ? -3.0 : 0;
-
-        const basePct = Math.max(-18, Math.min(22, season3MPct * 0.75 + trendBias));
-        const bullPct = Math.max(basePct + 6, Math.min(35, basePct + vol3M * 0.75));
-        const bearPct = Math.min(basePct - 6, Math.max(-28, basePct - vol3M * 0.75));
-
-        const baseTarget = last * (1 + basePct / 100);
-        const bullTarget = last * (1 + bullPct / 100);
-        const bearTarget = last * (1 + bearPct / 100);
-
-        // Compare current vs average peak stretch above MA200
-        const avgPeakStretch = metrics.peaks?.length
-          ? metrics.peaks.filter((p) => p.vsMA200 !== null).reduce((s, p, _, arr) => s + p.vsMA200 / arr.length, 0)
-          : 22;
-
-        return {
-          next3Months,
-          season3MPct,
-          basePct, bullPct, bearPct,
-          baseTarget, bullTarget, bearTarget,
-          avgPeakStretch
-        };
-      }
-
-      function percentileSorted(sortedArr, p) {
-        if (!sortedArr.length) return 0;
-        const idx = (p / 100) * (sortedArr.length - 1);
-        const lo = Math.floor(idx), hi = Math.ceil(idx);
-        if (lo === hi) return sortedArr[lo];
-        return sortedArr[lo] + (sortedArr[hi] - sortedArr[lo]) * (idx - lo);
-      }
-      function medianArr(arr) {
-        if (!arr.length) return null;
-        const s = [...arr].sort((a, b) => a - b);
-        const mid = Math.floor(s.length / 2);
-        return s.length % 2 === 0 ? (s[mid - 1] + s[mid]) / 2 : s[mid];
-      }
-
-      async function fetchRadarHistory(sym, force = false) {
-        const S = sym.toUpperCase();
-        if (!force && radarHistoryCache[S] && radarHistoryCache[S].length > 20) return { data: radarHistoryCache[S], source: 'VNDirect 5Y' };
-        const nowSec = Math.floor(Date.now() / 1000);
-        const fromSec = nowSec - 1855 * 86400;
-        try {
-          const r = await fetch(`https://dchart-api.vndirect.com.vn/dchart/history?resolution=D&symbol=${encodeURIComponent(S)}&from=${fromSec}&to=${nowSec}`, { cache: 'no-store' });
-          if (r.ok) {
-            const d = await r.json();
-            if (Array.isArray(d.t) && Array.isArray(d.c) && d.c.length > 0) {
-              const idxFlag = isIndexSym(S);
-              const mult = idxFlag ? 1 : 1000;
-              const arr = d.t.map((ts, i) => {
-                const dt = new Date(ts * 1000);
-                const y = dt.getFullYear(), m = dt.getMonth() + 1, day = dt.getDate();
-                const cVal = Number(d.c[i]);
-                const hVal = Number((d.h && d.h[i]) || cVal);
-                const lVal = Number((d.l && d.l[i]) || cVal);
-                return {
-                  date: `${y}-${String(m).padStart(2, '0')}-${String(day).padStart(2, '0')}`,
-                  year: y,
-                  month: m,
-                  close: idxFlag ? Number(cVal.toFixed(2)) : Math.round(cVal * mult),
-                  high: idxFlag ? Number(hVal.toFixed(2)) : Math.round(hVal * mult),
-                  low: idxFlag ? Number(lVal.toFixed(2)) : Math.round(lVal * mult)
-                };
-              });
-              radarHistoryCache[S] = arr;
-              // Share with Tab 5 chart cache too
-              vn30Histories[S] = arr.map((x) => ({ date: x.date, close: x.close }));
-              return { data: arr, source: 'VNDirect 5Y' };
-            }
-          }
-        } catch (e) {}
-
-        // Offline / API error fallback: local 1Y history from state.prices if available
-        const localHist = state.prices?.[S]?.history || [];
-        if (localHist.length > 5) {
-          const mapped = localHist.map((pt) => {
-            const [y, m] = pt.date.split('-').map(Number);
-            return { date: pt.date, year: y, month: m, close: pt.close, high: pt.close, low: pt.close };
-          });
-          return { data: mapped, source: 'Local Cache' };
-        }
-        return { data: [], source: 'Offline Profile' };
-      }
-
-      function computeRadarMetrics(history, profile) {
-        if (!history || history.length < 2) return null;
-        const n = history.length;
-        const lastBar = history[n - 1];
-        const prevBar = history[n - 2];
-        const last = lastBar.close;
-        const dayChangePct = prevBar.close > 0 ? ((last - prevBar.close) / prevBar.close) * 100 : 0;
-
-        // A. 12-Month Seasonality Heatmap (Upgraded: Median primary + Mean + WinRate)
-        const monthLastMap = new Map();
-        history.forEach((b) => {
-          const ym = `${b.year}-${String(b.month).padStart(2, '0')}`;
-          monthLastMap.set(ym, b);
-        });
-        const monthlyBars = [...monthLastMap.entries()].sort((a, b) => a[0].localeCompare(b[0])).map((e) => e[1]);
-        const returnsByMonth = Array.from({ length: 12 }, () => []);
-        for (let i = 1; i < monthlyBars.length; i++) {
-          const prevC = monthlyBars[i - 1].close;
-          if (prevC > 0) {
-            const ret = ((monthlyBars[i].close - prevC) / prevC) * 100;
-            returnsByMonth[monthlyBars[i].month - 1].push(ret);
-          }
-        }
-        const months = returnsByMonth.map((rets, idx) => {
-          const cnt = rets.length;
-          const avg = cnt ? rets.reduce((s, x) => s + x, 0) / cnt : null;
-          const med = cnt ? medianArr(rets) : null;
-          const wins = cnt ? rets.filter((x) => x > 0).length : 0;
-          const winRate = cnt ? (wins / cnt) * 100 : null;
-          return { month: idx + 1, medianReturn: med, avgReturn: avg, winRate, count: cnt };
-        });
-        const validMonths = months.filter((m) => m.medianReturn !== null);
-        const bestMonth = validMonths.length ? validMonths.reduce((a, b) => (b.medianReturn > a.medianReturn ? b : a)) : null;
-        const worstMonth = validMonths.length ? validMonths.reduce((a, b) => (b.medianReturn < a.medianReturn ? b : a)) : null;
-
-        // B. Trend, Momentum & Risk (Upgraded: Drawdown 52W + Annualized Volatility)
-        const sma = (len) => {
-          if (n < len) return null;
-          let s = 0;
-          for (let i = n - len; i < n; i++) s += history[i].close;
-          return s / len;
-        };
-        const ma20 = sma(20);
-        const ma50 = sma(50);
-        const ma200 = sma(200);
-        const slice52W = history.slice(Math.max(0, n - 252));
-        const high52W = Math.max(...slice52W.map((b) => b.high || b.close));
-        const low52W = Math.min(...slice52W.map((b) => b.low || b.close));
-        const drawdown52W = high52W > 0 ? ((last - high52W) / high52W) * 100 : 0;
-
-        const ret3M = n > 63 && history[n - 64].close > 0 ? ((last - history[n - 64].close) / history[n - 64].close) * 100 : null;
-        const ret1Y = n > 252 && history[n - 253].close > 0 ? ((last - history[n - 253].close) / history[n - 253].close) * 100 : null;
-
-        // Annualized Volatility (last 252 trading days)
-        const volSlice = history.slice(Math.max(0, n - 253));
-        const logRets = [];
-        for (let i = 1; i < volSlice.length; i++) {
-          if (volSlice[i - 1].close > 0 && volSlice[i].close > 0) {
-            logRets.push(Math.log(volSlice[i].close / volSlice[i - 1].close));
-          }
-        }
-        let volatilityAnn = null;
-        if (logRets.length > 20) {
-          const meanL = logRets.reduce((s, x) => s + x, 0) / logRets.length;
-          const variance = logRets.reduce((s, x) => s + (x - meanL) * (x - meanL), 0) / (logRets.length - 1);
-          volatilityAnn = Math.sqrt(variance * 252) * 100;
-        }
-
-        let trendKey = 'sideways';
-        if (ma50 && ma200) {
-          if (last > ma50 && ma50 > ma200) trendKey = 'strong_up';
-          else if (last > ma200 && last <= ma50) trendKey = 'pullback_up';
-          else if (last > ma50 && last <= ma200) trendKey = 'recovering';
-          else if (last < ma50 && ma50 < ma200) trendKey = 'downtrend';
-        } else if (ma50) {
-          trendKey = last > ma50 ? 'strong_up' : 'downtrend';
-        }
-
-        // C. Smart 5-Tier Price Level Ladder (Upgraded: Compounder Trend-MA200 vs Cyclical 5Y Percentiles)
-        let p10, p30, p50, p75, p95, levelPosPct, levelMethod = '5y-percentile', pctVsMA200 = null;
-        let levelRatios = null;
-        if (ma200 && ma200 > 0) pctVsMA200 = ((last - ma200) / ma200) * 100;
-
-        // Rolling MA200 series for 5Y Peak-Trend & Level Channel chart
-        const ma200Series = new Array(n).fill(null);
-        let mSum = 0;
-        for (let i = 0; i < n; i++) {
-          mSum += history[i].close;
-          if (i >= 200) mSum -= history[i - 200].close;
-          if (i >= 199) ma200Series[i] = mSum / 200;
-        }
-
-        if (profile?.levelType === 'compounder' && ma200 && n >= 230) {
-          const ratios = [];
-          for (let i = 199; i < n; i++) {
-            if (ma200Series[i] > 0) ratios.push(history[i].close / ma200Series[i]);
-          }
-          ratios.sort((a, b) => a - b);
-          const r10 = percentileSorted(ratios, 10);
-          const r30 = percentileSorted(ratios, 30);
-          const r50 = percentileSorted(ratios, 50);
-          const r75 = percentileSorted(ratios, 75);
-          const r95 = percentileSorted(ratios, 95);
-          levelRatios = { r10, r30, r50, r75, r95 };
-          p10 = r10 * ma200;
-          p30 = r30 * ma200;
-          p50 = r50 * ma200;
-          p75 = r75 * ma200;
-          p95 = r95 * ma200;
-          const curRatio = last / ma200;
-          levelPosPct = r95 > r10 ? Math.max(0, Math.min(100, ((curRatio - r10) / (r95 - r10)) * 100)) : 50;
-          levelMethod = 'trend-ma200';
-        } else {
-          const sortedCloses = history.map((b) => b.close).sort((a, b) => a - b);
-          p10 = percentileSorted(sortedCloses, 10);
-          p30 = percentileSorted(sortedCloses, 30);
-          p50 = percentileSorted(sortedCloses, 50);
-          p75 = percentileSorted(sortedCloses, 75);
-          p95 = percentileSorted(sortedCloses, 95);
-          levelPosPct = p95 > p10 ? Math.max(0, Math.min(100, ((last - p10) / (p95 - p10)) * 100)) : 50;
-        }
-
-        let levelZoneKey = 'balanced';
-        if (levelPosPct <= 20) levelZoneKey = 'floor';
-        else if (levelPosPct <= 42) levelZoneKey = 'accum';
-        else if (levelPosPct <= 65) levelZoneKey = 'balanced';
-        else if (levelPosPct <= 85) levelZoneKey = 'resist';
-        else levelZoneKey = 'hot';
-
-        const peaks = detectMajorPeaks(history, ma200Series, p10, p95);
-        const out = {
-          history, ma200Series, levelRatios, peaks,
-          last, lastDate: lastBar.date, dayChangePct, totalBars: n,
-          months, bestMonth, worstMonth,
-          ma20, ma50, ma200, high52W, low52W, drawdown52W, ret3M, ret1Y, volatilityAnn, trendKey,
-          p10, p30, p50, p75, p95, levelPosPct, levelZoneKey, levelMethod, pctVsMA200
-        };
-        out.forecast = computeRadarForecast(out, profile);
-        return out;
-      }
-
-      function buildRadarPeakLevelSvg(sym, metrics, prof, isEn) {
-        const hist = metrics?.history || [];
-        if (hist.length < 10) return '';
-        const W = getChartSvgWidth();
-        const H = W > 520 ? 225 : 210;
-        const padL = 8, padR = 54, padT = 22, padB = 22;
-        const showFc = radarLayers.forecast && metrics.forecast;
-        const histW = (W - padL - padR) * (showFc ? 0.84 : 1.0);
-        const fcW = (W - padL - padR) - histW;
-        const plotH = H - padT - padB;
-        const n = hist.length;
-
-        // Downsample history to <= 200 points while always preserving peak indices
-        const peakSet = new Set((metrics.peaks || []).map((p) => p.idx));
-        const step = Math.max(1, Math.floor(n / 180));
-        const sampledIdx = [];
-        for (let i = 0; i < n; i++) {
-          if (i === 0 || i === n - 1 || i % step === 0 || peakSet.has(i)) sampledIdx.push(i);
-        }
-
-        // Compute Y domain covering price, level bands, and forecast targets
-        let yMin = Infinity, yMax = -Infinity;
-        for (const i of sampledIdx) {
-          const c = hist[i].close;
-          if (c < yMin) yMin = c;
-          if (c > yMax) yMax = c;
-        }
-        if (radarLayers.level && metrics.levelMethod === '5y-percentile') {
-          yMin = Math.min(yMin, metrics.p10);
-          yMax = Math.max(yMax, metrics.p95);
-        }
-        if (showFc) {
-          yMin = Math.min(yMin, metrics.forecast.bearTarget);
-          yMax = Math.max(yMax, metrics.forecast.bullTarget);
-        }
-        const yPad = (yMax - yMin) * 0.1 || yMax * 0.05 || 1;
-        yMin = Math.max(0, yMin - yPad);
-        yMax = yMax + yPad;
-
-        const xAt = (idx) => padL + (idx / Math.max(1, n - 1)) * histW;
-        const yAt = (val) => padT + plotH - ((val - yMin) / Math.max(1e-6, yMax - yMin)) * plotH;
-
-        const gridColor = 'rgba(255,255,255,0.10)';
-        const axisText = 'rgba(255,255,255,0.72)';
-        const lineColor = '#FFFFFF';
-        const accentPin = '#8CFF00';
-        const accentPinText = '#07080C';
-
-        // 1. Level Bands Layer
-        let levelSvg = '';
-        if (radarLayers.level) {
-          if (metrics.levelMethod === 'trend-ma200' && metrics.levelRatios) {
-            const { r10, r30, r75, r95 } = metrics.levelRatios;
-            const validIdx = sampledIdx.filter((i) => metrics.ma200Series[i] > 0);
-            if (validIdx.length > 2) {
-              const hotUpper = validIdx.map((i) => `${xAt(i).toFixed(1)},${yAt(metrics.ma200Series[i] * r95).toFixed(1)}`).join(' ');
-              const hotLower = [...validIdx].reverse().map((i) => `${xAt(i).toFixed(1)},${yAt(metrics.ma200Series[i] * r75).toFixed(1)}`).join(' ');
-              const valUpper = validIdx.map((i) => `${xAt(i).toFixed(1)},${yAt(metrics.ma200Series[i] * r30).toFixed(1)}`).join(' ');
-              const valLower = [...validIdx].reverse().map((i) => `${xAt(i).toFixed(1)},${yAt(metrics.ma200Series[i] * r10).toFixed(1)}`).join(' ');
-              levelSvg += `<polygon points="${hotUpper} ${hotLower}" fill="rgba(255,107,138,0.18)" />`;
-              levelSvg += `<polygon points="${valUpper} ${valLower}" fill="rgba(74,222,128,0.18)" />`;
-            }
-          } else {
-            const yP95 = yAt(metrics.p95), yP75 = yAt(metrics.p75), yP50 = yAt(metrics.p50), yP30 = yAt(metrics.p30), yP10 = yAt(metrics.p10);
-            levelSvg += `<rect x="${padL}" y="${yP95.toFixed(1)}" width="${histW.toFixed(1)}" height="${Math.max(2, yP75 - yP95).toFixed(1)}" fill="rgba(255,107,138,0.16)" />`;
-            levelSvg += `<rect x="${padL}" y="${yP30.toFixed(1)}" width="${histW.toFixed(1)}" height="${Math.max(2, yP10 - yP30).toFixed(1)}" fill="rgba(74,222,128,0.16)" />`;
-            levelSvg += `<line x1="${padL}" y1="${yP95.toFixed(1)}" x2="${(padL + histW).toFixed(1)}" y2="${yP95.toFixed(1)}" stroke="#FF6B8A" stroke-width="1" stroke-dasharray="3,3" opacity="0.82" />`;
-            levelSvg += `<line x1="${padL}" y1="${yP50.toFixed(1)}" x2="${(padL + histW).toFixed(1)}" y2="${yP50.toFixed(1)}" stroke="${lineColor}" stroke-width="1" stroke-dasharray="4,3" opacity="0.45" />`;
-            levelSvg += `<line x1="${padL}" y1="${yP10.toFixed(1)}" x2="${(padL + histW).toFixed(1)}" y2="${yP10.toFixed(1)}" stroke="#4ADE80" stroke-width="1" stroke-dasharray="3,3" opacity="0.82" />`;
-            levelSvg += `<text x="${(padL + 4).toFixed(1)}" y="${(yP95 + 10).toFixed(1)}" font-size="8.5" font-weight="700" fill="#FF6B8A">${isEn ? 'Peak Level' : 'Level Đỉnh'}</text>`;
-            levelSvg += `<text x="${(padL + 4).toFixed(1)}" y="${(yP10 - 3).toFixed(1)}" font-size="8.5" font-weight="700" fill="#4ADE80">${isEn ? 'Floor Level' : 'Level Sàn'}</text>`;
-          }
-        }
-
-        // 2. Horizontal Grid & Right Price Axis (4 ticks)
-        let gridSvg = '';
-        for (let t = 0; t <= 3; t++) {
-          const v = yMin + ((yMax - yMin) * t) / 3;
-          const yy = yAt(v);
-          gridSvg += `<line x1="${padL}" y1="${yy.toFixed(1)}" x2="${(W - padR).toFixed(1)}" y2="${yy.toFixed(1)}" stroke="${gridColor}" stroke-width="1" />`;
-          gridSvg += `<text x="${(W - padR + 5).toFixed(1)}" y="${(yy + 3.5).toFixed(1)}" font-size="9" font-weight="600" fill="${axisText}">${fmtMarketAxis(sym, v)}</text>`;
-        }
-
-        // 3. MA200 Curve
-        let ma200Pts = [];
-        for (const i of sampledIdx) {
-          if (metrics.ma200Series[i] > 0) ma200Pts.push(`${xAt(i).toFixed(1)},${yAt(metrics.ma200Series[i]).toFixed(1)}`);
-        }
-        const ma200Svg = ma200Pts.length > 2
-          ? `<polyline fill="none" stroke="#F59E0B" stroke-width="1.4" stroke-dasharray="4,3" opacity="0.90" points="${ma200Pts.join(' ')}" />`
-          : '';
-
-        // 4. Main Price Line + Subtle Area
-        const pricePts = sampledIdx.map((i) => `${xAt(i).toFixed(1)},${yAt(hist[i].close).toFixed(1)}`);
-        const areaPts = `${xAt(sampledIdx[0]).toFixed(1)},${(padT + plotH).toFixed(1)} ${pricePts.join(' ')} ${xAt(sampledIdx[sampledIdx.length - 1]).toFixed(1)},${(padT + plotH).toFixed(1)}`;
-        const gradId = `rgrad-${sym.replace(/[^A-Z0-9]/g, '')}`;
-
-        // 5. Forecast Cone (+3M right zone)
-        let fcSvg = '';
-        if (showFc) {
-          const xNow = padL + histW;
-          const xEnd = W - padR;
-          const yNow = yAt(metrics.last);
-          const yBull = yAt(metrics.forecast.bullTarget);
-          const yBase = yAt(metrics.forecast.baseTarget);
-          const yBear = yAt(metrics.forecast.bearTarget);
-          fcSvg += `<rect x="${xNow.toFixed(1)}" y="${padT}" width="${fcW.toFixed(1)}" height="${plotH}" fill="rgba(140, 255, 0,0.06)" />`;
-          fcSvg += `<line x1="${xNow.toFixed(1)}" y1="${padT}" x2="${xNow.toFixed(1)}" y2="${(padT + plotH).toFixed(1)}" stroke="#8CFF00" stroke-width="1" stroke-dasharray="2,3" opacity="0.5" />`;
-          fcSvg += `<polygon points="${xNow.toFixed(1)},${yNow.toFixed(1)} ${xEnd.toFixed(1)},${yBull.toFixed(1)} ${xEnd.toFixed(1)},${yBear.toFixed(1)}" fill="rgba(140, 255, 0,0.10)" />`;
-          fcSvg += `<line x1="${xNow.toFixed(1)}" y1="${yNow.toFixed(1)}" x2="${xEnd.toFixed(1)}" y2="${yBull.toFixed(1)}" stroke="#4ADE80" stroke-width="1.7" stroke-dasharray="3,2.5" />`;
-          fcSvg += `<line x1="${xNow.toFixed(1)}" y1="${yNow.toFixed(1)}" x2="${xEnd.toFixed(1)}" y2="${yBase.toFixed(1)}" stroke="#8CFF00" stroke-width="1.7" stroke-dasharray="4,2" />`;
-          fcSvg += `<line x1="${xNow.toFixed(1)}" y1="${yNow.toFixed(1)}" x2="${xEnd.toFixed(1)}" y2="${yBear.toFixed(1)}" stroke="#FF6B8A" stroke-width="1.6" stroke-dasharray="3,2.5" />`;
-          fcSvg += `<circle cx="${xNow.toFixed(1)}" cy="${yNow.toFixed(1)}" r="3.8" fill="#8CFF00" stroke="#07080C" stroke-width="1.5" />`;
-          fcSvg += `<text x="${(xNow + fcW / 2).toFixed(1)}" y="${(padT + 10).toFixed(1)}" text-anchor="middle" font-size="8.5" font-weight="800" fill="#8CFF00">+3M</text>`;
-        }
-
-        // 6. Peak Pins ① ② ③ ④
-        let peaksSvg = '';
-        if (radarLayers.peaks && metrics.peaks?.length) {
-          const activeIdx = (radarSelectedPeakIdx >= 0 && radarSelectedPeakIdx < metrics.peaks.length)
-            ? radarSelectedPeakIdx
-            : metrics.peaks.length - 1;
-          metrics.peaks.forEach((pk, idx) => {
-            const px = xAt(pk.idx);
-            const py = yAt(pk.price);
-            const isAct = idx === activeIdx;
-            const pinY = Math.max(padT + 9, py - 14);
-            if (isAct) {
-              peaksSvg += `<line x1="${px.toFixed(1)}" y1="${py.toFixed(1)}" x2="${px.toFixed(1)}" y2="${(padT + plotH).toFixed(1)}" stroke="${accentPin}" stroke-width="1.2" stroke-dasharray="3,3" opacity="0.72" />`;
-            }
-            peaksSvg += `
-              <g class="radar-peak-pin" data-pidx="${idx}" style="cursor:pointer;">
-                <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${isAct ? 4.2 : 3}" fill="${isAct ? '#8CFF00' : '#60A5FA'}" stroke="#07080C" stroke-width="1.4" />
-                <circle cx="${px.toFixed(1)}" cy="${pinY.toFixed(1)}" r="${isAct ? 10 : 8.5}" fill="${isAct ? accentPin : 'rgba(10,14,26,0.88)'}" stroke="${isAct ? '#07080C' : '#60A5FA'}" stroke-width="1.4" />
-                <text x="${px.toFixed(1)}" y="${(pinY + 3.4).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="800" fill="${isAct ? accentPinText : '#FFFFFF'}">${pk.num}</text>
-              </g>`;
-          });
-        }
-
-        // 7. X-Axis Year Labels
-        let xTicksSvg = '';
-        const tickCount = 5;
-        for (let k = 0; k < tickCount; k++) {
-          const i = Math.round((k / (tickCount - 1)) * (n - 1));
-          const dt = hist[i].date;
-          const lbl = `${dt.slice(5, 7)}/${dt.slice(2, 4)}`;
-          const xx = xAt(i);
-          const anchor = k === 0 ? 'start' : (k === tickCount - 1 ? 'end' : 'middle');
-          xTicksSvg += `<text x="${xx.toFixed(1)}" y="${(H - 5).toFixed(1)}" text-anchor="${anchor}" font-size="9" font-weight="600" fill="${axisText}">${lbl}</text>`;
-        }
-
-        return `
-          <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="5Y Trend Peak & Level Chart">
-            <defs>
-              <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.28" />
-                <stop offset="100%" stop-color="#60A5FA" stop-opacity="0.01" />
-              </linearGradient>
-            </defs>
-            ${gridSvg}
-            ${levelSvg}
-            <polygon points="${areaPts}" fill="url(#${gradId})" />
-            ${ma200Svg}
-            <polyline fill="none" stroke="${lineColor}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="${pricePts.join(' ')}" />
-            ${fcSvg}
-            ${peaksSvg}
-            ${xTicksSvg}
-          </svg>`;
-      }
-
-      function buildRadarSeasonalSvg(sym, metrics, prof, isEn) {
-        const months = metrics?.months || [];
-        if (months.length !== 12) return '';
-        const W = getChartSvgWidth();
-        const H = W > 520 ? 185 : 175;
-        const padL = 8, padR = 38, padT = 18, padB = 24;
-        const plotW = W - padL - padR;
-        const plotH = H - padT - padB;
-        const curMonth = new Date().getMonth() + 1;
-        const axisText = 'rgba(255,255,255,0.72)';
-        const gridColor = 'rgba(255,255,255,0.12)';
-
-        const vals = months.map((m) => (m.medianReturn !== null ? m.medianReturn : 0));
-        const maxAbs = Math.max(3, ...vals.map((v) => Math.abs(v))) * 1.18;
-        const yZero = padT + plotH * 0.55;
-        const barScale = (plotH * 0.44) / maxAbs;
-
-        // Build cumulative seasonal wave (base 100)
-        const cum = [];
-        let acc = 100;
-        for (let i = 0; i < 12; i++) {
-          acc = acc * (1 + vals[i] / 100);
-          cum.push(acc);
-        }
-        const cMin = Math.min(100, ...cum), cMax = Math.max(100, ...cum);
-        const cSpan = Math.max(2, cMax - cMin);
-        const yCum = (v) => padT + 8 + (plotH - 16) * (1 - (v - cMin) / cSpan);
-
-        const colW = plotW / 12;
-        const barW = Math.max(8, colW * 0.56);
-
-        // Next 3 months highlight window
-        const next3 = new Set([0, 1, 2].map((o) => ((curMonth - 1 + o) % 12) + 1));
-
-        let colsSvg = '';
-        let wavePts = [];
-        const waveCol = '#8CFF00';
-        const curCol = '#8CFF00';
-        const haloCol = '#090D16';
-        for (let i = 0; i < 12; i++) {
-          const mNum = i + 1;
-          const cx = padL + colW * (i + 0.5);
-          const v = vals[i];
-          const isCur = mNum === curMonth;
-          if (isCur) {
-            colsSvg += `<rect x="${(padL + colW * i + 1).toFixed(1)}" y="${padT}" width="${(colW - 2).toFixed(1)}" height="${plotH}" rx="5" fill="rgba(140, 255, 0,0.14)" stroke="${curCol}" stroke-width="1.1" />`;
-          } else if (next3.has(mNum)) {
-            colsSvg += `<rect x="${(padL + colW * i + 1).toFixed(1)}" y="${padT}" width="${(colW - 2).toFixed(1)}" height="${plotH}" rx="4" fill="rgba(255,255,255,0.06)" />`;
-          }
-          const bh = Math.max(2, Math.abs(v) * barScale);
-          const by = v >= 0 ? yZero - bh : yZero;
-          const fill = v >= 2.5 ? '#22C55E' : v > 0 ? '#4ADE80' : v <= -2.5 ? '#FF5D22' : '#FF6B8A';
-          colsSvg += `<rect x="${(cx - barW / 2).toFixed(1)}" y="${by.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="${fill}" opacity="0.92" />`;
-          const valY = v >= 0 ? Math.max(padT + 9, by - 3) : Math.min(padT + plotH - 2, by + bh + 9);
-          colsSvg += `<text x="${cx.toFixed(1)}" y="${valY.toFixed(1)}" text-anchor="middle" font-size="8" font-weight="700" fill="${v >= 0 ? '#4ADE80' : '#FF6B8A'}" stroke="${haloCol}" stroke-width="2.6" paint-order="stroke">${v >= 0 ? '+' : ''}${v.toFixed(1)}</text>`;
-          colsSvg += `<text x="${cx.toFixed(1)}" y="${(H - 6).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="${isCur ? '800' : '600'}" fill="${isCur ? curCol : axisText}">${isEn ? `M${mNum}` : `T${mNum}`}${isCur ? '★' : ''}</text>`;
-          wavePts.push(`${cx.toFixed(1)},${yCum(cum[i]).toFixed(1)}`);
-        }
-
-        return `
-          <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="12-Month Seasonal Wave Chart">
-            <line x1="${padL}" y1="${yZero.toFixed(1)}" x2="${(W - padR).toFixed(1)}" y2="${yZero.toFixed(1)}" stroke="${gridColor}" stroke-width="1.2" />
-            <text x="${(W - padR + 4).toFixed(1)}" y="${(yZero + 3).toFixed(1)}" font-size="8.5" font-weight="600" fill="${axisText}">0%</text>
-            <text x="${(W - padR + 4).toFixed(1)}" y="${(padT + 10).toFixed(1)}" font-size="8" font-weight="700" fill="${waveCol}">${isEn ? 'Wave' : 'Sóng'}</text>
-            ${colsSvg}
-            <polyline fill="none" stroke="${waveCol}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="${wavePts.join(' ')}" />
-            ${wavePts.map((pt, idx) => {
-              const [x, y] = pt.split(',');
-              const isCur = idx + 1 === curMonth;
-              return `<circle cx="${x}" cy="${y}" r="${isCur ? 3.8 : 2.3}" fill="${isCur ? '#8CFF00' : '#FFFFFF'}" stroke="#07080C" stroke-width="1.2" />`;
-            }).join('')}
-          </svg>`;
-      }
-
-      function setMarketSubMode(mode) {
-        marketSubMode = mode === 'radar' ? 'radar' : 'chart';
-        const btnChart = document.getElementById('btn-mode-chart');
-        const btnRadar = document.getElementById('btn-mode-radar');
-        const chartDiv = document.getElementById('market-mode-chart');
-        const radarDiv = document.getElementById('market-mode-radar');
-        if (btnChart) btnChart.classList.toggle('active', marketSubMode === 'chart');
-        if (btnRadar) btnRadar.classList.toggle('active', marketSubMode === 'radar');
-        if (chartDiv) chartDiv.style.display = marketSubMode === 'chart' ? 'block' : 'none';
-        if (radarDiv) radarDiv.style.display = marketSubMode === 'radar' ? 'block' : 'none';
-        if (marketSubMode === 'radar') {
-          loadAndRenderRadar(radarSelectedSym, false);
-        } else {
-          renderMarketTab();
-        }
-      }
-
-      // ===== VN30 COMPARE & BUY-SUGGESTION ENGINE =====
-      // Composite score 0–100 = Level 35% + Seasonality 25% + Trend 25% + Risk 15%
-      const VN30_CMP_KEY = 'bentostock_vn30cmp_v1';
-      let vn30Cmp = { day: '', rows: {} };   // rows[sym] = lite metrics (no history)
-      let vn30CmpScanning = false;
-      let vn30CmpProgress = 0;
-      let vn30CmpSort = 'score';
-      let vn30CmpShowAll = false;
-      const vn30CmpSelected = [];
-      try {
-        const raw = JSON.parse(localStorage.getItem(VN30_CMP_KEY) || 'null');
-        if (raw && raw.rows) vn30Cmp = raw;
-      } catch (e) {}
-
-      function vn30CmpToday() {
-        const d = new Date();
-        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-      }
-
-      function liteVn30Metrics(m, source) {
-        if (!m) return { ok: false, source };
-        const cm = new Date().getMonth();
-        const mo = m.months?.[cm] || {};
-        return {
-          ok: true, source,
-          last: m.last, levelPosPct: m.levelPosPct, levelZoneKey: m.levelZoneKey,
-          pctVsMA200: m.pctVsMA200, trendKey: m.trendKey, ret3M: m.ret3M, ret1Y: m.ret1Y,
-          volatilityAnn: m.volatilityAnn, drawdown52W: m.drawdown52W,
-          monthMed: mo.medianReturn ?? null, monthWin: mo.winRate ?? null, monthCnt: mo.count || 0
-        };
-      }
-
-      function scoreVn30(sym, lite) {
-        const p = VN30_PROFILES[sym] || {};
-        const cm = new Date().getMonth() + 1;
-        const nm = (cm % 12) + 1;
-        const clamp = (v) => Math.max(0, Math.min(100, v));
-        const has = !!(lite && lite.ok);
-        const isEn = state.settings.lang === 'en';
-        const reasons = [];
-
-        // 1) Level (cheaper = better)
-        const level = has && Number.isFinite(lite.levelPosPct) ? clamp(100 - lite.levelPosPct) : 50;
-        if (has && Number.isFinite(lite.levelPosPct)) {
-          const L = Math.round(lite.levelPosPct);
-          if (L <= 20) reasons.push({ good: true, t: isEn ? `Level ${L}% · floor` : `Level ${L}% · vùng đáy` });
-          else if (L <= 42) reasons.push({ good: true, t: isEn ? `Level ${L}% · accumulate` : `Level ${L}% · vùng gom` });
-          else if (L >= 85) reasons.push({ good: false, t: isEn ? `Level ${L}% · hot` : `Level ${L}% · vùng nóng` });
-        }
-
-        // 2) Seasonality (profile + measured 5Y month stats)
-        let season = 50;
-        const peaks = p.peakMonths || [], weaks = p.weakMonths || [];
-        if (peaks.includes(cm)) { season += 28; reasons.push({ good: true, t: isEn ? `🔥 In season M${cm}` : `🔥 Vào mùa T${cm}` }); }
-        else if (peaks.includes(nm)) { season += 14; reasons.push({ good: true, t: isEn ? `Season starts M${nm}` : `Sắp vào mùa T${nm}` }); }
-        if (weaks.includes(cm)) { season -= 28; reasons.push({ good: false, t: isEn ? `Weak month M${cm}` : `Tháng yếu T${cm}` }); }
-        else if (weaks.includes(nm)) season -= 8;
-        if (has && lite.monthCnt >= 3 && lite.monthMed !== null) {
-          season += Math.max(-18, Math.min(18, lite.monthMed * 4));
-          if (lite.monthWin !== null) season += (lite.monthWin - 50) * 0.25;
-        }
-        season = clamp(season);
-
-        // 3) Trend (uptrend pullback is the sweet spot)
-        const trendMap = { pullback_up: 88, strong_up: 78, recovering: 62, sideways: 50, downtrend: 18 };
-        let trend = has ? (trendMap[lite.trendKey] ?? 50) : 50;
-        if (has && Number.isFinite(lite.pctVsMA200)) {
-          const v = lite.pctVsMA200;
-          if (v > 25) { trend -= 22; reasons.push({ good: false, t: isEn ? `Stretched +${Math.round(v)}% MA200` : `Kéo căng +${Math.round(v)}% MA200` }); }
-          else if (v >= 0 && v <= 10) reasons.push({ good: true, t: isEn ? `Near MA200 +${v.toFixed(0)}%` : `Sát MA200 +${v.toFixed(0)}%` });
-          else if (v < -15) reasons.push({ good: false, t: isEn ? `${Math.round(v)}% below MA200` : `Dưới MA200 ${Math.round(v)}%` });
-        }
-        if (has && lite.trendKey === 'downtrend' && !reasons.some((r) => /MA200/.test(r.t))) reasons.push({ good: false, t: 'Downtrend' });
-        trend = clamp(trend);
-
-        // 4) Risk (lower volatility, moderate drawdown)
-        let risk = 50;
-        if (has && Number.isFinite(lite.volatilityAnn)) {
-          risk = clamp(100 - Math.max(0, (lite.volatilityAnn - 18) * 2.2));
-          if (lite.volatilityAnn < 22) reasons.push({ good: true, t: isEn ? 'Low volatility' : 'Biến động thấp' });
-        }
-        if (has && Number.isFinite(lite.drawdown52W) && lite.drawdown52W <= -12 && lite.drawdown52W >= -35) risk = clamp(risk + 8);
-
-        const score = Math.round(level * 0.35 + season * 0.25 + trend * 0.25 + risk * 0.15);
-        let verdict;
-        if (score >= 68) verdict = { k: 'buy', t: isEn ? 'Priority buy' : 'Ưu tiên mua' };
-        else if (score >= 55) verdict = { k: 'watch', t: isEn ? 'Accumulate' : 'Gom dần' };
-        else if (score >= 42) verdict = { k: 'neutral', t: isEn ? 'Neutral' : 'Trung tính' };
-        else verdict = { k: 'wait', t: isEn ? 'Wait' : 'Chờ thêm' };
-        reasons.sort((a, b) => Number(b.good) - Number(a.good));
-        return { sym, score, level, season, trend, risk, verdict, reasons: reasons.slice(0, 3), limited: !has, lite: lite || {} };
-      }
-
-      async function scanVn30Compare(force = false) {
-        if (vn30CmpScanning) return;
-        const today = vn30CmpToday();
-        if (force || vn30Cmp.day !== today) vn30Cmp = { day: today, rows: {} };
-        const todo = VN30_SYMBOLS.filter((s) => force || !vn30Cmp.rows[s] || !vn30Cmp.rows[s].ok);
-        if (!todo.length) return;
-        vn30CmpScanning = true;
-        vn30CmpProgress = VN30_SYMBOLS.length - todo.length;
-        renderVn30CompareBody();
-        let i = 0;
-        const worker = async () => {
-          while (i < todo.length) {
-            const s = todo[i++];
-            try {
-              const res = await fetchRadarHistory(s, force);
-              const m = res.data && res.data.length > 30 ? computeRadarMetrics(res.data, VN30_PROFILES[s] || null) : null;
-              vn30Cmp.rows[s] = liteVn30Metrics(m, res.source);
-            } catch (e) {
-              vn30Cmp.rows[s] = { ok: false, source: 'error' };
-            }
-            vn30CmpProgress++;
-            if (vn30CmpProgress % 3 === 0) renderVn30CompareBody();
-          }
-        };
-        await Promise.all([worker(), worker(), worker(), worker()]);
-        vn30CmpScanning = false;
-        vn30Cmp.at = Date.now();
-        try { localStorage.setItem(VN30_CMP_KEY, JSON.stringify(vn30Cmp)); } catch (e) {}
-        renderVn30CompareBody();
-      }
-
-      function renderVn30CompareBody() {
-        const box = document.getElementById('vn30-cmp-body');
-        if (!box) return;
-        const isEn = state.settings.lang === 'en';
-        const ownedSet = new Set((state.lots || []).map((l) => l.symbol.toUpperCase()));
-        const scored = VN30_SYMBOLS.map((s) => scoreVn30(s, vn30Cmp.rows[s]));
-        const limitedCount = scored.filter((r) => r.limited).length;
-        const sortKey = { score: 'score', level: 'level', season: 'season', trend: 'trend' }[vn30CmpSort] || 'score';
-        scored.sort((a, b) => b[sortKey] - a[sortKey] || b.score - a.score);
-        const list = vn30CmpShowAll ? scored : scored.slice(0, 5);
-        const metaEl = document.getElementById('vn30-cmp-meta');
-        if (metaEl) metaEl.textContent = vn30CmpScanning ? `${vn30CmpProgress}/${VN30_SYMBOLS.length}` : `Top ${scored[0]?.sym || ''}`;
-
-        const sorts = [
-          ['score', isEn ? 'Overall' : 'Điểm tổng'],
-          ['level', isEn ? 'Cheapest' : 'Rẻ nhất'],
-          ['season', isEn ? 'Season' : 'Mùa vụ'],
-          ['trend', isEn ? 'Trend' : 'Xu hướng']
-        ];
-        const ring = (v, k) => {
-          const col = k === 'buy' ? '#8CFF00' : k === 'watch' ? '#C8FF6A' : k === 'neutral' ? 'rgba(255,255,255,0.55)' : '#FF5D22';
-          const C = 2 * Math.PI * 15;
-          return `<svg class="cmp-ring" viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="15" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="4"/><circle cx="19" cy="19" r="15" fill="none" stroke="${col}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${(C * v / 100).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 19 19)"/><text x="19" y="23" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">${v}</text></svg>`;
-        };
-
-        const rowsHtml = list.map((r, idx) => {
-          const p = VN30_PROFILES[r.sym] || {};
-          const sel = vn30CmpSelected.includes(r.sym);
-          return `
-            <div class="cmp-row ${sel ? 'sel' : ''}" data-cmpsym="${r.sym}" role="button" tabindex="0">
-              <span class="cmp-rank">${idx + 1}</span>
-              ${ring(r.score, r.verdict.k)}
-              <div class="cmp-main">
-                <div class="cmp-title"><span class="vn30-sym-badge" style="${getSymbolColor(r.sym)}">${r.sym}</span><span class="cmp-name">${ownedSet.has(r.sym) ? '<span class="radar-own-dot"></span>' : ''}${isEn ? (p.nameEn || r.sym) : (p.name || r.sym)}</span></div>
-                <div class="cmp-tags">${r.reasons.length ? r.reasons.map((x) => `<span class="cmp-tag ${x.good ? 'good' : 'bad'}">${x.t}</span>`).join('') : `<span class="cmp-tag">${isEn ? 'No strong signal' : 'Chưa có tín hiệu rõ'}</span>`}</div>
-              </div>
-              <div class="cmp-side">
-                <span class="cmp-verdict ${r.verdict.k}">${r.verdict.t}</span>
-                <span class="cmp-check">${sel ? '✓' : '+'}</span>
-              </div>
-            </div>`;
-        }).join('');
-
-        // Side-by-side compare panel
-        const selRows = vn30CmpSelected.map((s) => scored.find((r) => r.sym === s)).filter(Boolean);
-        let compareHtml = '';
-        if (selRows.length >= 1) {
-          const fmtN = (v, d = 0, sign = false) => (Number.isFinite(v) ? `${sign && v > 0 ? '+' : ''}${v.toFixed(d)}` : '—');
-          const metrics = [
-            { lbl: isEn ? 'Score' : 'Điểm tổng', get: (r) => r.score, fmt: (v) => fmtN(v), best: 'max' },
-            { lbl: 'Level', get: (r) => r.lite.levelPosPct, fmt: (v) => (Number.isFinite(v) ? `${Math.round(v)}%` : '—'), best: 'min' },
-            { lbl: isEn ? `M${new Date().getMonth() + 1} median` : `T${new Date().getMonth() + 1} TB lịch sử`, get: (r) => r.lite.monthMed, fmt: (v) => (Number.isFinite(v) ? `${fmtN(v, 1, true)}%` : '—'), best: 'max' },
-            { lbl: isEn ? 'vs MA200' : 'So MA200', get: (r) => r.lite.pctVsMA200, fmt: (v) => (Number.isFinite(v) ? `${fmtN(v, 1, true)}%` : '—'), best: 'absmin' },
-            { lbl: '3M', get: (r) => r.lite.ret3M, fmt: (v) => (Number.isFinite(v) ? `${fmtN(v, 1, true)}%` : '—'), best: 'max' },
-            { lbl: isEn ? 'Volatility' : 'Biến động', get: (r) => r.lite.volatilityAnn, fmt: (v) => (Number.isFinite(v) ? `${Math.round(v)}%` : '—'), best: 'min' }
-          ];
-          const bestIdx = (m) => {
-            if (selRows.length < 2) return -1;
-            const vals = selRows.map((r) => m.get(r));
-            if (vals.some((v) => !Number.isFinite(v))) return -1;
-            const key = m.best === 'absmin' ? vals.map((v) => Math.abs(v)) : vals;
-            const target = m.best === 'max' ? Math.max(...key) : Math.min(...key);
-            return key.indexOf(target);
-          };
-          compareHtml = `
-            <div class="cmp-panel">
-              <div class="cmp-grid" style="grid-template-columns: 78px repeat(${selRows.length}, minmax(0,1fr));">
-                <span></span>${selRows.map((r) => `<span class="cmp-col-head"><span class="vn30-sym-badge" style="${getSymbolColor(r.sym)}">${r.sym}</span></span>`).join('')}
-                ${metrics.map((m) => {
-                  const b = bestIdx(m);
-                  return `<span class="cmp-lbl">${m.lbl}</span>${selRows.map((r, i) => `<span class="cmp-val num ${i === b ? 'best' : ''}">${m.fmt(m.get(r))}</span>`).join('')}`;
-                }).join('')}
-                <span></span>${selRows.map((r) => `<span class="cmp-actions"><button type="button" class="cmp-act" data-cmpgo="${r.sym}">${isEn ? 'Radar' : 'Phân tích'}</button><button type="button" class="cmp-act buy" data-cmpbuy="${r.sym}">${isEn ? '+ Buy' : '+ Mua'}</button></span>`).join('')}
-              </div>
-              ${selRows.length < 2 ? `<div class="cmp-hint">${isEn ? 'Pick 1–2 more tickers to compare side by side' : 'Chọn thêm 1–2 mã để so sánh cạnh nhau'}</div>` : ''}
-            </div>`;
-        }
-
-        box.innerHTML = `
-          <div class="radar-chip-strip">
-            ${sorts.map(([k, l]) => `<button type="button" class="pill-chip ${vn30CmpSort === k ? 'active' : ''}" data-cmpsort="${k}">${l}</button>`).join('')}
-          </div>
-          ${vn30CmpScanning ? `<div class="cmp-progress"><span style="width:${Math.round((vn30CmpProgress / VN30_SYMBOLS.length) * 100)}%"></span></div>` : ''}
-          ${compareHtml}
-          <div class="cmp-list">${rowsHtml}</div>
-          <div class="cmp-foot">
-            <button type="button" class="cmp-link" id="btn-cmp-more">${vn30CmpShowAll ? (isEn ? 'Show top 5' : 'Thu gọn Top 5') : (isEn ? `Show all ${scored.length}` : `Xem tất cả ${scored.length} mã`)}</button>
-            <button type="button" class="cmp-link" id="btn-cmp-rescan" ${vn30CmpScanning ? 'disabled' : ''}>${isEn ? 'Rescan' : 'Quét lại'}</button>
-          </div>
-          <div class="cmp-note">${limitedCount && !vn30CmpScanning ? (isEn ? `${limitedCount} tickers lack 5Y data → scored by season profile only. ` : `${limitedCount} mã thiếu dữ liệu 5Y → chỉ chấm theo hồ sơ mùa vụ. `) : ''}${isEn ? 'Tap a row to compare (max 3). Score = Level 35% · Season 25% · Trend 25% · Risk 15%. For reference only, not investment advice.' : 'Chạm vào mã để so sánh (tối đa 3). Điểm = Level 35% · Mùa vụ 25% · Xu hướng 25% · Rủi ro 15%. Chỉ để tham khảo, không phải khuyến nghị đầu tư.'}</div>`;
-
-        box.querySelectorAll('[data-cmpsort]').forEach((b) => { b.onclick = () => { vn30CmpSort = b.getAttribute('data-cmpsort'); renderVn30CompareBody(); }; });
-        box.querySelectorAll('[data-cmpsym]').forEach((row) => {
-          row.onclick = () => {
-            const s = row.getAttribute('data-cmpsym');
-            const at = vn30CmpSelected.indexOf(s);
-            if (at >= 0) vn30CmpSelected.splice(at, 1);
-            else { if (vn30CmpSelected.length >= 3) vn30CmpSelected.shift(); vn30CmpSelected.push(s); }
-            renderVn30CompareBody();
-          };
-        });
-        box.querySelectorAll('[data-cmpgo]').forEach((b) => { b.onclick = (e) => { e.stopPropagation(); loadAndRenderRadar(b.getAttribute('data-cmpgo'), false); window.scrollTo({ top: 0, behavior: 'smooth' }); }; });
-        box.querySelectorAll('[data-cmpbuy]').forEach((b) => {
-          b.onclick = (e) => {
-            e.stopPropagation();
-            const s = b.getAttribute('data-cmpbuy');
-            switchTab('add'); switchAddSubTab('buy');
-            const inp = document.getElementById('inp-symbol');
-            if (inp) { inp.value = s; document.getElementById('btn-fetch-one')?.click(); }
-          };
-        });
-        const more = document.getElementById('btn-cmp-more');
-        if (more) more.onclick = () => { vn30CmpShowAll = !vn30CmpShowAll; renderVn30CompareBody(); };
-        const rescan = document.getElementById('btn-cmp-rescan');
-        if (rescan) rescan.onclick = () => scanVn30Compare(true);
-
-        const retryFailed = VN30_SYMBOLS.some((s) => vn30Cmp.rows[s] && !vn30Cmp.rows[s].ok) && Date.now() - (vn30Cmp.at || 0) > 10 * 60 * 1000;
-        if (!vn30CmpScanning && (vn30Cmp.day !== vn30CmpToday() || retryFailed || VN30_SYMBOLS.some((s) => !vn30Cmp.rows[s]))) {
-          setTimeout(() => scanVn30Compare(false), 50);
-        }
-      }
-
-      async function loadAndRenderRadar(sym, force = false) {
-        const nextSym = String(sym || 'VN30').trim().toUpperCase().replace(/[^A-Z0-9]/g, '') || 'VN30';
-        if (nextSym !== radarSelectedSym) radarSelectedPeakIdx = -1;
-        radarSelectedSym = nextSym;
-        radarLoading = true;
-        renderRadarView(null, 'Loading...');
-        const res = await fetchRadarHistory(radarSelectedSym, force);
-        radarLoading = false;
-        const prof = VN30_PROFILES[radarSelectedSym] || null;
-        const metrics = computeRadarMetrics(res.data, prof);
-        if (metrics?.peaks?.length && (radarSelectedPeakIdx < 0 || radarSelectedPeakIdx >= metrics.peaks.length)) {
-          radarSelectedPeakIdx = metrics.peaks.length - 1;
-        }
-        renderRadarView(metrics, res.source);
-      }
-
-      function renderRadarView(metrics, dataSource = 'VNDirect 5Y') {
-        const root = document.getElementById('radar-root');
-        if (!root) return;
-        const isEn = state.settings.lang === 'en';
-        const sym = radarSelectedSym;
-        const prof = VN30_PROFILES[sym] || null;
-        const curMonth = new Date().getMonth() + 1;
-        const ownedSet = new Set((state.lots || []).map((l) => l.symbol.toUpperCase()));
-        if (!state.radarPeakNotes || typeof state.radarPeakNotes !== 'object') state.radarPeakNotes = {};
-
-        // Update 2-mode switcher button labels for VI / EN
-        const btnC = document.getElementById('btn-mode-chart');
-        const btnR = document.getElementById('btn-mode-radar');
-        if (btnC) btnC.textContent = isEn ? 'Chart & Forecast' : 'Biểu đồ & Dự báo';
-        if (btnR) btnR.textContent = isEn ? 'Seasonality Radar' : 'Radar Mùa vụ';
-
-        // Quick Strip: VN30 + Portfolio tickers + Featured tickers
-        const featured = ['HPG', 'BID', 'FPT', 'BSR', 'ACB', 'MCH', 'SSI'];
-        const quickSet = new Set(['VN30', ...ownedSet, ...featured]);
-        if (!quickSet.has(sym)) quickSet.add(sym);
-        const quickList = [...quickSet];
-
-        const isPeakNow = prof?.peakMonths?.includes(curMonth);
-        const isWeakNow = prof?.weakMonths?.includes(curMonth);
-
-        const trendLabels = {
-          strong_up: isEn ? 'Strong Uptrend' : 'Uptrend mạnh',
-          pullback_up: isEn ? 'Pullback in Uptrend' : 'Điều chỉnh trong Uptrend',
-          recovering: isEn ? 'Recovering' : 'Đang hồi phục',
-          downtrend: isEn ? 'Downtrend' : 'Downtrend',
-          sideways: isEn ? 'Sideways / Accum.' : 'Đi ngang tích lũy'
-        };
-        const zoneLabels = {
-          floor: isEn ? 'Floor (Cheap)' : 'Level Sàn (Giá rẻ)',
-          accum: isEn ? 'Accumulation' : 'Vùng Tích lũy',
-          balanced: isEn ? 'Balanced' : 'Vùng Cân bằng',
-          resist: isEn ? 'Resistance' : 'Vùng Kháng cự',
-          hot: isEn ? 'Peak (Hot Zone)' : 'Level Đỉnh (Vùng nóng)'
-        };
-
-        const displayPrice = metrics ? metrics.last : getMarketPrice(sym);
-        const displayChg = metrics ? metrics.dayChangePct : (vn30Quotes[sym]?.changePct || 0);
-
-        // 1) HERO CARD (CRIMSON-MAGENTA FUTURE FILE)
-        const heroHtml = `
-          <div class="bento-card bento-hero">
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
-              <div style="min-width:0;">
-                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:4px;">
-                  <span style="font-size:24px; font-weight:700; letter-spacing:-0.02em;">${sym}</span>
-                  ${prof ? `<span class="radar-badge-volt">${isEn ? prof.levelLabelEn : prof.levelLabel}</span>` : `<span class="radar-badge-glass">${isEn ? 'VN Stock' : 'Cổ phiếu VN'}</span>`}
-                </div>
-                <div style="font-size:12px; opacity:0.78; font-weight:500;">
-                  ${prof ? `${isEn ? prof.nameEn : prof.name} · ${isEn ? prof.sectorEn : prof.sector}` : (isEn ? 'Custom VN ticker (5Y VNDirect)' : 'Mã cổ phiếu VN (Dữ liệu 5Y VNDirect)')}
-                </div>
-              </div>
-              <div style="text-align:right; flex-shrink:0;">
-                <div class="num" style="font-size:22px; font-weight:700; line-height:1.1;">${displayPrice > 0 ? fmtMarketPrice(sym, displayPrice) : (radarLoading ? '...' : '—')}${displayPrice > 0 && !isIndexSym(sym) ? ' đ' : ''}</div>
-                <div class="num" style="font-size:12px; font-weight:700; opacity:0.86;">${displayPrice > 0 ? fmtPct(displayChg) : ''}</div>
-              </div>
-            </div>
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; margin-top:12px;">
-              <div style="display:flex; gap:5px; flex-wrap:wrap;">
-                ${isPeakNow ? `<span class="radar-badge-volt">🔥 ${isEn ? `Peak Season M${curMonth}` : `Đang vào mùa mạnh T${curMonth}`}</span>` : ''}
-                ${isWeakNow ? `<span class="radar-badge-glass">❄ ${isEn ? `Soft Season M${curMonth}` : `Mùa trầm lắng T${curMonth}`}</span>` : ''}
-                <span class="radar-badge-glass">${dataSource}${metrics ? ` · ${metrics.totalBars}d` : ''}</span>
-              </div>
-              ${!isIndexSym(sym) ? `<button type="button" id="btn-radar-quick-buy" style="border:0; background:#8CFF00; color:#07080C; font-weight:800; font-size:11.5px; padding:7px 13px; border-radius:999px; cursor:pointer; font-family:inherit; box-shadow:0 0 12px rgba(140, 255, 0,0.32);">+ ${isEn ? `Log Buy ${sym}` : `Ghi lệnh mua ${sym}`}</button>` : ''}
-            </div>
-          </div>`;
-
-        // 1.5) 5Y PEAK-BY-TREND + LEVEL BANDS + 3M FORECAST VISUAL CHART
-        let peakChartHtml = '';
-        if (metrics && metrics.history?.length >= 10) {
-          const peaks = metrics.peaks || [];
-          const actIdx = peaks.length
-            ? ((radarSelectedPeakIdx >= 0 && radarSelectedPeakIdx < peaks.length) ? radarSelectedPeakIdx : peaks.length - 1)
-            : -1;
-          const actPeak = actIdx >= 0 ? peaks[actIdx] : null;
-          const pkExp = actPeak ? explainPeakByTrend(sym, actPeak, prof, isEn) : null;
-          const noteKey = actPeak ? `${sym}:${actPeak.date}` : '';
-          const savedNote = noteKey ? (state.radarPeakNotes[noteKey] || '') : '';
-          const fc = metrics.forecast;
-
-          const levelSubLbl = metrics.levelMethod === 'trend-ma200'
-            ? (isEn ? 'Dynamic MA200 Level Channel' : 'Kênh nâng Level theo MA200')
-            : (isEn ? '5Y Horizontal Level Bands (P10–P95)' : 'Dải Level ngang 5Y (Sàn P10 – Đỉnh P95)');
-
-          const peakPillsHtml = peaks.length ? `
-            <div class="radar-peak-pills">
-              ${peaks.map((pk, idx) => `
-                <button type="button" class="radar-peak-pill ${idx === actIdx ? 'active' : ''}" data-pidx="${idx}">
-                  <span class="radar-peak-num">${pk.num}</span>
-                  <span class="num">${pk.date.slice(5, 7)}/${pk.date.slice(2, 4)} · ${fmtMarketAxis(sym, pk.price)}</span>
-                </button>`).join('')}
-            </div>` : '';
-
-          const peakDetailHtml = actPeak && pkExp ? `
-            <div class="radar-peak-detail">
-              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
-                <div style="font-size:13px; font-weight:800; line-height:1.3;">
-                  <span class="radar-peak-num" style="margin-right:4px;">${actPeak.num}</span>${pkExp.epochTitle}
-                </div>
-                <span class="num" style="font-size:11.5px; font-weight:800; color:#8CFF00; flex-shrink:0;">${fmtDateVN(actPeak.date)}</span>
-              </div>
-              <div class="radar-peak-meta num">
-                <span class="radar-meta-chip">${isEn ? 'Peak' : 'Giá đỉnh'}: ${fmtMarketPrice(sym, actPeak.price)}${isIndexSym(sym) ? '' : ' đ'}</span>
-                ${actPeak.vsMA200 !== null ? `<span class="radar-meta-chip ${actPeak.vsMA200 >= 0 ? 'pos' : 'neg'}">vs MA200: ${fmtPct(actPeak.vsMA200)}</span>` : ''}
-                <span class="radar-meta-chip neg">${isEn ? 'Post-peak' : 'Chỉnh sau đỉnh'}: ${actPeak.postDD.toFixed(1)}%</span>
-                <span class="radar-meta-chip ${pkExp.inPeakSeason ? 'pos' : ''}">${pkExp.seasonTag}</span>
-              </div>
-              <div style="font-size:12px; line-height:1.45; margin-bottom:5px;">
-                <strong>🔥 ${isEn ? 'Trend Driver:' : 'Yếu tố Trend tạo đỉnh:'}</strong> ${pkExp.driver}
-              </div>
-              <div style="font-size:12px; line-height:1.45; color:var(--text-muted);">
-                <strong>📉 ${isEn ? 'Reversal Signal:' : 'Lý do tạo đỉnh / Gãy Trend:'}</strong> ${pkExp.reversal}
-              </div>
-              <div class="radar-peak-note-row">
-                <input id="radar-peak-note-inp" type="text" value="${escapeHTML(savedNote)}" placeholder="${isEn ? 'Add your own note for this peak...' : 'Ghi chú thêm nguyên nhân đỉnh của riêng bạn...'}" />
-                <button type="button" id="btn-save-peak-note">${isEn ? 'Save' : 'Lưu'}</button>
-              </div>
-            </div>` : '';
-
-          const forecastBoxHtml = fc ? `
-            <div class="radar-forecast-box">
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;">
-                <strong>🔮 ${isEn ? '3M Trend & Seasonal Forecast' : 'Dự báo 3 tháng theo Trend & Mùa vụ'}</strong>
-                <span class="num" style="font-size:10.5px; font-weight:800; color:#8CFF00;">${fc.next3Months.map((m) => (isEn ? `M${m}` : `T${m}`)).join('→')} (${fmtPct(fc.season3MPct)})</span>
-              </div>
-              <div style="color:var(--text-muted); font-size:11.5px;">
-                ${isEn
-                  ? `Now at <strong>Level ${Math.round(metrics.levelPosPct)}%</strong> (${metrics.pctVsMA200 !== null ? `${fmtPct(metrics.pctVsMA200)} vs MA200` : trendLabels[metrics.trendKey]}) vs historical peaks averaging <strong>+${Math.round(fc.avgPeakStretch)}% above MA200</strong>.`
-                  : `Hiện tại ở <strong>Level ${Math.round(metrics.levelPosPct)}%</strong> (${metrics.pctVsMA200 !== null ? `${fmtPct(metrics.pctVsMA200)} so với MA200` : trendLabels[metrics.trendKey]}), so với các đỉnh cũ thường bị kéo căng TB <strong>+${Math.round(fc.avgPeakStretch)}% trên MA200</strong>.`}
-              </div>
-              <div class="radar-forecast-scenarios num">
-                <div class="radar-scen-pill">
-                  <div style="font-size:9.5px; font-weight:800; color:var(--pos);">${isEn ? 'Bull Trend' : 'Thuận Trend'}</div>
-                  <div style="font-size:12px; font-weight:800; margin-top:2px;">${fmtMarketAxis(sym, fc.bullTarget)}</div>
-                  <div style="font-size:10px; font-weight:700; color:var(--pos);">${fmtPct(fc.bullPct)}</div>
-                </div>
-                <div class="radar-scen-pill">
-                  <div style="font-size:9.5px; font-weight:800; color:#8CFF00;">${isEn ? 'Base Case' : 'Cơ sở 3M'}</div>
-                  <div style="font-size:12px; font-weight:800; margin-top:2px;">${fmtMarketAxis(sym, fc.baseTarget)}</div>
-                  <div style="font-size:10px; font-weight:700; color:#8CFF00;">${fmtPct(fc.basePct)}</div>
-                </div>
-                <div class="radar-scen-pill">
-                  <div style="font-size:9.5px; font-weight:800; color:var(--neg);">${isEn ? 'Break Trend' : 'Gãy Trend'}</div>
-                  <div style="font-size:12px; font-weight:800; margin-top:2px;">${fmtMarketAxis(sym, fc.bearTarget)}</div>
-                  <div style="font-size:10px; font-weight:700; color:var(--neg);">${fmtPct(fc.bearPct)}</div>
-                </div>
-              </div>
-            </div>` : '';
-
-          peakChartHtml = `
-            <div class="bento-card bento-surface radar-chart-card ${foldedFiles.has('rad-peaks') ? 'file-folded' : ''}">
-              ${fileFolderBarHtml('rad-peaks', isEn ? '5Y Trend Peaks & Level Map' : 'Biểu đồ 5Y: Đỉnh Trend & Level', 'MA200 ⋯')}
-              <div class="file-body">
-                <div style="font-size:11px; color:var(--text-muted); margin-bottom:4px;">${levelSubLbl} · ${isEn ? 'Tap pins ①②③④ to explain peaks' : 'Chạm ghim ①②③④ để xem nguyên nhân tạo đỉnh'}</div>
-                <div class="radar-layer-toggles">
-                  <button type="button" class="radar-layer-btn ${radarLayers.peaks ? 'active' : ''}" data-rlayer="peaks">① ${isEn ? 'Trend Peaks' : 'Đỉnh Trend'}</button>
-                  <button type="button" class="radar-layer-btn ${radarLayers.level ? 'active' : ''}" data-rlayer="level">📊 ${isEn ? 'Level Bands' : 'Dải Level'}</button>
-                  <button type="button" class="radar-layer-btn ${radarLayers.forecast ? 'active' : ''}" data-rlayer="forecast">🔮 ${isEn ? '+3M Forecast' : 'Dự báo +3M'}</button>
-                </div>
-                <div class="radar-svg-wrap" id="radar-peak-svg-wrap">
-                  ${buildRadarPeakLevelSvg(sym, metrics, prof, isEn)}
-                </div>
-                ${peakPillsHtml}
-                ${peakDetailHtml}
-                ${forecastBoxHtml}
-              </div>
-            </div>`;
-        }
-
-        // 2) BENTO 2 COLUMNS: TREND & RISK (AMBER) + LEVEL LADDER (EMERALD)
-        const twoColHtml = metrics ? `
-          <div class="radar-bento-2col">
-            <div class="bento-card bento-value">
-              <span class="card-tag" style="margin-bottom:6px; white-space:nowrap;">${isEn ? 'Trend' : 'Xu hướng'}${helpTipHtml('helpRadarTrend')}</span>
-              <div style="font-size:15px; font-weight:800; line-height:1.2; margin:4px 0 8px;">${trendLabels[metrics.trendKey]}</div>
-              <div class="kv-list" style="font-size:11.5px; gap:4px;">
-                <div class="kv-row"><span>3M${helpTipHtml('helpRadar3m1y')}</span><strong class="num">${metrics.ret3M !== null ? fmtPct(metrics.ret3M) : '—'}</strong></div>
-                <div class="kv-row"><span>1Y</span><strong class="num">${metrics.ret1Y !== null ? fmtPct(metrics.ret1Y) : '—'}</strong></div>
-                <div class="kv-row"><span>MA50</span><span class="num">${metrics.ma50 ? fmtMarketAxis(sym, metrics.ma50) : '—'}</span></div>
-                <div class="kv-row"><span>MA200</span><span class="num">${metrics.ma200 ? fmtMarketAxis(sym, metrics.ma200) : '—'}</span></div>
-                <div class="kv-row"><span>52W</span><span class="num">${fmtMarketAxis(sym, metrics.low52W)}–${fmtMarketAxis(sym, metrics.high52W)}</span></div>
-                <div class="kv-row"><span>${isEn ? 'DD 52W' : 'Cách đỉnh 52W'}</span><strong class="num">${fmtPct(metrics.drawdown52W)}</strong></div>
-                <div class="kv-row"><span>${isEn ? 'Vol (1Y)' : 'Biến động/năm'}${helpTipHtml('helpRadarRisk')}</span><strong class="num">${metrics.volatilityAnn !== null ? `${metrics.volatilityAnn.toFixed(1)}%` : '—'}</strong></div>
-              </div>
-            </div>
-
-            <div class="bento-card bento-opp">
-              <span class="card-tag" style="margin-bottom:6px; white-space:nowrap;">${isEn ? 'Level' : 'Level giá'}${helpTipHtml('helpRadarLevel')}</span>
-              <div style="font-size:13.5px; font-weight:800; line-height:1.2; margin:2px 0 4px;">${zoneLabels[metrics.levelZoneKey]}</div>
-              ${buildFutureGaugeSvg({
-                pct: metrics.levelPosPct,
-                label: metrics.levelMethod === 'trend-ma200' ? 'MA200' : '5Y LVL',
-                valueText: `${Math.round(metrics.levelPosPct)}%`,
-                shape: metrics.levelPosPct >= 75 ? 'octagon' : 'circle',
-                sizeClass: 'radar-level-gauge-svg'
-              })}
-              <div class="level-ticks-row num" style="margin-top:4px;">
-                <div><div>${isEn ? 'Floor' : 'Sàn'}</div><div>${fmtMarketAxis(sym, metrics.p10)}</div></div>
-                <div style="text-align:center;"><div>${isEn ? 'Mid' : 'Cân bằng'}</div><div>${fmtMarketAxis(sym, metrics.p50)}</div></div>
-                <div style="text-align:right;"><div>${isEn ? 'Peak' : 'Đỉnh'}</div><div>${fmtMarketAxis(sym, metrics.p95)}</div></div>
-              </div>
-            </div>
-          </div>` : `
-          <div class="bento-card bento-surface" style="text-align:center; padding:18px; color:var(--text-muted); font-size:12.5px;">
-            ${radarLoading ? (isEn ? `Loading 5Y historical data for ${sym}...` : `Đang tải dữ liệu lịch sử 5 năm cho ${sym}...`) : (isEn ? 'Offline / insufficient price history — showing qualitative profile below.' : 'Chưa có đủ dữ liệu giá 5 năm — đang hiển thị hồ sơ mùa vụ định tính bên dưới.')}
-          </div>`;
-
-        // 3) 12-MONTH SEASONALITY VISUAL WAVE CHART + HEATMAP GRID TOGGLE
-        const heatmapCellsHtml = Array.from({ length: 12 }, (_, idx) => {
-          const mNum = idx + 1;
-          const mObj = metrics?.months?.[idx];
-          const val = mObj?.medianReturn;
-          const win = mObj?.winRate;
-          let cls = 'neutral';
-          if (val !== null && val !== undefined) {
-            if (val >= 2.5) cls = 'pos-strong';
-            else if (val > 0) cls = 'pos-mild';
-            else if (val <= -2.5) cls = 'neg-strong';
-            else cls = 'neg-mild';
-          } else if (prof?.peakMonths?.includes(mNum)) cls = 'pos-mild';
-          else if (prof?.weakMonths?.includes(mNum)) cls = 'neg-mild';
-          const isCur = mNum === curMonth;
-          return `
-            <div class="season-cell ${cls} ${isCur ? 'cur-month' : ''}">
-              <div class="season-m">${isEn ? `M${mNum}` : `T${mNum}`}${isCur ? ' ★' : ''}</div>
-              <div class="season-ret num">${val !== null && val !== undefined ? `${val > 0 ? '+' : ''}${val.toFixed(1)}%` : (prof?.peakMonths?.includes(mNum) ? '▲' : prof?.weakMonths?.includes(mNum) ? '▼' : '—')}</div>
-              <div class="season-win num">${win !== null && win !== undefined ? `${Math.round(win)}% (${mObj.count}y)` : ''}</div>
-            </div>`;
-        }).join('');
-
-        const seasonSummary = metrics?.bestMonth && metrics?.worstMonth
-          ? (isEn
-            ? `Strongest: <strong>M${metrics.bestMonth.month} (${fmtPct(metrics.bestMonth.medianReturn)})</strong> · Weakest: <strong>M${metrics.worstMonth.month} (${fmtPct(metrics.worstMonth.medianReturn)})</strong>`
-            : `Mạnh nhất: <strong>T${metrics.bestMonth.month} (${fmtPct(metrics.bestMonth.medianReturn)})</strong> · Yếu nhất: <strong>T${metrics.worstMonth.month} (${fmtPct(metrics.worstMonth.medianReturn)})</strong>`)
-          : '';
-
-        const seasonalChartSvg = metrics ? buildRadarSeasonalSvg(sym, metrics, prof, isEn) : '';
-        const showSeasonChart = radarSeasonView === 'chart' && !!seasonalChartSvg;
-
-        const heatmapHtml = `
-          <div class="bento-card bento-surface ${foldedFiles.has('rad-season') ? 'file-folded' : ''}">
-            ${fileFolderBarHtml('rad-season', `${isEn ? '12M Seasonality Wave' : 'Sóng Mùa vụ 12 tháng'}${helpTipHtml('helpRadarSeason')}`, isEn ? `M${curMonth}` : `T${curMonth}`)}
-            <div class="file-body">
-              <div style="display:flex; justify-content:flex-end; margin-bottom:6px;">
-                <div class="radar-season-mode">
-                  <button type="button" class="${showSeasonChart ? 'active' : ''}" data-sview="chart">${isEn ? 'Chart' : 'Biểu đồ'}</button>
-                  <button type="button" class="${!showSeasonChart ? 'active' : ''}" data-sview="grid">${isEn ? 'Grid' : 'Bảng ô'}</button>
-                </div>
-              </div>
-              ${showSeasonChart
-                ? `<div class="radar-svg-wrap" style="margin-bottom:8px;">${seasonalChartSvg}</div>`
-                : `<div class="season-grid">${heatmapCellsHtml}</div>`}
-              ${seasonSummary ? `<div class="num" style="font-size:11.5px; margin-bottom:5px;">${seasonSummary}</div>` : ''}
-              ${prof ? `<div style="font-size:12px; color:var(--text-muted); line-height:1.42;">${isEn ? prof.seasonNoteEn : prof.seasonNote}</div>` : ''}
-            </div>
-          </div>`;
-
-        // 4) PLASMA CARD: MACRO EVENTS, MARKET LAG vs EARNINGS LAG, STRATEGY
-        const skyHtml = prof ? `
-          <div class="radar-sky-card ${foldedFiles.has('rad-cat') ? 'file-folded' : ''}">
-            ${fileFolderBarHtml('rad-cat', isEn ? 'Macro Catalysts & Lag' : 'Sự kiện & Độ trễ', isEn ? 'Jul 2026' : 'T7/2026')}
-            <div class="file-body">
-              <ul style="margin:0 0 8px; padding-left:18px; font-size:12.5px; line-height:1.45;">
-                ${prof.events.map((ev) => `<li style="margin-bottom:3px;">${ev}</li>`).join('')}
-              </ul>
-              <div class="radar-lag-grid">
-                <div class="radar-lag-box">
-                  <div style="font-size:10.5px; font-weight:800; opacity:0.75;">⚡ ${isEn ? 'Market Board Lag' : 'Độ trễ bảng điện'}</div>
-                  <div style="font-size:14px; font-weight:800; margin:2px 0; color:#8CFF00;">${prof.marketLag}</div>
-                  <div style="font-size:11px; line-height:1.35; opacity:0.86;">${prof.marketLagNote}</div>
-                </div>
-                <div class="radar-lag-box">
-                  <div style="font-size:10.5px; font-weight:800; opacity:0.75;">📊 ${isEn ? 'Earnings (BCTC) Lag' : 'Độ trễ lên BCTC'}</div>
-                  <div style="font-size:14px; font-weight:800; margin:2px 0; color:#8CFF00;">${prof.earningsLag}</div>
-                  <div style="font-size:11px; line-height:1.35; opacity:0.86;">${prof.earningsLagNote}</div>
-                </div>
-              </div>
-              <div style="font-size:12px; line-height:1.42; padding-top:8px; border-top:1px solid rgba(255,255,255,0.16);">
-                <strong>🎯 ${isEn ? 'Long-term Strategy:' : 'Chiến lược dài hạn:'}</strong> ${prof.strategy}
-              </div>
-            </div>
-          </div>` : '';
-
-        // 5) VN30 MATRIX FILTER (30 STOCKS) WITH VISUAL 12M SEASONAL STRIP
-        const matrixFilters = [
-          { id: 'ALL', lbl: isEn ? 'All (30)' : 'Tất cả (30)' },
-          { id: 'PEAK', lbl: isEn ? `🔥 Peak M${curMonth}` : `🔥 Vào mùa T${curMonth}` },
-          { id: 'compounder', lbl: isEn ? '📈 Compounder' : '📈 Nâng Level' },
-          { id: 'cyclical', lbl: isEn ? '🔄 Cyclical' : '🔄 Chu kỳ' },
-          { id: 'oil', lbl: isEn ? '🛢️ Oil Sensitive' : '🛢️ Nhạy Xăng dầu' },
-          { id: 'commodity', lbl: isEn ? '⚙️ Commodity' : '⚙️ Hàng hóa' },
-          { id: 'rate', lbl: isEn ? '🏦 Rates / FX' : '🏦 Lãi suất / Tỷ giá' },
-          { id: 'event', lbl: isEn ? '⚡ Event' : '⚡ Sự kiện' },
-          { id: 'defensive', lbl: isEn ? '🛡️ Defensive' : '🛡️ Phòng thủ' },
-          { id: 'OWNED', lbl: isEn ? '💼 In Portfolio' : '💼 Trong danh mục' }
-        ];
-
-        const filteredMatrix = VN30_SYMBOLS.filter((s) => {
-          const p = VN30_PROFILES[s];
-          if (!p) return false;
-          if (radarMatrixFilter === 'ALL') return true;
-          if (radarMatrixFilter === 'PEAK') return p.peakMonths.includes(curMonth);
-          if (radarMatrixFilter === 'OWNED') return ownedSet.has(s);
-          if (['compounder', 'cyclical', 'event', 'defensive'].includes(radarMatrixFilter)) return p.levelType === radarMatrixFilter;
-          return (p.tags || []).includes(radarMatrixFilter);
-        });
-
-        const matrixHtml = `
-          <div class="bento-card bento-opp ${foldedFiles.has('rad-matrix') ? 'file-folded' : ''}">
-            ${fileFolderBarHtml('rad-matrix', isEn ? 'VN30 Level & Seasonal Matrix' : 'Ma trận Level & Mùa vụ VN30', `${filteredMatrix.length}/30`)}
-            <div class="file-body">
-              <div class="radar-chip-strip">
-                ${matrixFilters.map((f) => `<button type="button" class="pill-chip ${radarMatrixFilter === f.id ? 'active' : ''}" data-rmflt="${f.id}">${f.lbl}</button>`).join('')}
-              </div>
-              <div>
-                ${filteredMatrix.length ? filteredMatrix.map((s) => {
-                  const p = VN30_PROFILES[s];
-                  const inPeak = p.peakMonths.includes(curMonth);
-                  const isOwn = ownedSet.has(s);
-                  const miniBars = Array.from({ length: 12 }, (_, idx) => {
-                    const m = idx + 1;
-                    const cls = p.peakMonths.includes(m) ? 'peak' : p.weakMonths.includes(m) ? 'weak' : 'mid';
-                    return `<span class="mini-season-bar ${cls} ${m === curMonth ? 'cur' : ''}"></span>`;
-                  }).join('');
-                  return `
-                    <div class="radar-matrix-row ${sym === s ? 'selected-row' : ''}" data-rmsym="${s}">
-                      <div style="display:flex; align-items:center; gap:8px; min-width:0;">
-                        <span class="vn30-sym-badge" style="${getSymbolColor(s)}">${s}</span>
-                        <div style="min-width:0;">
-                          <div style="font-size:12.5px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
-                            ${isOwn ? '<span class="radar-own-dot"></span>' : ''}${isEn ? p.nameEn : p.name}
-                          </div>
-                          <div style="font-size:11px; color:var(--text-muted);">${isEn ? p.sectorEn : p.sector} · ${isEn ? p.levelLabelEn : p.levelLabel}</div>
-                        </div>
-                      </div>
-                      <div style="text-align:right; flex-shrink:0;">
-                        <div style="font-size:10.5px; font-weight:800; color:${inPeak ? 'var(--pos)' : 'var(--text-muted)'};">${inPeak ? `🔥 T${curMonth}` : p.peakMonths.map((m) => `T${m}`).join(',')}</div>
-                        <div class="mini-season-strip" title="${isEn ? '12M Seasonal Rhythm' : 'Nhịp mùa vụ T1→T12'}">${miniBars}</div>
-                      </div>
-                    </div>`;
-                }).join('') : `<div style="text-align:center; padding:18px; font-size:12.5px; color:var(--text-muted);">${isEn ? 'No matching VN30 stocks' : 'Không có mã VN30 nào khớp bộ lọc'}</div>`}
-              </div>
-            </div>
-          </div>`;
-
-        const vn30CmpCardHtml = `
-          <div class="bento-card bento-surface cmp-card ${foldedFiles.has('rad-cmp') ? 'file-folded' : ''}">
-            ${fileFolderBarHtml('rad-cmp', isEn ? 'VN30 Compare & Buy Picks' : 'So sánh & Gợi ý mua VN30', `<span id="vn30-cmp-meta">…</span>`)}
-            <div class="file-body"><div id="vn30-cmp-body"></div></div>
-          </div>`;
-
-        root.innerHTML = `
-          <form class="radar-search-row" id="radar-search-form">
-            <input id="radar-sym-inp" class="form-input" type="text" value="${sym}" placeholder="${isEn ? 'Ticker (HPG, VN30, DGC...)' : 'Nhập mã (HPG, VN30, DGC...)'}" />
-            <button type="submit" class="btn-primary">${isEn ? 'Analyze' : 'Phân tích'}</button>
-            <button type="button" class="btn-secondary" id="btn-radar-reload">${isEn ? '5Y' : 'Tải lại 5Y'}</button>
-          </form>
-          <div class="radar-chip-strip">
-            ${quickList.map((s) => `<button type="button" class="pill-chip ${sym === s ? 'active' : ''}" data-rquick="${s}">${ownedSet.has(s) ? '<span class="radar-own-dot"></span>' : ''}${s}</button>`).join('')}
-          </div>
-          <div class="radar-file-deck">
-            ${heroHtml}
-            ${vn30CmpCardHtml}
-            ${peakChartHtml}
-            ${twoColHtml}
-            ${heatmapHtml}
-            ${skyHtml}
-            ${matrixHtml}
-          </div>
-        `;
-
-        bindFileFolderToggles(root);
-        renderVn30CompareBody();
-
-        // Bind Radar events
-        const form = document.getElementById('radar-search-form');
-        if (form) {
-          form.onsubmit = (e) => {
-            e.preventDefault();
-            const v = document.getElementById('radar-sym-inp').value.trim().toUpperCase();
-            if (v) loadAndRenderRadar(v, false);
-          };
-        }
-        const reloadBtn = document.getElementById('btn-radar-reload');
-        if (reloadBtn) reloadBtn.onclick = () => loadAndRenderRadar(radarSelectedSym, true);
-        const quickBuyBtn = document.getElementById('btn-radar-quick-buy');
-        if (quickBuyBtn) {
-          quickBuyBtn.onclick = () => {
-            switchTab('add');
-            switchAddSubTab('buy');
-            const symInp = document.getElementById('inp-symbol');
-            if (symInp) { symInp.value = sym; document.getElementById('btn-fetch-one')?.click(); }
-          };
-        }
-        root.querySelectorAll('[data-rlayer]').forEach((btn) => {
-          btn.onclick = () => {
-            const k = btn.getAttribute('data-rlayer');
-            radarLayers[k] = !radarLayers[k];
-            renderRadarView(metrics, dataSource);
-          };
-        });
-        root.querySelectorAll('[data-pidx]').forEach((el) => {
-          el.onclick = () => {
-            radarSelectedPeakIdx = Number(el.getAttribute('data-pidx'));
-            renderRadarView(metrics, dataSource);
-          };
-        });
-        const saveNoteBtn = document.getElementById('btn-save-peak-note');
-        if (saveNoteBtn && metrics?.peaks?.length) {
-          saveNoteBtn.onclick = () => {
-            const actIdx = (radarSelectedPeakIdx >= 0 && radarSelectedPeakIdx < metrics.peaks.length) ? radarSelectedPeakIdx : metrics.peaks.length - 1;
-            const pk = metrics.peaks[actIdx];
-            const inp = document.getElementById('radar-peak-note-inp');
-            if (pk && inp) {
-              const key = `${sym}:${pk.date}`;
-              const val = inp.value.trim();
-              if (val) state.radarPeakNotes[key] = val;
-              else delete state.radarPeakNotes[key];
-              saveState();
-              showToast(isEn ? 'Peak note saved' : 'Đã lưu ghi chú đỉnh');
-            }
-          };
-        }
-        root.querySelectorAll('[data-sview]').forEach((btn) => {
-          btn.onclick = () => {
-            radarSeasonView = btn.getAttribute('data-sview');
-            renderRadarView(metrics, dataSource);
-          };
-        });
-        root.querySelectorAll('[data-rquick]').forEach((btn) => {
-          btn.onclick = () => loadAndRenderRadar(btn.getAttribute('data-rquick'), false);
-        });
-        root.querySelectorAll('[data-rmflt]').forEach((btn) => {
-          btn.onclick = () => { radarMatrixFilter = btn.getAttribute('data-rmflt'); renderRadarView(metrics, dataSource); };
-        });
-        root.querySelectorAll('[data-rmsym]').forEach((row) => {
-          row.onclick = () => {
-            loadAndRenderRadar(row.getAttribute('data-rmsym'), false);
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          };
-        });
-      }
-
       const TABS = ['dashboard', 'portfolio', 'add', 'settings', 'market'];
       const NAV_STEP_PX = 54; // 46px button + 8px gap
 
@@ -7917,7 +6545,7 @@
         if (tab === 'add') populateSellForm();
         if (tab === 'settings') renderSettings();
         if (tab === 'market') {
-          setMarketSubMode(marketSubMode);
+          renderMarketTab();
           fetchVN30MarketData(false);
           if (!marketPollTimer) {
             marketPollTimer = setInterval(() => {
@@ -8044,20 +6672,7 @@
         renderDashboard();
         renderPortfolio();
         renderSettings();
-        const isEn = state.settings.lang === 'en';
-        const btnC = document.getElementById('btn-mode-chart');
-        const btnR = document.getElementById('btn-mode-radar');
-        if (btnC) btnC.textContent = isEn ? 'Chart & Forecast' : 'Biểu đồ & Dự báo';
-        if (btnR) btnR.textContent = isEn ? 'Seasonality Radar' : 'Radar Mùa vụ';
-        if (currentTab === 'market') {
-          if (marketSubMode === 'radar') {
-            const cached = radarHistoryCache[radarSelectedSym];
-            if (cached) renderRadarView(computeRadarMetrics(cached, VN30_PROFILES[radarSelectedSym] || null), 'VNDirect 5Y');
-            else loadAndRenderRadar(radarSelectedSym, false);
-          } else {
-            renderMarketTab();
-          }
-        }
+        if (currentTab === 'market') renderMarketTab();
         updateMarketAlertBadge(false);
         syncDateDisplays();
         setNavIndicator(TABS.indexOf(currentTab), true);
@@ -8082,19 +6697,12 @@
             if (Math.abs(window.innerWidth - lastViewportW) > 16) {
               lastViewportW = window.innerWidth;
               if (currentTab === 'dashboard') renderDashboard();
-              else if (currentTab === 'market' && marketSubMode === 'chart') renderMarketTab();
-              else if (currentTab === 'market' && marketSubMode === 'radar') {
-                const cached = radarHistoryCache[radarSelectedSym];
-                if (cached) renderRadarView(computeRadarMetrics(cached, VN30_PROFILES[radarSelectedSym] || null), 'VNDirect 5Y');
-              }
+              else if (currentTab === 'market') renderMarketTab();
             }
           }, 120);
         };
         window.addEventListener('resize', onViewportChange);
         window.addEventListener('orientationchange', onViewportChange);
-        document.querySelectorAll('[data-mmode]').forEach((btn) => {
-          btn.onclick = () => setMarketSubMode(btn.getAttribute('data-mmode'));
-        });
         // Global beginner glossary (?) tooltip handler
         document.addEventListener('click', (e) => {
           const tipBtn = e.target.closest('.help-tip');
@@ -8212,11 +6820,12 @@
           const buyPrice = parseSmartVNPrice(document.getElementById('inp-price').value);
           const buyDate = document.getElementById('inp-date').value;
           const platform = document.getElementById('inp-platform').value;
+          const group = (document.getElementById('inp-group')?.value || '').trim();
           const buyFeePct = Number(document.getElementById('inp-buy-fee').value || 0);
           const thesis = document.getElementById('inp-thesis').value.trim();
           if (!sym || qty <= 0 || buyPrice <= 0 || !buyDate) return showToast(t('fillRequired'));
           state.isDemo = false;
-          state.lots.push({ id: 'lot-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6), symbol: sym, qty, buyPrice, buyDate, platform, buyFeePct, thesis });
+          state.lots.push({ id: 'lot-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6), symbol: sym, qty, buyPrice, buyDate, platform, ...(group ? { group } : {}), buyFeePct, thesis });
           saveState(); e.target.reset(); document.getElementById('inp-date').value = todayISO(); document.getElementById('live-price-hint').textContent = ''; syncAddFormFees();
           showToast(t('toastAddedLot', qty.toLocaleString('vi-VN'), sym));
           switchTab('dashboard'); fetchLivePrices([sym], true);
@@ -8245,6 +6854,8 @@
           state.settings.benchmarkRatePct = Math.max(0, Number(document.getElementById('set-bench-rate').value || 6));
           state.settings.benchmarkName = document.getElementById('set-bench-name').value.trim() || (state.settings.lang === 'en' ? 'Bank Savings' : 'Tiết kiệm NH');
           state.settings.concentrationLimitPct = Math.max(10, Math.min(100, Number(document.getElementById('set-risk-limit').value || 35)));
+          state.settings.lossAlertPct = Math.max(1, Math.min(80, Number(document.getElementById('set-loss-alert')?.value || 7)));
+          state.settings.gainAlertPct = Math.max(1, Math.min(200, Number(document.getElementById('set-gain-alert')?.value || 15)));
           state.settings.includeSellTax = document.getElementById('set-include-tax').checked;
           saveState(); renderAll(); showToast(t('toastSavedParams'));
         };
