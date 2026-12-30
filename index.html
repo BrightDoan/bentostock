@@ -3306,7 +3306,267 @@
       border: 1px solid rgba(255, 255, 255, 0.08) !important;
       padding: 6px !important;
     }
+    /* ===== V43 ALL-5-TABS UNIFIED REFERENCE UX/UI + BOLD TYPOGRAPHY ===== */
+    html, body { font-weight: 600 !important; }
+    h1, h2, h3, h4, strong, b, button, .num { font-weight: 700 !important; }
+
+    /* Bold Typography Upgrades on Tab 1 (Home) */
+    .topbar-left h1 { font-weight: 800 !important; font-size: 17px !important; }
+    .ref-hero-val { font-weight: 800 !important; letter-spacing: -0.035em !important; }
+    .ref-hero-arrow { font-weight: 700 !important; }
+    .ref-hero-sub { font-weight: 700 !important; }
+    .ref-duo-val { font-weight: 800 !important; font-size: 22px !important; }
+    .ref-duo-lbl { font-weight: 700 !important; }
+    .ref-duo-circle { font-weight: 800 !important; }
+    .ref-stack-title { font-weight: 800 !important; letter-spacing: -0.025em !important; }
+    .ref-slab-big { font-weight: 800 !important; }
+    .ref-slab-lbl { font-weight: 800 !important; }
+    .ref-slab-num { font-weight: 800 !important; }
+    .ref-slab-sub { font-weight: 700 !important; }
+    .ref-list-title { font-weight: 800 !important; }
+    .ref-cap-top, .ref-cap-pnl, .ref-cap-badge { font-weight: 800 !important; }
+    .ref-cap-sub, .ref-cap-pct { font-weight: 600 !important; }
+
+    /* TAB 2: PORTFOLIO (DANH MỤC) — Reference Monochrome + #B8FF00 Capsules */
+    #view-portfolio .portfolio-toolbar {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 8px !important;
+      margin-bottom: 14px !important;
+    }
+    #view-portfolio .portfolio-title {
+      font-size: 24px !important;
+      font-weight: 800 !important;
+      letter-spacing: -0.03em !important;
+      text-transform: uppercase !important;
+    }
+    #view-portfolio .form-select,
+    #view-portfolio #portfolio-platform-filter {
+      border-radius: 999px !important;
+      background: var(--surface) !important;
+      border: 0 !important;
+      color: var(--text) !important;
+      font-weight: 700 !important;
+      padding: 8px 14px !important;
+      height: 38px !important;
+    }
+    #view-portfolio #btn-toggle-multiselect {
+      border-radius: 999px !important;
+      background: var(--surface) !important;
+      border: 0 !important;
+      color: var(--text) !important;
+      font-weight: 700 !important;
+      min-height: 38px !important;
+    }
+    #view-portfolio #btn-toggle-multiselect.active {
+      background: #B8FF00 !important;
+      color: #0B0B0D !important;
+    }
+    #view-portfolio .basket-bar {
+      background: #B8FF00 !important;
+      color: #0B0B0D !important;
+      border-radius: 26px !important;
+      border: 0 !important;
+      padding: 14px 16px !important;
+    }
+    #view-portfolio .basket-btn {
+      background: #0B0B0D !important;
+      color: #B8FF00 !important;
+      border-radius: 999px !important;
+      font-weight: 800 !important;
+    }
+    #view-portfolio .stock-list { gap: 10px !important; }
+    #view-portfolio .stock-card {
+      border-radius: 28px !important;
+      padding: 16px 16px 14px !important;
+      background: var(--surface) !important;
+      border: 0 !important;
+      box-shadow: none !important;
+    }
+    #view-portfolio .stock-card.selected {
+      outline: 2.5px solid #B8FF00 !important;
+      outline-offset: -2px !important;
+    }
+    #view-portfolio .stock-badge {
+      width: 42px !important;
+      height: 42px !important;
+      border-radius: 50% !important;
+      background: #B8FF00 !important;
+      color: #0B0B0D !important;
+      font-weight: 800 !important;
+      font-size: 12px !important;
+      border: 0 !important;
+    }
+    #view-portfolio .stock-sym { font-size: 16px !important; font-weight: 800 !important; color: var(--text) !important; }
+    #view-portfolio .stock-val { font-size: 16px !important; font-weight: 800 !important; color: var(--text) !important; }
+    #view-portfolio .stock-pnl { font-size: 12.5px !important; font-weight: 800 !important; }
+    #view-portfolio .stock-meta { font-weight: 600 !important; color: var(--text-muted) !important; }
+    #view-portfolio .stock-bottom {
+      margin-top: 12px !important;
+      padding-top: 10px !important;
+      border-top: 1px solid var(--border) !important;
+    }
+    #view-portfolio .stock-bottom-label { font-weight: 700 !important; color: var(--text-muted) !important; }
+    #view-portfolio .stock-bottom-val { font-weight: 800 !important; color: var(--text) !important; }
+
+    /* TAB 3: ADD TRANSACTION (GHI LỆNH) — Clean Rounded Form + Lime Pills */
+    #view-add > .bento-card {
+      border-radius: 30px !important;
+      padding: 18px 16px !important;
+      background: var(--surface) !important;
+      border: 0 !important;
+      box-shadow: none !important;
+    }
+    #view-add .seg-tabs {
+      background: var(--bg) !important;
+      border-radius: 999px !important;
+      padding: 4px !important;
+      border: 0 !important;
+      margin-bottom: 16px !important;
+    }
+    #view-add .seg-tab-btn {
+      border-radius: 999px !important;
+      font-weight: 800 !important;
+      color: var(--text-muted) !important;
+      border: 0 !important;
+    }
+    #view-add .seg-tab-btn.active {
+      background: #B8FF00 !important;
+      color: #0B0B0D !important;
+      box-shadow: none !important;
+    }
+    #view-add .form-label { font-weight: 700 !important; color: var(--text) !important; font-size: 12px !important; }
+    #view-add .form-input,
+    #view-add .form-select {
+      border-radius: 18px !important;
+      background: var(--bg) !important;
+      border: 1px solid var(--border) !important;
+      color: var(--text) !important;
+      font-weight: 700 !important;
+    }
+    #view-add .ticker-mini {
+      border-radius: 999px !important;
+      background: var(--bg) !important;
+      border: 1px solid var(--border) !important;
+      color: var(--text) !important;
+      font-weight: 800 !important;
+    }
+    #view-add .ticker-mini:active { background: #B8FF00 !important; color: #0B0B0D !important; }
+    #view-add .btn-secondary {
+      border-radius: 999px !important;
+      background: var(--bg) !important;
+      border: 1px solid var(--border) !important;
+      color: var(--text) !important;
+      font-weight: 800 !important;
+    }
+    #view-add .calc-preview {
+      border-radius: 20px !important;
+      background: var(--bg) !important;
+      border: 1px solid var(--border) !important;
+      font-weight: 700 !important;
+    }
+
+    /* TAB 4: SETTINGS (CÀI ĐẶT) — Crisp Monochrome Cards + #B8FF00 Switch */
+    #view-settings .settings-card {
+      border-radius: 28px !important;
+      padding: 18px 16px !important;
+      background: var(--surface) !important;
+      border: 0 !important;
+      box-shadow: none !important;
+      margin-bottom: 12px !important;
+    }
+    #view-settings h3 {
+      font-size: 16px !important;
+      font-weight: 800 !important;
+      text-transform: uppercase !important;
+      letter-spacing: 0.02em !important;
+      margin-bottom: 12px !important;
+    }
+    #view-settings .form-label { font-weight: 700 !important; }
+    #view-settings .form-input {
+      border-radius: 16px !important;
+      background: var(--bg) !important;
+      border: 1px solid var(--border) !important;
+      color: var(--text) !important;
+      font-weight: 700 !important;
+    }
+    #view-settings .switch input:checked + .slider { background: #B8FF00 !important; }
+    #view-settings .switch input:checked + .slider:before { background: #0B0B0D !important; }
+    #view-settings .btn-secondary {
+      border-radius: 999px !important;
+      background: var(--bg) !important;
+      border: 1px solid var(--border) !important;
+      color: var(--text) !important;
+      font-weight: 800 !important;
+    }
+    #view-settings .btn-danger {
+      border-radius: 999px !important;
+      font-weight: 800 !important;
+    }
+
+    /* TAB 5: MARKET / PRICE CHART (BIỂU ĐỒ GIÁ) — Lime Hero + Clean Chart + Capsule Rows */
+    #view-market .vn30-hero-card {
+      border-radius: 28px !important;
+      padding: 18px !important;
+      background: #B8FF00 !important;
+      color: #0B0B0D !important;
+      border: 0 !important;
+      box-shadow: none !important;
+    }
+    #view-market .vn30-hero-card .card-tag {
+      background: rgba(11, 11, 13, 0.12) !important;
+      color: #0B0B0D !important;
+      font-weight: 800 !important;
+    }
+    #view-market .vn30-index-val {
+      font-size: 34px !important;
+      font-weight: 800 !important;
+      letter-spacing: -0.03em !important;
+      color: #0B0B0D !important;
+    }
+    #view-market .vn30-hero-card * { color: #0B0B0D !important; }
+    #view-market #btn-select-vn30-idx {
+      background: #0B0B0D !important;
+      color: #B8FF00 !important;
+      border-radius: 999px !important;
+      font-weight: 800 !important;
+    }
+    #view-market .vn30-board-card,
+    #view-market .market-chart-card {
+      border-radius: 28px !important;
+      background: var(--surface) !important;
+      border: 0 !important;
+      box-shadow: none !important;
+      color: var(--text) !important;
+    }
+    #view-market .vn30-row {
+      border-radius: 20px !important;
+      padding: 10px 12px !important;
+      margin-bottom: 6px !important;
+      background: var(--bg) !important;
+      border: 0 !important;
+    }
+    #view-market .vn30-sym-badge {
+      border-radius: 50% !important;
+      width: 36px !important;
+      height: 36px !important;
+      display: inline-grid !important;
+      place-items: center !important;
+      background: #B8FF00 !important;
+      color: #0B0B0D !important;
+      font-weight: 800 !important;
+      font-size: 10.5px !important;
+    }
+    #view-market .vn30-chg-pill.pos { background: #B8FF00 !important; color: #0B0B0D !important; font-weight: 800 !important; }
+    #view-market .vn30-chg-pill.neg { background: rgba(255, 69, 58, 0.16) !important; color: var(--neg) !important; font-weight: 800 !important; }
+    #view-market .draw-tool-btn,
+    #view-market .pill-chip {
+      border-radius: 999px !important;
+      font-weight: 800 !important;
+    }
     /* Invisible hit-area expansion
+
 
  (>=32px tall) without changing visual size */
     .tf-btn, .ticker-mini, .draw-tool-btn, .help-tip, .radar-season-mode button, #btn-radar-quick-buy { position: relative; }
